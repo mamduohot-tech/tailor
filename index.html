@@ -54,6 +54,14 @@ legend{font-weight:700;padding:0;margin:0 0 8px}
 .hint{color:var(--mute);font-size:15.5px;margin:6px 0 0}
 .box{background:#fff8df;border-inline-start:6px solid var(--tape);padding:10px 16px;margin:0 0 18px}
 
+nav i{font-style:normal}
+.live.put{padding:10px}.put .ch{justify-content:center;margin-bottom:6px}.put svg{cursor:crosshair;max-height:74vh}.mk,.mk *{cursor:grab;touch-action:none}.mk:focus{outline:none}.mk:focus circle{stroke:#ffcf33;stroke-width:5}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.ct{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ct small{color:var(--mute)}.ct button{margin-inline-start:auto;background:none;border:0;text-decoration:underline;color:#9a2b06;min-height:44px;padding:0 8px;cursor:pointer}
+.cr{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin-top:8px}.cr .in{width:84px;text-align:center}.cr label{display:flex;align-items:center;gap:8px;min-height:44px}.cr [type=checkbox]{width:22px;height:22px}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;border-top:1px solid #e3d9b4;padding:8px 0}.tr .in{grid-column:1/3}.tr span{overflow-wrap:anywhere}.tr a{color:var(--blue);font-weight:700;padding:8px 0}
+.box legend{padding:0 6px}
+
 /* الورقة */
 .wrap{overflow-x:auto;margin-top:18px}
 .sheet{background:#fff;color:#161a19;width:720px;margin:0 auto;padding:26px;font:14px/1.45 "Segoe UI","Nirmala UI",Tahoma,sans-serif}
@@ -61,6 +69,7 @@ legend{font-weight:700;padding:0;margin:0 0 8px}
 .sheet h3{font-size:22px;line-height:1.35;margin:0}
 .ar{display:block;font-size:12.5px;font-weight:400;color:#4d5653}
 .sheet[dir=ltr] .ar{direction:rtl;text-align:left}.sheet[dir=ltr] .fab .ar{text-align:right}
+.sheet[dir=ltr] b[lang=ar]{text-align:left}
 .sheet td.w{width:100%}
 .fab{text-align:end;font-weight:600;font-size:15px}
 .pic svg{width:92%;margin:4px auto}
@@ -76,24 +85,34 @@ legend{font-weight:700;padding:0;margin:0 0 8px}
 .e{display:inline-block;width:44px;border-bottom:1.5px solid #161a19;height:16px}
 .sheet ul{margin:8px 0 0;padding:7px 0 0;border-top:2.5px solid #161a19;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 16px}
 .sheet ul.no{grid-template-columns:1fr 1fr;border-top-width:1px}
-.sheet li b{display:block;line-height:1.4}
+.sheet li b{display:block;line-height:1.4;overflow-wrap:anywhere}
+.sheet .xx{background:#fff3c4;padding:4px 8px}.sheet .xx i{font-style:normal;font-size:12.5px;color:#9a2b06;font-weight:600}
+.l.big{background:#b3380b;width:28px;height:28px;font-size:15px;flex:none}.ai{display:flex;gap:10px;align-items:flex-start}.ai img{width:70px;max-height:90px;object-fit:contain;border:1px solid #c9cfcc}
+#sheet2{margin-top:16px}
 .ref{width:720px;margin:16px auto 0;background:#fff;padding:26px;text-align:center}
 .ref img{max-width:100%;max-height:900px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.live{order:-1;top:0;z-index:2;padding:4px;margin:0 -6px}.live svg{max-height:36vh}nav button{padding:6px 7px;font-size:15.5px}.ms label{grid-template-columns:26px 1fr 112px;padding:10px}}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.live{order:-1;top:0;z-index:2;padding:4px;margin:0 -6px}.live svg{max-height:36vh}nav i{display:none}nav button{padding:6px 7px;font-size:15.5px}.live.put{position:static;order:0;margin:0}.put svg{max-height:none!important}#s5 .two{display:flex;flex-direction:column;align-items:stretch}#s5 .two>div:first-child{display:contents}#s5 .put{order:1}#adl{order:2}#s5 .row{order:3}.ms label{grid-template-columns:26px 1fr 112px;padding:10px}}
 @page{size:A4;margin:9mm}
-@media print{body{background:#fff}.no-print{display:none!important}main{padding:0;max-width:none}.wrap{overflow:visible;margin:0}.sheet{padding:0;width:var(--w,720px);zoom:var(--z,1)}.pic svg{width:612px;max-width:100%}.ref{break-before:page;padding:0;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:#fff}.no-print{display:none!important}main{padding:0;max-width:none}.wrap{overflow:visible;margin:0}.sheet{padding:0;width:var(--w,720px);zoom:var(--z,1)}.pic svg{width:612px;max-width:100%}#sheet2,.ref{break-before:page;margin-top:0}.ref{padding:0;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <div class="tape no-print" aria-hidden="true"></div>
 <div class="top no-print"><span class="brand">ورقة الخياط</span>
-<nav aria-label="الخطوات"><button type="button" data-v="1">1. القطعة</button><button type="button" data-v="2">2. الشكل</button><button type="button" data-v="3">3. المقاسات</button><button type="button" data-v="4">4. الورقة</button></nav></div>
+<nav aria-label="الخطوات"><button type="button" data-v="1"><i>1. </i>القطعة</button><button type="button" data-v="2"><i>2. </i>الشكل</button><button type="button" data-v="5"><i>3. </i>التركيب</button><button type="button" data-v="3"><i>4. </i>المقاسات</button><button type="button" data-v="4"><i>5. </i>الورقة</button></nav></div>
 <main>
 <section id="s1"><h1 tabindex="-1">اشرحي للخياط وش تبين، بلغته</h1>
 <p class="lead">اختاري القطعة وشكلها، واكتبي مقاساتك. تطلع لك ورقة فيها رسمة ومقاسات وشرح بلغة الخياط.</p><div class="gs" id="gs"></div></section>
 
 <section id="s2" hidden><h1 tabindex="-1" id="h2"></h1><div class="two"><div><form id="opts"></form>
-<div class="row"><button class="btn" type="button" data-go="3">التالي: المقاسات</button></div></div><div class="live" id="lv2"></div></div></section>
+<div class="row"><button class="btn" type="button" data-go="5">التالي: التركيب</button></div></div><div class="live" id="lv2"></div></div></section>
+
+<section id="s5" hidden><h1 tabindex="-1">التركيب والزينة</h1><p class="lead">خرز، دانتيل، كلف، أو رسمة من عندك. إذا ما عندك شي، تخطّيها.</p>
+<div class="two"><div><fieldset><legend>1. وش تبين تركّبين؟</legend><div class="ch" id="adt"></div></fieldset>
+<fieldset id="adf" hidden><legend><label for="adi">ارفعي الرسمة</label></legend><input type="file" id="adi" accept="image/*" style="max-width:100%"><p class="hint" id="adm">تبقى في جهازك، وما ترتفع لأي مكان.</p></fieldset>
+<p class="box" id="adh">2. المسي الرسمة في المكان اللي تبينه. وتقدرين تسحبينها بعدين.</p><div id="adl"></div>
+<div class="row"><button class="btn" type="button" data-go="3">التالي: المقاسات</button></div></div>
+<div class="live put"><div class="ch" id="ads"></div><div id="lv5"></div></div></div></section>
 
 <section id="s3" hidden><h1 tabindex="-1">المقاسات</h1><div class="two"><div>
 <fieldset><legend>من وين بتقيسين؟</legend><div class="ch" id="basis"></div><p class="hint" id="bh"></p></fieldset>
@@ -105,9 +124,10 @@ legend{font-weight:700;padding:0;margin:0 0 8px}
 <section id="s4" hidden><div class="no-print"><h1 tabindex="-1">ورقتك جاهزة</h1>
 <fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="lang"></div></fieldset>
 <p class="warn" id="miss" role="status"></p>
-<div class="row" style="margin-top:10px"><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn s" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
+<div id="tx" hidden></div>
+<div class="row" style="margin-top:10px"><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn" type="button" id="img2" hidden>احفظي ورقة التركيب صورة</button><button class="btn s" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
 <p class="hint" id="st" role="status">راجعي الأرقام قبل ما ترسلينها. وخلي الخياط يشرح لك وش فهم قبل ما يقص.</p></div>
-<div class="wrap"><div class="sheet" id="sheet"></div><div class="ref" id="ref" hidden></div></div></section>
+<div class="wrap"><div class="sheet" id="sheet"></div><div class="sheet" id="sheet2" hidden></div><div class="ref" id="ref" hidden></div></div></section>
 </main>
 <script>
 const $=i=>document.getElementById(i),LG=['ar','ur','hi','bn','tl'],DIR={ur:'rtl',hi:'ltr',bn:'ltr',tl:'ltr'};
@@ -145,6 +165,7 @@ arm:'دوران العضد تحت الإبط بشوي|بازو کی گولائی
 cu:'دوران فتحة الكم|آستین کی موہری کی پوری گولائی|आस्तीन की मोहरी की पूरी गोलाई|হাতার মুখের (মুহরি) পুরো ঘের|Ikot ng dulo ng manggas',
 zip:'طول السحّاب|زپ کی لمبائی|ज़िप की लंबाई|চেইনের (জিপার) লম্বা|Haba ng zipper',
 slt:'طول الفتحة|چاک کی لمبائی|स्लिट (चाक) की लंबाई|স্লিটের (ফাড়া) লম্বা|Haba ng slit',
+trl:'زيادة الذيل من ورا|پیچھے کا دامن سامنے سے کتنا زیادہ لمبا (ٹریل)|पीछे का हिस्सा आगे से कितना ज़्यादा लंबा (ट्रेल)|পেছন সামনের চেয়ে কতটা বেশি লম্বা (ট্রেইল)|Gaano kahaba ang likod kaysa harap (train)',
 ins:'طول الرجل من داخل|ٹانگ کے اندر کی لمبائی (اِن سیم)|टाँग के अंदर की लंबाई (इनसीम)|পায়ের ভেতরের লম্বা (ইনসিম)|Haba sa loob ng pantalon, mula singit hanggang laylayan (inseam)',
 th:'دوران الفخذ|ران کی گولائی|जाँघ की गोलाई|উরুর ঘের (রান)|Ikot ng hita',
 leg:'دوران فتحة الرجل|ایک پائنچے کی پوری گولائی|पैंट के एक पैर की मोहरी की पूरी गोलाई|প্যান্টের এক পায়ের মুহরির পুরো ঘের|Ikot ng laylayan ng pantalon, bawat paa',
@@ -153,8 +174,18 @@ round:'رقبة دائرية|گول گلا|गोल गला|গোল গল�
 square:'رقبة مربعة|چوکور گلا|चौकोर गला|চারকোনা গলা|Parisukat na leeg',boat:'رقبة قارب|بوٹ نیک (چوڑا گلا)|बोट नेक (चौड़ा गला)|বোট নেক (চওড়া গলা)|Boat neck (malapad na leeg)',
 stand:'ياقة واقفة|بین کالر (کھڑا کالر)|चाइनीज़ कॉलर (खड़ा कॉलर)|ব্যান্ড কলার (খাড়া কলার)|Mandarin collar (nakatayong kuwelyo)',collar:'ياقة قميص|شرٹ کالر|शर्ट कॉलर|শার্ট কলার|Kuwelyong pang-polo (shirt collar)',
 lapel:'ياقة جاكيت|کوٹ کالر (لیپل)|कोट कॉलर (लैपल)|কোট কলার (ল্যাপেল)|Kuwelyong pang-blazer (lapel)',
+heart:'رقبة قلب|ہارٹ شیپ (سویٹ ہارٹ) گلا|स्वीटहार्ट (दिल के आकार का) गला|সুইটহার্ট (হার্ট শেপ) গলা|Sweetheart neckline',
+off:'أوف شولدر (الكتف مكشوف)|آف شولڈر گلا (گلا کندھوں سے نیچے)|ऑफ़ शोल्डर गला (गला कंधों से नीचे)|অফ শোল্ডার গলা (গলা কাঁধের নিচে)|Off-shoulder',
+// شكل الفستان من تحت
+aline:'واسع من تحت (كلوش)|اے لائن (نیچے سے گھیردار)|ए-लाइन (नीचे से चौड़ा)|এ-লাইন (নিচে চওড়া)|A-line (malapad sa ibaba)',
+str:'مستقيم|سیدھا کٹ|सीधा कट|সোজা কাট|Tuwid na tabas (straight cut)',
+mer:'حورية البحر (ضيق وينفتح من تحت)|مرمیڈ کٹ (گھٹنے تک فٹ، نیچے سے گھیردار)|मरमेड कट (घुटने तक फ़िट, नीचे से चौड़ा)|মারমেইড কাট (হাঁটু পর্যন্ত ফিটিং, নিচে চওড়া)|Mermaid cut (hapit hanggang tuhod, malapad sa ibaba)',
+ple:'كسرات (بليسيه)|پلیٹس (تہہ والی، چنٹ نہیں)|प्लीट्स (तह वाली, चुन्नट नहीं)|প্লিট (ভাঁজ করা, কুঁচি নয়)|May pleats',
+tie:'طبقات كشكش|اوپر نیچے جھالر کی کئی قطاریں (لیئرز)|झालर की कई परतें, ऊपर से नीचे (लेयर)|ঝালরের কয়েকটি স্তর (লেয়ার)|Patong-patong na ruffle (tiered)',
+trn:'ذيل طويل من ورا|پیچھے زمین پر پھیلا لمبا دامن (ٹریل)|पीछे लंबी ट्रेल (ट्रेन)|পেছনে লম্বা ট্রেইল|May mahabang train sa likod',
 // الكم
 s0:'بدون كم|بغیر آستین|बिना आस्तीन|হাতা ছাড়া|Walang manggas',s1:'كم عادي|سیدھی آستین|सीधी आस्तीन|সোজা হাতা|Tuwid na manggas',
+frill:'كم بكشكش من تحت|آستین کے سرے پر جھالر (فرل)|आस्तीन के सिरे पर झालर (फ्रिल)|হাতার মুখে ঝালর (ফ্রিল)|Manggas na may ruffle sa dulo',
 bell:'كم واسع من تحت|نیچے سے کھلی (بیل) آستین|नीचे से चौड़ी (बेल) आस्तीन|নিচে চওড়া (বেল) হাতা|Manggas na malapad sa dulo (bell)',
 cuff:'كم بإسوارة|کف والی آستین|कफ़ वाली आस्तीन|কাফ দেওয়া হাতা|Manggas na may cuff',puff:'كم منفوش|پف آستین|पफ़ आस्तीन|পাফ হাতা|Puff na manggas',
 // الخصر
@@ -175,7 +206,7 @@ l1:'بطانة كاملة|پورے لباس میں استر لگائیں|पू�
 f1:'مضبوط على الجسم|فٹنگ والا|फ़िटिंग वाला|ফিটিং|Hapit sa katawan',f2:'وسع متوسط|درمیانی ڈھیل|मध्यम ढील|মাঝারি ঢিলা|Katamtamang luwag',f3:'واسع|ڈھیلا|ढीला|ঢিলা|Maluwag',
 // القماش واللون
 given:'القماش اللي أعطيتك|دیا ہوا کپڑا|दिया हुआ कपड़ा|দেওয়া কাপড়|Telang ibinigay',crepe:'كريب|کریپ|क्रेप|ক্রেপ|Crepe',chif:'شيفون|شیفون|शिफ़ॉन|শিফন|Chiffon',satin:'ساتان|ساٹن|साटन|সাটিন|Satin',silk:'حرير|ریشم (سلک)|सिल्क|সিল্ক|Seda (silk)',cotton:'قطن|کاٹن|कॉटन|সুতি (কটন)|Cotton',linen:'كتان|لینن|लिनन|লিনেন|Linen',velvet:'مخمل|مخمل (ویلوٹ)|वेलवेट (मखमल)|ভেলভেট (মখমল)|Velvet',lace:'دانتيل|لیس کا کپڑا|लेस का कपड़ा|লেসের কাপড়|Telang lace',jersey:'جرسيه|جرسی کپڑا (اسٹریچ)|जर्सी कपड़ा (स्ट्रेच)|জার্সি কাপড় (স্ট্রেচ)|Telang jersey (stretch)',tulle:'تل|نیٹ (ٹول)|नेट (ट्यूल)|নেট (টুল)|Tulle (net)',wool:'صوف|اونی کپڑا (وول)|ऊनी कपड़ा (वूल)|উল|Lana (wool)',denim:'جينز|ڈینم|डेनिम|ডেনিম|Denim (maong)',
-c0:'بدون تحديد لون|||| ',black:'أسود|سیاہ|काला|কালো|Itim',white:'أبيض|سفید|सफ़ेद|সাদা|Puti',off:'أوف وايت|آف وائٹ|ऑफ़ व्हाइट|অফ হোয়াইট|Off-white',navy:'كحلي|نیوی بلیو|नेवी ब्लू|নেভি ব্লু|Navy blue',blue:'أزرق|نیلا|नीला|নীল|Asul',beige:'بيج|بیج (Beige)|बेज|বেইজ|Beige',brown:'بني|بھورا (براؤن)|भूरा (ब्राउन)|বাদামি|Kayumanggi (brown)',grey:'رمادي|سرمئی (گرے)|स्लेटी (ग्रे)|ধূসর (গ্রে)|Kulay-abo (gray)',red:'أحمر|سرخ|लाल|লাল|Pula',maroon:'عنابي|میرون|मैरून|মেরুন|Maroon',pink:'وردي|گلابی|गुलाबी|গোলাপি|Rosas (pink)',green:'أخضر|سبز|हरा|সবুজ|Berde',olive:'زيتي|اولیو (زیتونی)|ऑलिव (जैतूनी)|অলিভ (জলপাই)|Olive green',purple:'بنفسجي|جامنی|बैंगनी|বেগুনি|Lila (purple)',yellow:'أصفر|پیلا|पीला|হলুদ|Dilaw',gold:'ذهبي|سنہری|सुनहरा|সোনালি|Ginto (gold)',
+c0:'بدون تحديد لون|||| ',black:'أسود|سیاہ|काला|কালো|Itim',white:'أبيض|سفید|सफ़ेद|সাদা|Puti',offw:'أوف وايت|آف وائٹ|ऑफ़ व्हाइट|অফ হোয়াইট|Off-white',navy:'كحلي|نیوی بلیو|नेवी ब्लू|নেভি ব্লু|Navy blue',blue:'أزرق|نیلا|नीला|নীল|Asul',beige:'بيج|بیج (Beige)|बेज|বেইজ|Beige',brown:'بني|بھورا (براؤن)|भूरा (ब्राउन)|বাদামি|Kayumanggi (brown)',grey:'رمادي|سرمئی (گرے)|स्लेटी (ग्रे)|ধূসর (গ্রে)|Kulay-abo (gray)',red:'أحمر|سرخ|लाल|লাল|Pula',maroon:'عنابي|میرون|मैरून|মেরুন|Maroon',pink:'وردي|گلابی|गुलाबी|গোলাপি|Rosas (pink)',green:'أخضر|سبز|हरा|সবুজ|Berde',olive:'زيتي|اولیو (زیتونی)|ऑलिव (जैतूनी)|অলিভ (জলপাই)|Olive green',purple:'بنفسجي|جامنی|बैंगनी|বেগুনি|Lila (purple)',yellow:'أصفر|پیلا|पीला|হলুদ|Dilaw',gold:'ذهبي|سنہری|सुनहरा|সোনালি|Ginto (gold)',
 // ملاحظات
 nfin:'هذي مقاسات القطعة الجاهزة، مو الجسم. الوسع محسوب، وهامش الخياطة زيادة عليها.|یہ تیار لباس کا ناپ ہے، جسم کا ناپ نہیں۔ ڈھیل شامل ہے، سلائی کا مارجن اس کے علاوہ رکھیں۔|यह तैयार कपड़े का नाप है, शरीर का नहीं। ढील शामिल है, सिलाई का मार्जिन इसके अलावा रखें।|এটি তৈরি পোশাকের মাপ, শরীরের মাপ নয়। ঢিলা ধরা আছে, সেলাইয়ের মার্জিন এর বাইরে বাড়তি রাখুন।|Sukat ito ng tapos na damit, hindi ng katawan. Kasama na ang luwag; magdagdag ng palugit para sa tahi (seam allowance).',
 nbod:'مقاسات {x} من الجسم، زيد عليها الوسع. الباقي مقاسات القطعة الجاهزة. وهامش الخياطة زيادة.|{x}: یہ جسم کے ناپ ہیں، ان میں ڈھیل شامل کریں۔ باقی ناپ تیار لباس کے ہیں۔ سلائی کا مارجن اس کے علاوہ رکھیں۔|{x}: ये शरीर के नाप हैं, इनमें ढील जोड़ें। बाकी नाप तैयार कपड़े के हैं। सिलाई का मार्जिन इसके अलावा रखें।|{x}: এগুলো শরীরের মাপ, এতে ঢিলা যোগ করুন। বাকি মাপ তৈরি পোশাকের। সেলাইয়ের মার্জিন এর বাইরে বাড়তি রাখুন।|{x}: sukat ito ng katawan, dagdagan ng luwag. Ang lahat ng natitirang sukat ay sa tapos na damit. Magdagdag ng palugit para sa tahi (seam allowance).',
@@ -187,34 +218,45 @@ back:'رجّع القماش الزايد|بچا ہوا کپڑا واپس کری�
 spare:'خل زيادة من داخل عشان ينفع يتوسع|بعد میں ڈھیلا کرنے کے لیے اندر زیادہ کپڑا چھوڑیں|बाद में ढीला करने के लिए अंदर ज़्यादा कपड़ा छोड़ें|পরে ঢিলা করার জন্য ভেতরে বাড়তি কাপড় রাখুন|Mag-iwan ng palugit na tela sa loob para puwede pang paluwagin',
 over:'أوفرلوك من داخل|اندر کی سلائیوں پر اوورلاک کریں|अंदर की सिलाई पर ओवरलॉक करें|ভেতরের সেলাইয়ে ওভারলক করুন|I-overlock (edging) ang mga tahi sa loob',
 npic:'الموديل مثل الصورة المرفقة، والمقاسات من هذي الورقة|ڈیزائن ساتھ والی تصویر جیسا ہو، ناپ اس کاغذ کے مطابق|डिज़ाइन साथ की तस्वीर जैसा हो, नाप इस काग़ज़ के हिसाब से|ডিজাইন সঙ্গের ছবির মতো, মাপ এই কাগজ অনুযায়ী|Gayahin ang disenyo sa kasamang larawan; sundin ang sukat sa papel na ito',
+// التركيب
+bead:'خرز|موتی (بیڈز)|मोती (बीड्स)|পুঁতি (বিডস)|Beads',seq:'ترتر|سیکوئن (ستارہ ورک)|सीक्विन (सितारा वर्क)|সিকুইন (চুমকি)|Sequins',lac:'دانتيل|لیس|लेस|লেস|Lace',
+trim:'كلف (شريط زينة)|سجاوٹی پٹی (بارڈر)|सजावटी पट्टी (बॉर्डर)|সাজানোর ফিতা (বর্ডার)|Palamuting ribbon (trim)',emb:'تطريز|کڑھائی (ایمبرائیڈری)|कढ़ाई (एम्ब्रॉयडरी)|এমব্রয়ডারি (সুতার কাজ)|Burda (embroidery)',
+cry:'كريستال|کرسٹل (نگ)|क्रिस्टल (नग)|ক্রিস্টাল (পাথর)|Crystal (rhinestones)',ruf:'كشكش|جھالر (فرل)|झालर (फ्रिल)|ঝালর (ফ্রিল)|Ruffle',bow:'فيونكة|بو (تتلی نما گرہ)|बो (तितली जैसी गाँठ)|বো (প্রজাপতির মতো গিঁট)|Laso (bow)',
+flo:'ورد قماش|کپڑے کے پھول|कपड़े के फूल|কাপড়ের ফুল|Bulaklak na tela',btn:'أزرار زينة|سجاوٹی بٹن|सजावटी बटन|সাজানোর বোতাম|Pandekorasyong butones',
+pat:'رسمة من عندي|ساتھ دی گئی تصویر جیسا ڈیزائن|साथ दी गई तस्वीर जैसा डिज़ाइन|সঙ্গে দেওয়া ছবির মতো ডিজাইন|Disenyong nasa larawan',oad:'شي ثاني|دیگر|अन्य|অন্যান্য|Iba pa',
+both:'على الجهتين|دائیں اور بائیں دونوں طرف|दाएँ और बाएँ दोनों तरफ़|ডান ও বাম দুই পাশে|Parehong kaliwa at kanan',adh:'التركيب والزينة|سجاوٹ: یہاں لگائیں|सजावट: यहाँ लगाएँ|সাজসজ্জা: এখানে লাগান|Dekorasyon: dito ilagay',wid:'العرض|چوڑائی|चौड़ाई|চওড়া|Lapad',
+np2:'مكان التركيب والزينة في الورقة الثانية|سجاوٹ کی جگہ دوسرے صفحے پر دیکھیں|सजावट की जगह दूसरे पेज पर देखें|সাজসজ্জার জায়গা দ্বিতীয় পৃষ্ঠায় দেখুন|Tingnan sa ikalawang pahina kung saan ilalagay ang dekorasyon',
+oth:'غير الرسمة|ڈرائنگ سے مختلف|चित्र से अलग|আঁকা ছবির চেয়ে আলাদা|Iba sa drawing',more:'تفاصيل أخرى|مزید تفصیل|और जानकारी|আরও বিবরণ|Iba pang detalye',
 // عناوين
 front:'قدام|سامنے|आगे|সামনে|Harap',rear:'ورا|پیچھے|पीछे|পেছনে|Likod',line:'من طرف لطرف|ایک سرے سے دوسرے سرے تک|एक सिरे से दूसरे सिरे तक|এক মাথা থেকে আরেক মাথা|Mula dulo hanggang dulo',ring:'دوران كامل، مو نصف|پوری گولائی، آگے + پیچھے (آدھی نہیں)|पूरी गोलाई, आगे + पीछे (आधी नहीं)|পুরো ঘের, সামনে + পেছনে (অর্ধেক নয়)|Buong ikot, harap + likod (hindi kalahati)',cm:'سم|سینٹی میٹر|सेमी|সেমি|cm',inch:'إنش|انچ|इंच|ইঞ্চি|pulgada'};
 for(const k in D)D[k]=D[k].split('|');
 const tr=(k,g)=>D[k][LG.indexOf(g)];
-const HOW={sh:'من ورا، من طرف كتف لطرف الثاني',ch:'لفّي المتر حول أوسع مكان في الصدر',wa:'لفّي المتر حول أنحف مكان',hip:'لفّي المتر حول أعرض مكان في الورك',hem:'دوران القطعة كامل من تحت. قيسي قطعة عندك واضربي في 2',len:'من الكتف جنب الرقبة لين وين تبين توصل',lw:'من الخصر لين وين تبين توصل',nf:'من الكتف جنب الرقبة نزول لأوطى نقطة في الرقبة',nw:'من طرف الرقبة للطرف الثاني',nb:'كم تنزل الرقبة من ورا',ng:'لفّي المتر حول الرقبة، وخلي أصبع بينهم',tw:'من ورا، من الكتف جنب الرقبة لين الخصر',w2:'من الخصر لين أعرض مكان في الورك',sl:'من طرف الكتف لين وين تبين توصل',arm:'لفّي المتر حول الذراع من فوق، تحت الإبط بشوي',cu:'دوران نهاية الكم كامل',zip:'اتركيه فاضي إذا ما تدرين',slt:'من تحت لفوق',ins:'من بين الرجلين لين تحت',th:'لفّي المتر حول أعرض مكان في الفخذ',leg:'دوران نهاية الرجل كامل'};
+const HOW={sh:'من ورا، من طرف كتف لطرف الثاني',ch:'لفّي المتر حول أوسع مكان في الصدر',wa:'لفّي المتر حول أنحف مكان',hip:'لفّي المتر حول أعرض مكان في الورك',hem:'دوران القطعة كامل من تحت. قيسي قطعة عندك واضربي في 2',len:'من الكتف جنب الرقبة لين وين تبين توصل',lw:'من الخصر لين وين تبين توصل',nf:'من الكتف جنب الرقبة نزول لأوطى نقطة في الرقبة',nw:'من طرف الرقبة للطرف الثاني',nb:'كم تنزل الرقبة من ورا',ng:'لفّي المتر حول الرقبة، وخلي أصبع بينهم',tw:'من ورا، من الكتف جنب الرقبة لين الخصر',w2:'من الخصر لين أعرض مكان في الورك',sl:'من طرف الكتف لين وين تبين توصل',arm:'لفّي المتر حول الذراع من فوق، تحت الإبط بشوي',cu:'دوران نهاية الكم كامل',zip:'اتركيه فاضي إذا ما تدرين',slt:'من تحت لفوق',trl:'كم يزيد الطول من ورا عن قدام',ins:'من بين الرجلين لين تحت',th:'لفّي المتر حول أعرض مكان في الفخذ',leg:'دوران نهاية الرجل كامل'};
 const RING=new Set(['ch','wa','hip','hem','ng','arm','cu','th','leg']),BODY=new Set(['ch','wa','hip','arm','th']);
-const N6=['round','v','square','boat','stand','collar'],S5=['s1','bell','cuff','puff','s0'],base={sh:39,ch:96,wa:78,hip:104,tw:42,len:145,hem:240,nf:10,nw:18,nb:3,ng:38,sl:58,arm:32,cu:18,zip:55,slt:50};
+const N6=['round','v','square','boat','heart','off','stand','collar'],S5=['s1','bell','cuff','puff','frill','s0'],SH=['aline','str','mer','ple','tie','trn'],base={sh:39,ch:96,wa:78,hip:104,tw:42,len:145,hem:240,nf:10,nw:18,nb:3,ng:38,sl:58,arm:32,cu:18,zip:55,slt:50,trl:40};
 const mk=(b,m,o)=>({b,m:{...base,...m},o});
 const G={
-dress:mk('top',{},{neck:N6,sleeve:S5,waist:['seam','loose','elas','belt'],close:['zb','zs','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l2','l1','l0']}),
-evening:mk('top',{hem:200,len:150,nf:14},{neck:['v','round','square','boat'],sleeve:['s0','s1','bell','puff'],waist:['seam','loose','belt'],close:['zb','zs'],pocket:['p0','p1'],slit:['tf','t0','tb','ts'],lining:['l2','l1','l0']}),
+dress:mk('top',{},{neck:N6,shape:SH,sleeve:S5,waist:['seam','loose','elas','belt'],close:['zb','zs','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l2','l1','l0']}),
+evening:mk('top',{hem:200,len:150,nf:14},{neck:['v','round','heart','off','square','boat'],shape:SH,sleeve:['s0','s1','bell','puff','frill'],waist:['seam','loose','belt'],close:['zb','zs'],pocket:['p0','p1'],slit:['tf','t0','tb','ts'],lining:['l2','l1','l0']}),
 abaya:mk('top',{sh:42,ch:120,hip:130,hem:200,sl:60,arm:44,cu:36,nf:12},{neck:['v','round','stand','collar'],sleeve:['bell','s1','cuff'],waist:['loose','belt'],close:['op','sn','bf','zf'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l0','l2','l1']}),
 jalabiya:mk('top',{sh:42,ch:116,hip:124,hem:190,arm:42,cu:34},{neck:['round','v','square','stand'],sleeve:['bell','s1','cuff'],waist:['loose','belt','elas'],close:['bh','nc','zf','zb'],pocket:['p1','p0'],slit:['t0','ts','tf'],lining:['l0','l2','l1']}),
 kaftan:mk('top',{sh:46,ch:130,wa:114,hip:136,hem:210,sl:52,arm:54,cu:60,nf:16},{neck:['v','round','stand'],sleeve:['bell','s1'],waist:['belt','loose','elas'],close:['nc','bh','op','bf'],pocket:['p0','p1'],slit:['t0','ts','tf'],lining:['l0','l2','l1']}),
-skirt:mk('skirt',{wa:74,hip:102,w2:20,lw:95,hem:180,zip:20,slt:35},{waist:['band','elas'],close:['zb','zs','zf','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l1','l0']}),
+skirt:mk('skirt',{wa:74,hip:102,w2:20,lw:95,hem:180,zip:20,slt:35},{shape:SH,waist:['band','elas'],close:['zb','zs','zf','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l1','l0']}),
 blouse:mk('top',{ch:100,wa:90,len:62,hem:104,zip:25,slt:10},{neck:N6,sleeve:S5,waist:['loose','seam','elas','belt'],close:['nc','bf','zb','bh'],pocket:['p0'],slit:['t0','ts'],lining:['l0','l2','l1']}),
 shirt:mk('top',{ch:108,len:74,hem:110,slt:12},{neck:['collar','stand'],sleeve:['cuff','s1','puff'],waist:['loose','belt'],close:['bf','sn'],pocket:['p0'],slit:['t0','ts'],lining:['l0']}),
 pants:mk('pants',{wa:74,hip:102,lw:104,ins:76,th:60,leg:44},{waist:['band','elas'],close:['zf','zs','zb','nc'],pocket:['p1','p0'],lining:['l0','l1']}),
 jump:mk('jump',{len:150,ins:76,th:62,leg:50},{neck:N6,sleeve:S5,waist:['seam','elas','belt'],close:['zb','zf','bf'],pocket:['p1','p0'],lining:['l0','l2','l1']}),
 jacket:mk('top',{sh:41,ch:106,wa:96,len:70,hem:112,nf:30,arm:36,cu:26,slt:15,zip:40},{neck:['lapel','round','stand','collar'],sleeve:['s1','bell','cuff'],waist:['loose','seam','belt'],close:['bf','op','zf','sn'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l1','l2','l0']}),
-kids:mk('top',{sh:28,ch:64,wa:58,hip:70,tw:26,len:75,hem:150,sl:34,arm:22,cu:14,nf:6,nw:14,nb:2,ng:28,zip:32,slt:10},{neck:['round','square','collar','boat'],sleeve:['puff','s1','cuff','s0'],waist:['seam','elas','loose','belt'],close:['zb','bf','nc'],pocket:['p0','p1'],lining:['l2','l1','l0']}),
-uniform:mk('top',{sh:36,ch:88,wa:76,hip:94,tw:39,len:122,hem:170,sl:54,arm:32,cu:20,nf:9,slt:20},{neck:['collar','round','v','stand'],sleeve:['cuff','s1','s0'],waist:['seam','loose','elas','belt'],close:['zb','bf','zf'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l0','l2','l1']})};
-const ONAME={neck:'الرقبة',sleeve:'الكم',waist:'الخصر',close:'كيف تنفتح؟',fit:'الوسع',pocket:'الجيوب',slit:'فتحة من تحت',lining:'البطانة'};
-const FAB=['given','crepe','chif','satin','silk','cotton','linen','velvet','lace','jersey','tulle','wool','denim'],COL=['c0','black','white','off','navy','blue','beige','brown','grey','red','maroon','pink','green','olive','purple','yellow','gold'],EX=['ntry','wash','back','spare','over'];
-let S={g:'dress',o:{},m:{},basis:'body',lang:'ur',fab:'given',col:'c0',ex:['ntry'],note:''},photo=null,step=1;
-try{const x=JSON.parse(localStorage.getItem('tailor-sheet'));if(x&&G[x.g])S={...S,...x}}catch{}
+kids:mk('top',{sh:28,ch:64,wa:58,hip:70,tw:26,len:75,hem:150,sl:34,arm:22,cu:14,nf:6,nw:14,nb:2,ng:28,zip:32,slt:10},{neck:['round','square','collar','boat'],shape:['aline','ple','tie','str'],sleeve:['puff','s1','frill','cuff','s0'],waist:['seam','elas','loose','belt'],close:['zb','bf','nc'],pocket:['p0','p1'],lining:['l2','l1','l0']}),
+uniform:mk('top',{sh:36,ch:88,wa:76,hip:94,tw:39,len:122,hem:170,sl:54,arm:32,cu:20,nf:9,slt:20},{neck:['collar','round','v','stand'],shape:['aline','ple','str'],sleeve:['cuff','s1','s0'],waist:['seam','loose','elas','belt'],close:['zb','bf','zf'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l0','l2','l1']})};
+const ONAME={neck:'الرقبة وفتحة الصدر',shape:'شكله من تحت',sleeve:'الكم',waist:'الخصر',close:'كيف تنفتح؟',fit:'الوسع',pocket:'الجيوب',slit:'فتحة من تحت',lining:'البطانة'};
+const FAB=['given','crepe','chif','satin','silk','cotton','linen','velvet','lace','jersey','tulle','wool','denim'],COL=['c0','black','white','offw','navy','blue','beige','brown','grey','red','maroon','pink','green','olive','purple','yellow','gold'],EX=['ntry','wash','back','spare','over'];
+let S={g:'dress',o:{},m:{},basis:'body',lang:'ur',fab:'given',col:'c0',ex:['ntry'],note:'',x:{},ad:[],tt:{}},photo=null,step=1;
+try{const x=JSON.parse(localStorage.getItem('tailor-sheet'));if(x&&G[x.g])S={...S,...x};if(S.col==='off')S.col='offw'}catch{}
+const esc=x=>{const e=document.createElement('i');e.textContent=x;return e.innerHTML};
 const save=()=>{try{localStorage.setItem('tailor-sheet',JSON.stringify(S))}catch{}};
-const opt=k=>{const a=G[S.g].o[k];return a?(a.includes(S.o[k])?S.o[k]:a[0]):null};
+const OFF={close:'nc',pocket:'p0',slit:'t0'},isX=k=>S.o[k]==='x';
+const opt=k=>{const a=G[S.g].o[k];return a&&isX(k)?OFF[k]||a[0]:a?(a.includes(S.o[k])?S.o[k]:a[0]):null};
 const zipped=()=>opt('close')?.[0]==='z';
 function keys(g=S.g,O=opt){const b=G[g].b,L=[];
  if(b==='pants')return ['wa','hip','lw','ins','th','leg'];
@@ -222,23 +264,26 @@ function keys(g=S.g,O=opt){const b=G[g].b,L=[];
  else{const lo=O('waist')==='loose';L.push('sh','ch');if(!lo)L.push('wa');if(b==='jump'||G[g].m.len>74)L.push('hip');if(b==='top')L.push('hem');L.push('len');
   if(['stand','collar'].includes(O('neck')))L.push('ng');else L.push('nf','nw','nb');if(!lo)L.push('tw');
   if(O('sleeve')!=='s0')L.push('sl','arm','cu');if(b==='jump')L.push('ins','th','leg')}
- if(['zb','zs'].includes(O('close')))L.push('zip');if(O('slit')&&O('slit')!=='t0')L.push('slt');return L}
+ if(['zb','zs'].includes(O('close')))L.push('zip');if(O('slit')&&O('slit')!=='t0')L.push('slt');if(O('shape')==='trn')L.push('trl');return L}
+const DEF=(g,O)=>{const d={...G[g].m};if(O('sleeve')==='bell'&&d.cu<30)d.cu*=2;if(O('shape')==='str')d.hem=Math.round(d.hip*1.08);if(O('neck')==='off')d.nw=Math.round(d.sh*.95);return d};
 const num=k=>{const x=parseFloat(S.m[k]);return x>0?x:null};
 const inch=c=>{const q=Math.round(c/2.54*4),w=Math.floor(q/4);return (w||(q%4?'':'0'))+['','¼','½','¾'][q%4]};
 const ltr=i=>'ABCDEFGHIJKLMNOPQRS'[i];
 
 // ===== الرسم =====
 function draw(g,o){ // o: {O, v, K, T, act, mini}
- const O=o.O,b=G[g].b,d={...G[g].m};if(O('sleeve')==='bell'&&d.cu<30)d.cu*=2;const K=o.K||[],v=k=>{const x=o.v&&o.v(k);return x&&x>d[k]*.3&&x<d[k]*2.5?x:d[k]};
+ const O=o.O,b=G[g].b,d=DEF(g,O),K=o.K||[],v=k=>{const x=o.v&&o.v(k);return x&&x>d[k]*.3&&x<d[k]*2.5?x:d[k]};
  const wst=O('waist'),slv=O('sleeve'),cl=O('close'),nk=O('neck'),sl_=O('slit'),lo=wst==='loose'&&b==='top',low=b==='pants'||b==='skirt';
  const L=low?v('lw'):v('len'),half=Math.max(b==='skirt'||b==='top'?v('hem')/4:v('hip')/4+v('leg')/5,low?0:v('sh')/2+(slv==='s0'?4:v('sl')*.62+v('cu')*.2),low?v('hip')/4:v('ch')/4);
  const s=Math.min(430/L,163/half),y0=40,CX=[238,668];
  const tw=lo?d.tw*L/d.len:Math.min(v('tw'),L*.85),wy=low?y0:y0+tw*s,hy=low?y0+(b==='skirt'?v('w2'):(v('lw')-v('ins'))*.72)*s:wy+(tw*.48)*s,ey=y0+L*s;
  const cr=b==='jump'||b==='pants'?ey-Math.min(v('ins'),L*.8)*s:0,longish=b!=='top'||K.includes('hip')||o.mini&&d.len>74;
  const shx=v('sh')*s/2,bx=v('ch')*s/4,wx=v('wa')*s/4,hx=v('hip')*s/4,ex=v('hem')*s/4,col=nk==='stand'||nk==='collar';
- const nx=low?0:Math.min((col?v('ng')/6:nk==='boat'?Math.max(v('nw'),v('sh')*.62)/2:v('nw')/2)*s,shx*.85),ys=y0+(shx-nx)*.22,ay=y0+(tw*.56)*s;
+ const nx=low?0:Math.min((col?v('ng')/6:nk==='boat'?Math.max(v('nw'),v('sh')*.62)/2:nk==='off'?Math.max(v('nw'),v('sh')*.9)/2:v('nw')/2)*s,shx*(nk==='off'?.97:.85)),ys=y0+(shx-nx)*.22,ay=y0+(tw*.56)*s;
  // حافة الجنب من تحت الإبط إلى الذيل
  const side=[];if(!low)side.push([bx,ay]);if(low)side.push([wx,wy]);else if(!lo)side.push([wx,wy]);if(longish&&hy<ey-4&&(!cr||hy<cr+1))side.push([hx,hy]);
+ if(O('shape')==='mer'&&!cr){const L0=side[side.length-1];side.push([Math.min(L0[0]*.86,ex*.8),L0[1]+(ey-L0[1])*.55])}
+ const TR=O('shape')==='trn'&&!o.mini?Math.min(v('trl')*s,95):0;
  const legG=Math.max(3,hx*.5-v('leg')*s/4),lg=cr?[legG+v('leg')*s/2,ey]:null;if(!cr)side.push([ex,ey-Math.min(8,ex*.05)]);else side.push([Math.min(hx*1.03,Math.max(hx*.9,v('th')*s/2)),cr],lg);
  const sx=y=>{for(let i=1;i<side.length;i++)if(y<=side[i][1]){const[a,c]=side[i-1],[e,f]=side[i];return a+(e-a)*Math.max(0,(y-c)/(f-c||1))}return side[side.length-1][0]};
  const R=(cx,k)=>(x,y)=>`${(cx+k*x).toFixed(1)} ${y.toFixed(1)}`;
@@ -253,15 +298,19 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
   // الجسم
   const dn=nd(bk);let P;const down=p=>side.slice(1).map((q,i)=>{const pr=side[i];return `Q${p(pr[0]+(q[0]-pr[0])*(q[0]<pr[0]?.75:.35),pr[1]+(q[1]-pr[1])*.55)} ${p(...q)}`}).join(' ');
   const up=()=>side.slice(0,-1).map((q,i)=>[q,side[i+1]]).reverse().map(([q,n])=>`Q${l(q[0]+(n[0]-q[0])*(n[0]<q[0]?.75:.35),q[1]+(n[1]-q[1])*.55)} ${l(...q)}`).join(' ');
-  const bot=cr?`L${r(lg[0]-v('leg')*s/2,ey)} L${r(0,cr)} L${l(lg[0]-v('leg')*s/2,ey)} L${l(...lg)}`:`Q${r(0,ey+Math.min(8,ex*.05))} ${l(...side[side.length-1])}`;
+  const bot=cr?`L${r(lg[0]-v('leg')*s/2,ey)} L${r(0,cr)} L${l(lg[0]-v('leg')*s/2,ey)} L${l(...lg)}`:`Q${r(0,ey+Math.min(8,ex*.05)+(bk?TR*2:0))} ${l(...side[side.length-1])}`;
   if(low)P=`M${r(wx,wy)} ${down(r)} ${bot} ${up()} Z`;
-  else{const ne=nk==='v'&&!bk||nk==='lapel'&&!bk?`L${r(0,y0+dn)} L${r(nx,y0)}`:nk==='square'?`L${l(nx*.92,y0+dn)} L${r(nx*.92,y0+dn)} L${r(nx,y0)}`:`C${l(nx*.97,y0+dn*1.33)} ${r(nx*.97,y0+dn*1.33)} ${r(nx,y0)}`;
+  else{const ne=nk==='v'&&!bk||nk==='lapel'&&!bk?`L${r(0,y0+dn)} L${r(nx,y0)}`:nk==='heart'&&!bk?`L${l(nx*.92,y0+dn*.7)} Q${l(nx*.5,y0+dn*.3)} ${r(0,y0+dn)} Q${r(nx*.5,y0+dn*.3)} ${r(nx*.92,y0+dn*.7)} L${r(nx,y0)}`:nk==='square'?`L${l(nx*.92,y0+dn)} L${r(nx*.92,y0+dn)} L${r(nx,y0)}`:`C${l(nx*.97,y0+dn*1.33)} ${r(nx*.97,y0+dn*1.33)} ${r(nx,y0)}`;
    P=`M${r(nx,y0)} L${r(shx,ys)} Q${r(shx-7,(ys+ay)/2)} ${r(bx,ay)} ${down(r)} ${bot} ${up()} Q${l(shx-7,(ys+ay)/2)} ${l(shx,ys)} L${l(nx,y0)} ${ne}Z`}
   out+=`<path ${st} d="${P}"/>`;
   const ink=(dd,w=1.8,x='')=>out+=`<path d="${dd}" fill="none" stroke="#161a19" stroke-width="${w}" ${x}/>`;
   if(nk==='stand')out+=`<path ${st} d="M${l(nx,y0)} L${l(nx*.9,y0-13)} Q${r(0,y0-(bk?16:4))} ${r(nx*.9,y0-13)} L${r(nx,y0)} Q${r(0,y0+dn*1.3)} ${l(nx,y0)}Z"/>`;
   if(nk==='collar')out+=bk?`<path ${st} d="M${l(nx,y0)} Q${r(0,y0-14)} ${r(nx,y0)} L${r(nx*1.25,y0+14)} Q${r(0,y0+4)} ${l(nx*1.25,y0+14)}Z"/>`:[r,l].map(p=>`<path ${st} d="M${p(nx,y0-3)} L${p(0,y0+dn)} L${p(nx*.75,y0+dn+13)} L${p(nx*1.35,y0+9)}Z"/>`).join('');
   if(nk==='lapel'&&!bk)out+=[r,l].map(p=>`<path ${st} d="M${p(nx,y0-3)} L${p(0,y0+dn)} L${p(shx*.62,y0+dn*.52)} L${p(shx*.5,y0+dn*.4)} L${p(shx*.68,y0+dn*.33)} L${p(nx*1.35,y0+3)}Z"/>`).join('');
+  const shp=O('shape'),t0=low?wy+8:lo?ay+20:wy;
+  if(shp==='ple')for(let i=-3;i<=3;i++)ink(`M${r(sx(t0)*i/4,t0+4)} L${r(ex*i/4,ey)}`,1.2);
+  if(shp==='tie')for(const q of [.34,.67]){const y=t0+(ey-t0)*q,w=sx(y);let z=`M${l(w,y)}`;for(let i=0;i<9;i++)z+=` Q${r(-w+w*2*(i+.5)/9,y+(i%2?-5:11))} ${r(-w+w*2*(i+1)/9,y)}`;ink(z,1.5)}
+  if(slv==='frill'&&SE)for(const p of [r,l]){const[a,c]=SE,q=Math.min(8*s,24),ix=a-uy*cuw,iy=c+ux*cuw;ink(`M${p(a-ux*q,c-uy*q)} Q${p((a+ix)/2-ux*q+4,(c+iy)/2-uy*q+6)} ${p(ix-ux*q,iy-uy*q)}`,1.6);for(const e of [.3,.6])ink(`M${p(a-ux*q+(ix-a)*e,c-uy*q+(iy-c)*e)} L${p(a+(ix-a)*e,c+(iy-c)*e)}`,1.1)}
   // الخصر
   if(!lo||low){const e=low?Math.min(4*s,14):0;
    if(wst==='seam')ink(`M${l(wx,wy)} Q${r(0,wy+6)} ${r(wx,wy)}`);
@@ -286,9 +335,10 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
   if(sl_==='tf'&&!bk||sl_==='tb'&&bk)out+=`<path d="M${(cx+(bk?0:slx)-5).toFixed(1)} ${ey+3} L${(cx+(bk?0:slx)).toFixed(1)} ${ey-sh_} L${(cx+(bk?0:slx)+5).toFixed(1)} ${ey+3}Z" fill="#fff" stroke="#161a19" stroke-width="1.8"/>`;
   if(sl_==='ts')for(const p of [r,l])ink(`M${p(sx(ey-sh_),ey-sh_)} L${p(ex-6,ey-1)}`,1.8);
   if(o.mini)return;
+  if(o.clean){out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#161a19">${o.T[bk]}</text>`;return}
   // ===== المقاسات =====
   const X=x=>cx+x,tag=(k,x,y)=>{if(!K.includes(k))return;x=Math.max(30,Math.min(x,850));const val=o.v&&o.v(k),A=o.act===k;an+=`<g><rect x="${x-28}" y="${y-11}" width="56" height="22" rx="11" fill="${A?'#ffcf33':'#fff'}" stroke="#b3380b" stroke-width="${A?2.4:1.3}"/><text x="${val?x-15:x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#b3380b">${ltr(K.indexOf(k))}</text>${val?`<text x="${x+8}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#161a19">${val}</text>`:''}</g>`};
-  const ln=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#b3380b" stroke-width="1.8" marker-start="url(#ah)" marker-end="url(#ah)"/>`},ld=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#8b9490" stroke-width="1"/>`},rg=(k,x,y,rx,ry=6,rot=0)=>{if(K.includes(k))an+=`<ellipse transform="translate(${x} ${y}) rotate(${rot})" rx="${rx}" ry="${ry}" fill="none" stroke="#1d4f91" stroke-width="1.8" stroke-dasharray="6 4"/>`};
+  const ln=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#b3380b" stroke-width="1.8" marker-start="url(#ah${AH+1})" marker-end="url(#ah${AH+1})"/>`},ld=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#8b9490" stroke-width="1"/>`},rg=(k,x,y,rx,ry=6,rot=0)=>{if(K.includes(k))an+=`<ellipse transform="translate(${x} ${y}) rotate(${rot})" rx="${rx}" ry="${ry}" fill="none" stroke="#1d4f91" stroke-width="1.8" stroke-dasharray="6 4"/>`};
   const off=['bf','bh','op','zf','sn'].includes(cl)||nk==='lapel';
   if(!bk){const q=w=>X(off?-Math.max(32,Math.min(w*.5,60)):0);
    if(!low){ld('sh',X(-shx),ys,X(-shx),8);ld('sh',X(shx),ys,X(shx),8);ln('sh',X(-shx),13,X(shx),13);tag('sh',X(0),13);
@@ -314,31 +364,61 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
     const mx=-SE[0]+uy*cuw/2,my=SE[1]+ux*cuw/2;rg('cu',X(mx),my,cuw/2,5,-37);const cxx=Math.max(X(-SE[0])-4,470);ld('cu',X(mx),my,cxx,my+30);tag('cu',cxx,my+34)}
    if(cl==='zb'){const y=top0+zl*.8;ld('zip',X(0),y,X(Math.max(sx(Math.max(y,low?0:ay)),hx)+26),y+30);tag('zip',X(Math.max(sx(Math.max(y,low?0:ay)),hx)+44),y+36)}
    if(cl==='zs'){const y=(za+zz)/2;ld('zip',X(sx(y)-5),y,X(hx+40),y+(SE?52:10));tag('zip',X(hx+56),y+(SE?56:12))}
+   if(TR){ln('trl',X(0),ey+4,X(0),ey+TR+4);tag('trl',X(48),ey+TR*.5+2)}
    if(sl_==='tb'){ln('slt',X(11),ey,X(11),ey-sh_);tag('slt',X(44),ey-sh_*.5)}
    if(sl_==='ts'){ln('slt',X(sx(ey-sh_)+12),ey-sh_,X(ex+10),ey-3);tag('slt',X(Math.max((sx(ey-sh_)+ex)/2,0)+44),ey-sh_*.5-4)}
   }
-  out+=`<text x="${cx}" y="${ey+36}" text-anchor="middle" font-size="19" font-weight="700" fill="#161a19">${o.T[bk]}</text>`});
+  out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#161a19">${o.T[bk]}</text>`});
+ if(o.clean){GEO={s,y0,ey,CX};an+=ads(!!o.view)}
  if(o.mini){const w=half*s+8;return `<svg viewBox="${238-Math.max(w,120)} 18 ${Math.max(w,120)*2} ${ey-6}" direction="ltr" aria-hidden="true">${out}</svg>`}
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 ${Math.round(ey+48)}" direction="ltr" role="img" aria-label="رسم القطعة من قدام وورا مع المقاسات"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b3380b"/></marker></defs>${out}${an}</svg>`}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.view==='f'?'26 0 424':o.view==='b'?'456 0 424':'0 0 880'} ${Math.round(ey+48+TR)}" direction="ltr" role="img" aria-label="رسم القطعة من قدام وورا مع المقاسات"><defs><marker id="ah${++AH}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b3380b"/></marker></defs>${out}${an}</svg>`}
 
+let GEO=null,AH=0;
+// الزينة: المكان محفوظ بالسنتيمتر من نص القطعة، وبالنسبة للطول
+const pos=(a,m)=>[GEO.CX[a.b]+(m?-1:1)*a.u*GEO.s,GEO.y0+a.v*(GEO.ey-GEO.y0)];
+const ads=big=>S.ad.map((a,i)=>[0,1].map(m=>{if(m&&!a.m)return '';const[x,y]=pos(a,m),w=(a.w||(a.img?14:0))*GEO.s,h=w*(a.r||1),k=big?17:13;
+ return `<g class="mk" data-i="${i}" data-m="${m}" ${big?`tabindex="0" role="button" aria-label="${D[a.t][0]} رقم ${i+1}. حرّكيها بالأسهم"`:''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${a.img?`<image href="${a.img}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" ${m?'transform="scale(-1 1)"':''}/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="#b3380b" stroke-dasharray="4 3"/>`:''}<circle cx="${a.img?w/2+k*.6:0}" cy="${a.img?-h/2-k*.6:0}" r="${k}" fill="#b3380b" stroke="#fff" stroke-width="2.5"/><text x="${a.img?w/2+k*.6:0}" y="${(a.img?-h/2-k*.6:0)+k*.38}" text-anchor="middle" font-size="${k*1.15}" font-weight="700" fill="#fff">${i+1}</text></g>`}).join('')).join('');
+const pic2=(g,view)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],clean:1,view});
 const pic=(g='ar',act)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],act});
 // ===== الواجهة =====
 const chips=(name,ks,cur,f=k=>D[k][0],type='radio')=>ks.map(k=>`<label><input type="${type}" name="${name}" value="${k}" ${[].concat(cur).includes(k)?'checked':''}><span>${f(k)}</span></label>`).join('');
-function view(n){step=n;[1,2,3,4].forEach(i=>$('s'+i).hidden=i!==n);document.querySelectorAll('nav button').forEach(b=>+b.dataset.v===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
- if(n===1)home();if(n===2)shape();if(n===3)meas();if(n===4)sheet();scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}
+function view(n){step=n;[1,2,3,4,5].forEach(i=>$('s'+i).hidden=i!==n);document.querySelectorAll('nav button').forEach(b=>+b.dataset.v===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ if(n===1)home();if(n===2)shape();if(n===3)meas();if(n===5)place();if(n===4){sheet();txbox()}scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}
 function home(){$('gs').innerHTML=Object.keys(G).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1})}${D[g][0]}</button>`).join('')}
 $('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g!==S.g){S.g=b.dataset.g;S.o={}}save();view(2)};
-function shape(){$('h2').textContent=D[S.g][0];const o=G[S.g].o;let h='';for(const k in ONAME){if(k==='fit')h+=`<fieldset><legend>${ONAME.fit}</legend><div class="ch">${chips('fit',['f1','f2','f3'],fit())}</div></fieldset>`;else if(o[k]&&o[k].length>1)h+=`<fieldset><legend>${ONAME[k]}</legend><div class="ch">${chips(k,o[k],opt(k))}</div></fieldset>`}
- h+=`<fieldset><legend>القماش</legend><div class="ch">${chips('fab',FAB,S.fab)}</div></fieldset><fieldset><legend>اللون</legend><div class="ch">${chips('col',COL,S.col)}</div></fieldset>
+const nm=k=>k==='x'?'غيره':D[k][0],xin=(k,on)=>`<input class="in" style="margin-top:8px" data-x="${k}" maxlength="90" placeholder="اكتبي وش تبين" aria-label="اكتبي وش تبين" value="${esc(S.x[k]||'').replace(/"/g,'&quot;')}" ${on?'':'hidden'}>`;
+function shape(){$('h2').textContent=D[S.g][0];const o=G[S.g].o;let h='';for(const k in ONAME){if(k==='fit')h+=`<fieldset><legend>${ONAME.fit}</legend><div class="ch">${chips('fit',['f1','f2','f3'],fit())}</div></fieldset>`;else if(o[k])h+=`<fieldset><legend>${ONAME[k]}</legend><div class="ch">${chips(k,[...o[k],'x'],isX(k)?'x':opt(k),nm)}</div>${xin(k,isX(k))}</fieldset>`}
+ h+=`<fieldset><legend>القماش</legend><div class="ch">${chips('fab',[...FAB,'x'],S.fab,nm)}</div>${xin('fab',S.fab==='x')}</fieldset><fieldset><legend>اللون</legend><div class="ch">${chips('col',[...COL,'x'],S.col,nm)}</div>${xin('col',S.col==='x')}</fieldset>
  <fieldset><legend>قولي للخياط</legend><div class="ch">${chips('ex',EX,S.ex,k=>D[k][0].replace(/\.$/,''),'checkbox')}</div></fieldset>
  <fieldset><legend><label for="ph">صورة الموديل (اختياري)</label></legend><input type="file" id="ph" accept="image/*" style="max-width:100%"><p class="hint" id="phs">${photo?'الصورة مضافة، وتطلع في صفحة ثانية.':'تطلع في صفحة ثانية، وما ترتفع لأي مكان.'}</p></fieldset>
- <fieldset><legend><label for="nt">ملاحظة ثانية (اختياري)</label></legend><textarea class="in" id="nt" maxlength="140" rows="2"></textarea><p class="hint">تطلع بالعربي زي ما كتبتيها، وما تنترجم.</p></fieldset>`;
+ <fieldset><legend><label for="nt">تفاصيل أخرى (اختياري)</label></legend><textarea class="in" id="nt" maxlength="400" rows="4" placeholder="أي شي تبين الخياط يعرفه"></textarea><p class="hint">في آخر خطوة نساعدك تترجمين اللي كتبتيه.</p></fieldset>`;
  $('opts').innerHTML=h;$('nt').value=S.note;$('lv2').innerHTML=pic()}
+// ===== التركيب =====
+const ADT=['bead','seq','lac','trim','emb','cry','ruf','bow','flo','btn','pat','oad'];let adT='bead',side='f',pend=null,skip=0;
+const lv5=()=>{$('lv5').innerHTML=pic2('ar',side)};
+function place(){$('adt').innerHTML=chips('adt',ADT,adT);$('ads').innerHTML=chips('ads',['f','b'],side,k=>k==='f'?'قدام':'ورا');$('adf').hidden=adT!=='pat';lv5();cards()}
+function cards(){$('adl').innerHTML=S.ad.map((a,i)=>`<div class="card"><div class="ct"><span class="l big">${i+1}</span><b>${D[a.t][0]}</b><small>${a.b?'ورا':'قدام'}</small><button type="button" data-del="${i}" aria-label="احذفي رقم ${i+1}">حذف</button></div>
+ <input class="in" data-d="${i}" maxlength="120" placeholder="التفاصيل، مثل: خرز ذهبي صغير على طرف الرقبة" aria-label="التفاصيل" value="${esc(a.d||'').replace(/"/g,'&quot;')}">
+ <div class="cr"><label>العرض <input class="in" type="number" inputmode="decimal" min="1" max="200" data-w="${i}" value="${a.w||''}" placeholder="${a.img?14:''}"> سم</label><label><input type="checkbox" data-b="${i}" ${a.m?'checked':''}> على الجهتين</label></div></div>`).join('')}
+$('adt').onchange=e=>{adT=e.target.value;$('adf').hidden=adT!=='pat'};
+$('ads').onchange=e=>{side=e.target.value;lv5()};
+$('adi').onchange=async e=>{const f=e.target.files[0];pend=null;if(!f)return;try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const q=Math.min(1,420/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth*q);c.height=Math.max(1,im.naturalHeight*q);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);pend={img:c.toDataURL('image/png'),r:c.height/c.width};$('adm').textContent='الرسمة جاهزة. المسي المكان اللي تبينها فيه.'}catch{$('adm').textContent='ما قدرنا نفتح الصورة. جرّبي صورة ثانية.'}};
+const at=e=>{const v=$('lv5').firstChild,p=new DOMPoint(e.clientX,e.clientY).matrixTransform(v.getScreenCTM().inverse());return [p.x,p.y]},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const setPos=(a,x,y,m)=>{a.u=+(cl((x-GEO.CX[a.b])/GEO.s,-190/GEO.s,190/GEO.s)*(m?-1:1)).toFixed(1);a.v=+cl((y-GEO.y0)/(GEO.ey-GEO.y0),-.04,1.15).toFixed(3)};
+$('lv5').onclick=e=>{if(skip||e.target.closest('.mk')){skip=0;return}if(adT==='pat'&&!pend){$('adm').textContent='ارفعي الرسمة أول، وبعدها المسي المكان.';$('adi').focus();return}if(S.ad.length>=12){$('adh').textContent='وصلتي 12 قطعة. احذفي وحدة عشان تضيفين.';return}
+ const a={t:adT,b:side==='b'?1:0,w:'',d:'',m:0,...(adT==='pat'?pend:{})};setPos(a,...at(e));S.ad.push(a);save();lv5();cards()};
+$('lv5').onpointerdown=e=>{const g=e.target.closest('.mk');if(!g)return;const a=S.ad[g.dataset.i],m=+g.dataset.m,[x0,y0]=at(e),p0=pos(a,m);let mv=0;e.preventDefault();
+ const mo=q=>{const[x,y]=at(q);if(Math.hypot(x-x0,y-y0)>3)mv=1;if(!mv)return;setPos(a,p0[0]+x-x0,p0[1]+y-y0,m);$('lv5').querySelectorAll(`.mk[data-i="${g.dataset.i}"]`).forEach(n=>{const p=pos(a,+n.dataset.m);n.setAttribute('transform',`translate(${p[0]} ${p[1]})`)})};
+ const up=()=>{removeEventListener('pointermove',mo);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(mv){skip=1;setTimeout(()=>skip=0,50);save()}};addEventListener('pointermove',mo);addEventListener('pointerup',up);addEventListener('pointercancel',up)};
+$('lv5').addEventListener('touchstart',e=>{if(e.target.closest('.mk'))e.preventDefault()},{passive:false});
+$('lv5').onkeydown=e=>{const g=e.target.closest('.mk'),k={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key];if(!g||!k)return;e.preventDefault();const a=S.ad[g.dataset.i],m=+g.dataset.m,p=pos(a,m),i=g.dataset.i;setPos(a,p[0]+k[0],p[1]+k[1],m);save();lv5();$('lv5').querySelector(`.mk[data-i="${i}"][data-m="${m}"]`).focus()};
+$('adl').oninput=e=>{const t=e.target.dataset,v=e.target.value;if(t.d)S.ad[t.d].d=v;if(t.w)S.ad[t.w].w=v>0&&v<=200?+v:'';if(t.b)S.ad[t.b].m=e.target.checked?1:0;save();if(!t.d)lv5()};
+$('adl').onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;S.ad.splice(i,1);save();lv5();cards()};
 const fit=()=>S.o.fit||(opt('waist')==='loose'?'f3':'f2');
 $('opts').onsubmit=e=>e.preventDefault();
 $('opts').oninput=e=>{const t=e.target;if(t.id==='nt')S.note=t.value;else if(t.id==='ph'){const f=t.files[0];if(photo)URL.revokeObjectURL(photo);photo=f&&f.type.startsWith('image/')?URL.createObjectURL(f):null;$('phs').textContent=photo?'الصورة مضافة، وتطلع في صفحة ثانية.':'ما انضافت صورة.'}
- else if(t.name==='ex')S.ex=[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value);else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;save();$('lv2').innerHTML=pic()};
-const BD={ch:92,wa:74,hip:100,arm:30,th:58},ref=k=>S.basis==='body'&&BD[k]&&S.g!=='kids'?BD[k]:k==='cu'&&opt('sleeve')==='bell'&&G[S.g].m.cu<30?G[S.g].m.cu*2:G[S.g].m[k],WIDE=new Set(['cu','hem','leg','zip','slt','nf','nb']);
+ else if(t.name==='ex')S.ex=[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value);else if(t.dataset.x)S.x[t.dataset.x]=t.value;else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;if(t.type==='radio'){const q=$('opts').querySelector(`[data-x="${t.name}"]`);if(q){q.hidden=t.value!=='x';if(!q.hidden)q.focus()}}save();$('lv2').innerHTML=pic()};
+const BD={ch:92,wa:74,hip:100,arm:30,th:58},ref=k=>S.basis==='body'&&BD[k]&&S.g!=='kids'?BD[k]:DEF(S.g,opt)[k],WIDE=new Set(['trl','cu','hem','leg','zip','slt','nf','nb']);
 const odd=k=>{const x=num(k),d=ref(k);return x&&(WIDE.has(k)?x<d*.3||x>d*3.5:x<d*.55||x>d*1.8)};
 function cross(){const m=k=>keys().includes(k)?num(k):null,L=m('len')||m('lw'),W=[];
  if(L&&m('tw')&&m('tw')>=L)W.push('الطول لازم يكون أطول من المسافة للخصر.');if(L&&m('ins')&&m('ins')>=L-10)W.push('طول الرجل من داخل لازم يكون أقصر من الطول كامل.');
@@ -354,30 +434,41 @@ $('ms').oninput=e=>{const k=e.target.dataset.k,x=parseFloat(e.target.value);S.m[
 $('ms').addEventListener('focusin',e=>{if(e.target.dataset.k)$('lv3').innerHTML=pic('ar',e.target.dataset.k)});
 $('clr').onclick=()=>{S.m={};save();meas()};
 const LN={ur:'أردو (باكستان)',hi:'هندي',bn:'بنغالي',tl:'فلبيني'};
-const esc=x=>{const e=document.createElement('i');e.textContent=x;return e.innerHTML};
+const XK=()=>[...Object.keys(ONAME).filter(k=>G[S.g].o[k]&&isX(k)),...['fab','col'].filter(k=>S[k]==='x')];
+const texts=()=>[...new Set([...XK().map(k=>S.x[k]),...S.ad.map(a=>a.d),S.note].map(t=>(t||'').trim()).filter(Boolean))];
+// كلام الزبونة: ترجمتها لو موجودة، وتحتها العربي
+const free=(t,g)=>{const T=(S.tt[g+'|'+t]||'').trim();return (T?`<b lang="${g}" dir="${DIR[g]}">${esc(T)}</b>`:'')+(T?`<span class="ar">${esc(t)}</span>`:`<b dir="rtl" lang="ar">${esc(t)}</b>`)};
+const GL={ur:'ur',hi:'hi',bn:'bn',tl:'tl'};
+function txbox(){const T=texts(),g=S.lang;$('tx').hidden=!T.length;$('tx').innerHTML=T.length?`<fieldset class="box"><legend>ترجمي كلامك للخياط</legend><p style="margin:0 0 8px">اللي كتبتيه بنفسك يطلع بالعربي. اضغطي «ترجميها»، وانسخي الترجمة والصقيها هنا. تفتح لك ترجمة قوقل، وهي آلية وممكن تغلط.</p>${T.map((t,i)=>`<div class="tr"><span>${esc(t)}</span><a target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl=ar&tl=${GL[g]}&op=translate&text=${encodeURIComponent(t)}">ترجميها</a><input class="in" data-t="${i}" dir="auto" maxlength="600" aria-label="ترجمة: ${esc(t).replace(/"/g,'&quot;')}" placeholder="الصقي الترجمة هنا" value="${esc(S.tt[g+'|'+t]||'').replace(/"/g,'&quot;')}"></div>`).join('')}</fieldset>`:''}
+$('tx').oninput=e=>{const t=texts()[e.target.dataset.t];if(t){S.tt[S.lang+'|'+t]=e.target.value;save();sheet()}};
+const fitPage=s=>{const v=s.querySelector('.pic svg');s.style.padding=0;v.style.width='612px';let best=[0,720];for(let w=720;w<=1120;w+=40){s.style.width=w+'px';const q=Math.min(1,718/w,1020/s.offsetHeight);if(q>best[0])best=[q,w]}
+ s.style.width=s.style.padding=v.style.width='';s.style.setProperty('--z',best[0].toFixed(3));s.style.setProperty('--w',best[1]+'px')};
 function sheet(){$('lang').innerHTML=chips('lang',Object.keys(LN),S.lang,k=>LN[k]);const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,K=keys(),em=K.filter(k=>!num(k));
  const bi=k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`;
- $('miss').textContent=[em.length?`فيه ${em.length} مقاس فاضي من ${K.length}، والخياط ياخذها.`:'',...cross(),K.some(odd)?'فيه رقم غريب، راجعي المقاسات.':''].filter(Boolean).join(' ');
+ $('miss').textContent=[em.length?`فيه ${em.length} مقاس فاضي من ${K.length}، والخياط ياخذها.`:'',...cross(),K.some(odd)?'فيه رقم غريب، راجعي المقاسات.':'',XK().some(k=>!(S.x[k]||'').trim())?'اخترتي «غيره» وما كتبتي وش هو.':''].filter(Boolean).join(' ');
  const row=k=>{const i=K.indexOf(k),x=num(k);return `<tr><td style="width:28px"><span class="l">${ltr(i)}</span></td><td class="w"><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></td><td style="width:28px">${RING.has(k)?'<i style="display:block;width:20px;height:9px;border:2px dashed #1d4f91;border-radius:50%"></i>':''}</td><td class="n">${x||'<i class="e"></i>'}</td><td class="n">${x?inch(x):'<i class="e"></i>'}</td></tr>`};
  const tb=r=>`<table><thead><tr><th></th><th></th><th></th><th ${at}>${tr('cm',g)}</th><th ${at}>${tr('inch',g)}</th></tr></thead><tbody>${r.map(row).join('')}</tbody></table>`,h=Math.ceil(K.length/2);
- const sp=['neck','sleeve','waist','close','pocket','slit','lining'].map(opt).filter(Boolean).filter(k=>!(k==='l2'&&opt('sleeve')==='s0'));if(opt('lining')==='l2'&&opt('sleeve')==='s0')sp.push('l1');sp.push(fit());
+ const sp=['neck','shape','sleeve','waist','close','pocket','slit','lining'].filter(k=>!isX(k)).map(opt).filter(Boolean).filter(k=>!(k==='l2'&&opt('sleeve')==='s0'));if(opt('lining')==='l2'&&!isX('lining')&&opt('sleeve')==='s0')sp.push('l1');sp.push(fit());
  const bl=K.filter(k=>BODY.has(k)).map(k=>ltr(K.indexOf(k))).join(' · '),n1=S.basis==='body'?'nbod':'nfin',note=k=>`<li><b ${at}>${tr(k,g).replace('{x}',`<bdi>${bl}</bdi>`)}</b><span class="ar">${D[k][0].replace('{x}',`<bdi>${bl}</bdi>`)}</span></li>`;
- $('sheet').dir=DIR[g];$('sheet').innerHTML=`<header><h3><span ${at}>${tr(S.g,g)}</span><span class="ar">${D[S.g][0]}</span></h3><div class="fab"><span ${at}>${tr(S.fab,g)}${S.col!=='c0'?' – '+tr(S.col,g):''}</span><span class="ar">${D[S.fab][0]}${S.col!=='c0'?'، '+D[S.col][0]:''}</span></div></header>
+ const fx=k=>S[k]==='x'?(S.x[k]||'').trim():'',fc=[S.fab==='x'?free(fx('fab')||D.given[0],g):'',S.fab!=='x'||(S.col!=='x'&&S.col!=='c0')?`<span ${at}>${[S.fab!=='x'?tr(S.fab,g):'',S.col!=='x'&&S.col!=='c0'?tr(S.col,g):''].filter(Boolean).join(' – ')}</span><span class="ar">${[S.fab!=='x'?D[S.fab][0]:'',S.col!=='x'&&S.col!=='c0'?D[S.col][0]:''].filter(Boolean).join('، ')}</span>`:'',fx('col')?free(fx('col'),g):''].join('');
+ $('sheet').dir=DIR[g];$('sheet').innerHTML=`<header><h3><span ${at}>${tr(S.g,g)}</span><span class="ar">${D[S.g][0]}</span></h3><div class="fab">${fc}</div></header>
  <div class="pic">${pic(g)}</div><div class="key"><span><i style="width:32px;border-top:2px solid #b3380b"></i><span ${at}>${tr('line',g)}</span> (${D.line[0]})</span><span><i style="width:32px;height:11px;border:2px dashed #1d4f91;border-radius:50%"></i><span ${at}>${tr('ring',g)}</span> (${D.ring[0]})</span></div>
- <div class="tabs">${tb(K.slice(0,h))}${tb(K.slice(h))}</div><ul>${sp.map(bi).join('')}</ul>
- <ul class="no">${note(n1)}${em.length?bi('nemp'):''}${EX.filter(k=>S.ex.includes(k)).map(bi).join('')}${photo?bi('npic'):''}${bi('nask')}${S.note.trim()?`<li><b dir="rtl">${esc(S.note.trim())}</b></li>`:''}</ul>`;
+ <div class="tabs">${tb(K.slice(0,h))}${tb(K.slice(h))}</div><ul>${sp.map(bi).join('')}${XK().filter(k=>ONAME[k]&&(S.x[k]||'').trim()).map(k=>`<li class="xx"><i ${at}>${tr('oth',g)}</i>${free(S.x[k].trim(),g)}<span class="ar">${ONAME[k]}، ${D.oth[0]}</span></li>`).join('')}</ul>
+ <ul class="no">${note(n1)}${em.length?bi('nemp'):''}${EX.filter(k=>S.ex.includes(k)).map(bi).join('')}${photo?bi('npic'):''}${S.ad.length?bi('np2'):''}${bi('nask')}${S.note.trim()?`<li class="xx"><i ${at}>${tr('more',g)}</i>${free(S.note.trim(),g)}</li>`:''}</ul>`;
  $('ref').hidden=!photo;$('ref').innerHTML=photo?`<b ${at} style="font-size:17px">${tr('npic',g)}</b><br><img src="${photo}" alt="صورة الموديل">`:'';
- // أكبر خط ممكن على صفحة A4 وحدة
- const s=$('sheet'),v=s.querySelector('.pic svg');s.style.padding=0;v.style.width='612px';let best=[0,720];for(let w=720;w<=1120;w+=40){s.style.width=w+'px';const q=Math.min(1,718/w,1020/s.offsetHeight);if(q>best[0])best=[q,w]}
- s.style.width=s.style.padding=v.style.width='';s.style.setProperty('--z',best[0].toFixed(3));s.style.setProperty('--w',best[1]+'px')}
-$('lang').onchange=e=>{S.lang=e.target.value;save();sheet();document.querySelector(`[name=lang][value=${S.lang}]`).focus()};
+ fitPage($('sheet'));
+ const n=S.ad.length,p=$('sheet2');p.hidden=$('img2').hidden=!n;p.dir=DIR[g];
+ if(n){p.innerHTML=`<header><h3><span ${at}>${tr('adh',g)}</span><span class="ar">${D.adh[0]}</span></h3><div class="fab"><span ${at}>${tr(S.g,g)}</span><span class="ar">${D[S.g][0]}</span></div></header><div class="pic">${pic2(g)}</div>
+ <ul class="no">${S.ad.map((a,i)=>`<li class="ai"><span class="l big">${i+1}</span>${a.img?`<img src="${a.img}" alt="">`:''}<div><b ${at}>${tr(a.t,g)} (${tr(a.b?'rear':'front',g)})${a.m?' – '+tr('both',g):''}</b><span class="ar">${D[a.t][0]}، ${a.b?'ورا':'قدام'}${a.m?'، على الجهتين':''}</span>${a.w?`<b ${at}>${tr('wid',g)}: <bdi>${a.w} ${tr('cm',g)} (${inch(a.w)} ${tr('inch',g)})</bdi></b>`:''}${(a.d||'').trim()?free(a.d.trim(),g):''}</div></li>`).join('')}</ul>`;fitPage(p)}}
+$('lang').onchange=e=>{S.lang=e.target.value;save();sheet();txbox();document.querySelector(`[name=lang][value=${S.lang}]`).focus()};
 $('pr').onclick=()=>print();
-$('img').onclick=async()=>{const s=$('sheet'),w=s.offsetWidth,h=s.offsetHeight,say=x=>$('st').textContent=x;say('لحظة...');
+const png=async(s,nm)=>{const w=s.offsetWidth,h=s.offsetHeight,say=x=>$('st').textContent=x;say('لحظة...');
  try{const c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/1999/xhtml');c.removeAttribute('id');const wr=document.createElement('div');wr.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wr.setAttribute('dir','rtl');wr.setAttribute('lang','ar');const css=document.createElement('style');css.textContent=document.querySelector('style').textContent;wr.append(css,c);
   const x=new XMLSerializer().serializeToString(wr),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${x}</foreignObject></svg>`);await im.decode();
   const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const t=cv.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,w*2,h*2);t.scale(2,2);t.drawImage(im,0,0);
-  const bl=await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`tailor-${S.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('انحفظت الصورة. أرسليها للخياط في الواتساب.'+(photo?' وأرسلي معها صورة الموديل.':''))}
+  const bl=await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`tailor-${nm}${S.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('انحفظت الصورة. أرسليها للخياط في الواتساب.'+(S.ad.length&&!nm?' وباقي ورقة التركيب.':'')+(photo?' وأرسلي معها صورة الموديل.':''))}
  catch{say('جهازك ما يحفظها صورة. اضغطي «اطبعي أو احفظي PDF»، أو صوّري الشاشة.')}};
+$('img').onclick=()=>png($('sheet'),'');$('img2').onclick=()=>png($('sheet2'),'add-');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(+b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(+b.dataset.go));
 view(1);
