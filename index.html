@@ -535,7 +535,7 @@ function view(n){step=n;[1,2,3,4,5,6].forEach(i=>$('s'+i).hidden=i!==n);document
 const GRP=[['فساتين',['dress','evening','bride']],['بنات ومدرسة',['kids','uniform']],['عبايات وجلابيات',['abaya','jalabiya','kaftan']],['تنانير وبناطيل',['skirt','pants']],['بلايز وجاكيتات وجمبسوت',['blouse','shirt','jacket','jump']]];
 const home=()=>{$('gs').innerHTML=GRP.map(([h,a])=>`<div style="--n:${a.length}"><h2 class="gh">${h}</h2><div class="gs">${a.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1,fill:TINT.c0})}${D[g][0]}</button>`).join('')}</div></div>`).join('');
  $('demo').innerHTML=draw('evening',{O:k=>({neck:'heart',sleeve:'s1',shape:'aline',waist:'seam'})[k],mini:1,fill:TINT.pink})+'<div>'+[['sl',56],['wa',72],['len',148]].map(([k,n])=>`<p><span><b lang="ur">${D[k][1]}</b><small>${D[k][0]}</small></span><span class="n">${n}</span></p>`).join('')+'</div>'};
-$('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g!==S.g){S.g=b.dataset.g;S.o={}}save();view(2)};
+let OO={};$('nw').addEventListener('click',()=>OO={});$('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g!==S.g){OO[S.g]=S.o;S.g=b.dataset.g;S.o=OO[S.g]||{}}save();view(2)};
 const bareN=()=>!isX('neck')&&BARE.has(opt('neck')),nm=k=>k==='x'?'غيره':D[k][0],xin=(k,on)=>`<input class="in" style="margin-top:8px" data-x="${k}" maxlength="90" placeholder="اكتبي وش تبين" aria-label="اكتبي وش تبين" value="${esc(S.x[k]||'').replace(/"/g,'&quot;')}" ${on?'':'hidden'}>`;
 const PEN='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#a63465" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M18 30l1-4 9-9 3 3-9 9zM26 19l3 3" fill="none" stroke="#a63465" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const pk=(k,v)=>v==='x'?PEN+'غيره':draw(S.g,{O:q=>q===k?v:q==='sleeve'&&k==='neck'&&BARE.has(v)?'s0':opt(q),mini:1,crop:k,bk:v==='trn'?1:0,fill:TINT.c0})+D[v][0];
@@ -623,13 +623,13 @@ $('ord').onsubmit=e=>e.preventDefault();$('ord').oninput=e=>{S.ord[e.target.name
 const XK=()=>[...Object.keys(ONAME).filter(k=>G[S.g].o[k]&&isX(k)&&!(k==='sleeve'&&bareN())),...['fab','col'].filter(k=>S[k]==='x')];
 const texts=()=>[...new Set([...XK().map(k=>S.x[k]),...S.ad.map(a=>a.d),...pins().map(p=>p.d),S.note].map(t=>(t||'').trim()).filter(Boolean))];
 // الاتفاق: o بيانات الطلب، fab هل فيه قماش من الزبونة
-const AGC=['ctr','cpx','cfb'],an=(o,k)=>{const x=parseFloat(o[k]);return x>0?+x.toFixed(2):null},agc=(o,fab)=>AGC.filter(k=>(k!=='cfb'||fab)&&(o.c||[]).includes(k));
-const agl=o=>{const p=an(o,'price'),d=an(o,'dep');return p&&d&&d<p?+(p-d).toFixed(2):null},agw=o=>{const p=an(o,'price'),d=an(o,'dep');return p&&d&&d>p?'العربون أكثر من السعر، راجعيه.':''},agh=o=>agw(o)||(agl(o)?`الباقي عليك ${agl(o)}.`:'');
+const AGC=['ctr','cpx','cfb'],an=(o,k)=>{const x=parseFloat(o[k]);return x>0?+x.toFixed(2):null},agc=(o,fab)=>AGC.filter(k=>(k!=='cfb'||fab)&&(k!=='ctr'||agl(o)!==0)&&(k!=='cpx'||an(o,'price'))&&(o.c||[]).includes(k));
+const agl=o=>{const p=an(o,'price'),d=an(o,'dep');return p&&d&&d<=p?+(p-d).toFixed(2):null},agw=o=>{const p=an(o,'price'),d=an(o,'dep');const c=o.c||[];return p&&d&&d>p?'العربون أكثر من السعر، راجعيه.':c.includes('cpx')&&!p?'اكتبي السعر عشان يطلع شرط «السعر نهائي» في الورقة.':p&&p===d&&c.includes('ctr')?'كتبتي إنك دفعتي السعر كامل، فما يطلع شرط «قبل ما أدفع الباقي».':''},agh=o=>agw(o)||(agl(o)===0?'مدفوع كامل، ما بقى عليك شي.':agl(o)?`الباقي عليك ${agl(o)}.`:'');
 function agr(id,o,fab,done){const el=$(id),f=(k,l,m)=>`<label>${l}<input class="in" name="${k}" type="number" inputmode="decimal" min="0" max="${m}" step="any" value="${an(o,k)||''}"></label>`;
  el.innerHTML=`<h2>الاتفاق مع الخياط (اختياري)</h2><p class="hint" style="margin:-8px 0 12px">يطلع في الورقة بلغته، عشان ما تختلفون بعدين.</p><div class="ord" style="margin-bottom:6px">${f('price','السعر كامل',99999)}${f('dep','العربون اللي دفعتيه',99999)}${fab?f('fabm','كم متر قماش أعطيتيه؟',99):''}</div><p id="${id}w" role="status" style="margin:0 0 10px"></p><div class="ch" style="margin-bottom:18px">${chips(id+'c',AGC.filter(k=>k!=='cfb'||fab),o.c||[],undefined,'checkbox')}</div>`;
  const w=()=>{const e=$(id+'w');e.textContent=agh(o);e.className=agw(o)?'warn':'hint';e.hidden=!e.textContent};w();
  el.oninput=e=>{const t=e.target;if(t.type==='checkbox')o.c=[...el.querySelectorAll(':checked')].map(x=>x.value);else o[t.name]=t.value;w();done()}}
-const agp=(o,g,fab)=>{const at=`lang="${g}" dir="${DIR[g]}"`,V=[['apr',an(o,'price')],['apd',an(o,'dep')],['alf',agl(o)],['afm',fab?an(o,'fabm'):null]].filter(x=>x[1]),C=agc(o,fab);if(!V.length&&!C.length)return '';
+const agp=(o,g,fab)=>{const at=`lang="${g}" dir="${DIR[g]}"`,V=[['apr',an(o,'price')],['apd',an(o,'dep')],['alf',agl(o)],['afm',fab?an(o,'fabm'):null]].filter(x=>x[1]!=null),C=agc(o,fab);if(!V.length&&!C.length)return '';
  return `<div class="ag"><h4><b ${at}>${tr('agt',g)}</b> <span>${D.agt[0]}</span></h4>${V.length?`<div class="so">${V.map(([k,v])=>`<div><span ${at}>${tr(k,g)}</span>: <b><bdi>${v}${k==='afm'?' '+tr('mtr',g):''}</bdi></b><span class="ar">${D[k][0]}${k==='afm'?`: ${v} متر`:''}</span></div>`).join('')}</div>`:''}${C.length?`<ul>${C.map(k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`).join('')}</ul>`:''}</div>`};
 // كلام الزبونة: ترجمتها لو موجودة، وتحتها العربي
 const free=(t,g)=>{const T=(S.tt[g+'|'+t]||'').trim();return (T?`<b lang="${g}" dir="${DIR[g]}">${esc(T)}</b>`:'')+(T?`<span class="ar">${esc(t)}</span>`:`<b dir="rtl" lang="ar">${esc(t)}</b>`)};
@@ -691,11 +691,13 @@ const O6=k=>{const a=G[A.g].o[k];if(!a)return null;if(k==='sleeve')return A.j.so
 const pic6=(g='ar',act)=>draw(A.g,{O:O6,v:k=>W6(jm().find(j=>mk6(j)===k)),K:K6(),T:[tr('front',g),tr('rear',g)],act,fill:TINT.c0});
 const how6=(j,m)=>RING.has(m)?'افردي القطعة على الأرض، وقيسي العرض، واضربيه في 2':m==='len'||m==='lw'?`البسيها مع الحذاء، وقيسي من ${m==='len'?'الكتف جنب الرقبة':'الخصر'} لين وين تبين توصل`:JW[m];
 // [تنبيه؟، النص]
-const chk=j=>{const m=mk6(j),x=W6(j),y=W6(j,'n'),d=J[j][1],D0=DEF(A.g,O6)[m],bad=v=>v<D0*(WIDE.has(m)?.15:RING.has(m)?.62:.52)||v>D0*(WIDE.has(m)?3.5:2);
+const chk=j=>{const m=mk6(j),x=W6(j),y=W6(j,'n'),d=J[j][1],D0=DEF(A.g,O6)[m],bad=v=>v<D0*(WIDE.has(m)?.15:RING.has(m)?.62:.52)||v>D0*(WIDE.has(m)?3.5:2),fin=`اكتبي المقاس النهائي بعد التعديل، مو كم ${d<0?'تنقصين':'تزيدين'}.`;
+ if(x&&y&&!bad(y)&&x<=y*.3){const v=+(y+d*x).toFixed(1);return [1,fin,'cut',`أقصد ${d<0?'ينقص':'يزيد'} ${x}، خليها ${v}`]}
+ if(x&&!y&&bad(x)&&x<D0*.3)return [1,fin];
  if(x&&bad(x)||y&&bad(y))return [1,'الرقم غريب. تأكدي إنه بالسنتيمتر'+(RING.has(m)?'، وإنه الدوران كامل مو نصف.':'.')];
  if(!x)return y?[1,'اكتبي بعد كم تبينه يصير.']:[0,''];if(!y)return [0,''];const f=+Math.abs(y-x).toFixed(1);
- if((x-y)*d<=0)return [1,`اخترتي «${D[j][0]}»، والرقم ${x===y?'ما تغيّر':d<0?'أكبر من الحين':'أصغر من الحين'}. راجعيه.`];
- return f>y*.25?[1,`${d<0?'بينقص':'بيزيد'} ${f} سم، وهذا كثير. تأكدي.`]:[0,`${d<0?'بينقص':'بيزيد'} ${f} سم.`]};
+ if((x-y)*d<=0)return [1,`اخترتي «${D[j][0]}»، والرقم ${x===y?'ما تغيّر':d<0?'أكبر من الحين':'أصغر من الحين'}. راجعيه.`,...(x!==y?['swap','اقلبي الرقمين']:[])];
+ return f>y*(['slt','nf','cu'].includes(m)?.5:.25)?[1,`${d<0?'بينقص':'بيزيد'} ${f} سم، وهذا كثير. تأكدي.`]:[0,`${d<0?'بينقص':'بيزيد'} ${f} سم.`]};
 const qa=x=>esc(x||'').replace(/"/g,'&quot;');
 function alter(){$('g6').innerHTML=chips('g6',GRP.flatMap(x=>x[1]),A.g);jobs6();
  const o=A.ord;$('o6').innerHTML=`<label>اسمك<input class="in" name="who" maxlength="40" autocomplete="off" value="${qa(o.who)}"></label><label>موعد البروفة<input class="in" name="dfit" type="date" value="${qa(o.dfit)}"></label><label>موعد الاستلام<input class="in" name="drdy" type="date" value="${qa(o.drdy)}"></label>`;
@@ -705,7 +707,7 @@ function rows6(){const M=jm(),X=js().filter(j=>!J[j]);$('q6').hidden=!M.length&&
  $('q6').innerHTML=(M.length?'<h2>المقاسات بعد التعديل</h2><p class="box">بالسنتيمتر. اللي ما تعرفينه خليه فاضي، والخياط يقيسه عليك.</p>':'<h2>التفاصيل</h2>')+M.map((j,i)=>`<div class="jb"><div class="ct"><span class="l" style="width:28px;height:28px">${ltr(i)}</span><b>${D[j][0]}</b></div><small>${how6(j,mk6(j))}</small><div class="jq"><label>كم تبينه يصير؟<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-m="${j}" value="${W6(j)||''}">سم</span></label><label>كم هو الحين؟ (اختياري)<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-n="${j}" value="${W6(j,'n')||''}">سم</span></label></div><p id="c-${j}" role="status"></p></div>`).join('')
  +X.map(j=>`<div class="jb"><label><b>${D[j][0]}</b><input class="in" style="margin-top:6px" data-d="${j}" maxlength="140" placeholder="${JPH[j]}" value="${qa(A.d[j])}"></label></div>`).join('');
  const L=js().some(j=>J[j]?.[0]==='L'),ex=AEX.filter(k=>k!=='heel'||L);$('e6').innerHTML=`<legend>قولي للخياط (اختياري)</legend><div class="ch">${chips('ex6',ex,A.ex,undefined,'checkbox')}</div>`;warn6()}
-const warn6=()=>jm().forEach(j=>{const[w,t]=chk(j),e=$('c-'+j);e.className=w?'warn':'hint';e.textContent=t;e.hidden=!t});
+const warn6=()=>jm().forEach(j=>{const[w,t,f,l]=chk(j),e=$('c-'+j);e.className=w?'warn':'hint';e.textContent=t;e.hidden=!t;if(f){const b=document.createElement('button');b.type='button';b.className='lnk';b.dataset.fix=f;b.dataset.j=j;b.textContent=l;e.append(' ',b)}});
 const tx6=()=>[...new Set(js().filter(j=>!J[j]).map(j=>(A.d[j]||'').trim()).filter(Boolean))];
 function out6(act){$('lv6').hidden=!jm().length;$('lv6').innerHTML=pic6('ar',act);txbox($('tx6'),tx6());paper6()}
 function paper6(){const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,M=jm(),X=js().filter(j=>!J[j]),p=$('sheet6'),em=M.filter(j=>!W6(j)),od=A.ord,none=!M.length&&!X.length,bi=k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`,gap='<i class="e"></i>';
@@ -716,10 +718,11 @@ function paper6(){const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,M=jm(),X=js().
  ${X.length?`<ul class="no">${X.map(j=>{const t=(A.d[j]||'').trim(),ask=!t&&['aas','afx','abt','aot'].includes(j);return `<li class="xx"><b ${at}>${tr(j,g)}${ask?': '+tr('askc',g):''}</b><span class="ar">${D[j][0]}${ask?'، '+D.askc[0]:''}</span>${t?free(t,g):''}</li>`}).join('')}</ul>`:''}
  <ul class="no">${M.length?bi('nfa')+bi('npn'):''}${em.length?bi('nmt'):''}${M.some(j=>J[j][1]>0)?bi('nwd'):''}${AEX.filter(k=>A.ex.includes(k)&&(k!=='heel'||M.some(j=>J[j][0]==='L'))).map(bi).join('')}${bi('nol')}${M.length?bi('ndr'):''}</ul>${agp(od,g,0)}<p class="ft"><bdi>ورقة الخياط</bdi> · <bdi dir="ltr">fustanik.com</bdi></p>`;
  if(M.length)fitPage(p);else{p.style.setProperty('--z',1);p.style.setProperty('--w','720px')}fitView('6')}
-$('g6').onchange=e=>{A.g=e.target.value;A.m={};A.n={};A.j=A.j.filter(can);save6();jobs6();rows6();out6()};
+$('g6').onchange=e=>{A.old={...A.old,[A.g]:[A.m,A.n]};A.g=e.target.value;[A.m,A.n]=A.old[A.g]||[{},{}];save6();jobs6();rows6();out6()};
 $('j6').onchange=e=>{const j=e.target.value;if(e.target.checked){A.j.push(j);const o=OPP[j];if(o&&A.j.includes(o)){A.j=A.j.filter(x=>x!==o);$('j6').querySelector(`[value="${o}"]`).checked=false}}else{A.j=A.j.filter(x=>x!==j);delete A.m[j];delete A.n[j]}save6();rows6();out6()};
 $('q6').oninput=e=>{const t=e.target.dataset,v=e.target.value,x=parseFloat(v),j=t.m||t.n;if(j)A[t.m?'m':'n'][j]=x>0&&x<=400?x:'';else A.d[t.d]=v;save6();warn6();out6(j&&mk6(j))};
 $('q6').addEventListener('focusin',e=>{const j=e.target.dataset.m||e.target.dataset.n;if(j)$('lv6').innerHTML=pic6('ar',mk6(j))});
+$('q6').onclick=e=>{const{fix,j}=e.target.dataset;if(!fix)return;const x=W6(j),y=W6(j,'n');if(fix==='swap'){A.m[j]=y;A.n[j]=x}else A.m[j]=+(y+J[j][1]*x).toFixed(1);save6();rows6();out6();document.querySelector(`[data-m="${j}"]`).focus()};
 $('e6').onchange=()=>{A.ex=[...document.querySelectorAll('[name=ex6]:checked')].map(x=>x.value);save6();paper6()};
 $('l6').onchange=e=>{S.lang=e.target.value;save();out6()};
 $('o6').onsubmit=e=>e.preventDefault();$('o6').oninput=e=>{A.ord[e.target.name]=e.target.value;save6();paper6()};
