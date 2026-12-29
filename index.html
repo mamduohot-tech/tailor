@@ -5,69 +5,101 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ورقة الخياط: اشرحي فستانك للخياط بلغته</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap">
 <style>
-:root{--ink:#14211d;--mute:#54615c;--line:#cfd6d2;--bg:#f3f5f4;--tape:#ffcf33;--blue:#1d4f91;--red:#b3380b;--go:#17443b}
+:root{--ink:#3b2334;--mute:#74566b;--line:#ecdae3;--bg:#fcf5f8;--tint:#fdebf2;--tape:#f5c3d5;--blue:#2a5f9e;--pri:#a63465;--sage:#eef5ef;--sage2:#9cbfa3;--head:"El Messiri","Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Segoe UI","Nirmala UI",Tahoma,sans-serif}
+html{scroll-padding-bottom:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI","Nirmala UI",Tahoma,sans-serif}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h1:focus{outline:none}
-.tape{height:26px;background:var(--tape);background-image:linear-gradient(90deg,var(--ink) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--ink) 1.5px,transparent 1.5px);background-size:50px 15px,10px 8px;background-repeat:repeat-x}
-.top{max-width:1080px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px}
-nav{display:flex;gap:4px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:6px 10px;min-height:44px;cursor:pointer;color:var(--mute)}
-nav button[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:700}
-main{max-width:1080px;margin:0 auto;padding:18px 16px 70px}
-h1{font-size:clamp(25px,4.6vw,36px);line-height:1.35;margin:6px 0}
-h2{font-size:19px;margin:0 0 8px}
-.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
-.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
-.gs button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 8px 10px;cursor:pointer;font-weight:600}
-.gs button:hover,.gs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--tape)}
-.gs svg{display:block;height:130px;width:100%;margin-bottom:8px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:34px;align-items:start}
-.live{position:sticky;top:12px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.top{background:#fff}
+.top>div{max-width:1080px;margin:0 auto;padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px 20px;flex-wrap:wrap}
+.brand{font:700 25px/1.4 var(--head);color:var(--pri)}
+nav{display:flex;gap:2px}
+nav button{display:flex;align-items:center;gap:8px;background:none;border:0;border-radius:99px;padding:6px 12px;min-height:44px;cursor:pointer;color:var(--mute)}
+nav i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tint);font-size:14.5px;font-weight:700;line-height:1}
+nav button.ok i{background:var(--tape);color:var(--ink)}
+nav button[aria-current]{color:var(--ink);font-weight:700}
+nav button[aria-current] i{background:var(--pri);color:#fff}
+/* شريط المتر: يتعبّى مع الخطوات */
+.tape{position:relative;height:20px;background:#fbe9f0;overflow:hidden}
+.tape b{position:absolute;inset:0 0 0 auto;background:var(--tape);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tape:after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#3b233499 1.5px,transparent 1.5px),linear-gradient(90deg,#3b233466 1px,transparent 1px);background-size:50px 11px,10px 6px;background-repeat:repeat-x}
+main{max-width:1080px;margin:0 auto;padding:26px 16px 40px}
+h1{font:700 clamp(27px,4.8vw,40px)/1.4 var(--head);margin:0 0 4px;text-wrap:balance}
+h2{font:700 21px/1.5 var(--head);margin:0 0 14px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:56ch}
+.hero{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center;margin-bottom:14px}
+.demo{background:#fff;border-radius:18px;padding:14px 18px;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;box-shadow:0 10px 30px -18px #3b233466}
+.demo svg{display:block;width:100%;height:170px}
+.demo p{margin:0;padding:7px 0;border-top:1px solid var(--line);line-height:1.5;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.demo p:first-child{border:0}.demo small{display:block;color:var(--mute);font-size:14.5px}.demo b{font-weight:600}.demo .n{font-size:19px}
+.gh{margin:26px 0 12px}
+#gs{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px}#gs>div{grid-column:span var(--n)}
+.gs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px}
+.gs button{background:#fff;border:1.5px solid transparent;border-radius:18px;padding:16px 8px 12px;cursor:pointer;font-weight:700;transition:border-color .15s,background .15s}
+.gs button:hover{border-color:var(--tape)}
+.gs button[aria-pressed=true]{border-color:var(--pri);background:var(--tint)}
+.gs svg{display:block;height:136px;width:100%;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:26px;align-items:start;margin-top:14px}
+.live{position:sticky;top:14px;background:#fff;border-radius:18px;padding:14px}
 .live svg,.pic svg{display:block;width:100%;height:auto}
+.pn{background:#fff;border-radius:18px;padding:20px 20px 4px;margin-bottom:18px}
 fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
-legend{font-weight:700;padding:0;margin:0 0 8px}
+legend{font-weight:700;padding:0;margin:0 0 9px}
 .ch{display:flex;flex-wrap:wrap;gap:8px}
 .ch label{position:relative}
 .ch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.ch span{display:block;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:7px 14px;min-height:44px}
-.ch input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
-.ch input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.in{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:46px;width:100%}
-.ms{background:#fff;border:1.5px solid var(--line);border-radius:10px}
-.ms label{display:grid;grid-template-columns:30px 1fr 128px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.ch span{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 16px;min-height:44px;line-height:1.35}
+.ch label:hover span{border-color:var(--tape)}
+.ch input:checked+span{border-color:var(--pri);background:var(--tint);font-weight:700}
+.ch input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.ch s{width:20px;height:20px;border-radius:50%;border:1px solid #3b233440;flex:none;margin-inline-start:-6px}
+.ch small{color:var(--mute);font-size:15px;font-weight:400}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.pk span{flex-direction:column;justify-content:flex-start;gap:6px;border-radius:14px;padding:8px 6px 9px;height:100%;text-align:center;font-size:15.5px}
+.pk svg{display:block;width:100%;height:84px}
+.in{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;min-height:46px;width:100%}
+.in::placeholder{color:#8c7083}
+.ms label{display:grid;grid-template-columns:30px 1fr 128px;gap:12px;align-items:center;padding:11px 20px;margin:0 -20px;border-top:1px solid var(--line)}
 .ms label:first-child{border:0}
-.ms label:focus-within{background:#fff8df}
-.ms small{display:block;color:var(--mute);font-size:14.5px;line-height:1.5}
+.ms label:focus-within{background:var(--tint)}
+.ms small{display:block;color:var(--mute);font-size:15px;line-height:1.5}
 .ms .q{display:flex;align-items:center;gap:7px}
 .ms .q input{direction:ltr;text-align:center}
-.warn{color:#9a2b06;font-weight:600;font-size:15px;margin:0}
+.warn{color:#a3301a;font-weight:600;font-size:15.5px;margin:0}
 .ms .warn{grid-column:2/4}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
-.btn{background:var(--go);color:#fff;border:1.5px solid var(--go);border-radius:8px;padding:10px 24px;min-height:48px;font-weight:700;cursor:pointer}
-.btn.s{background:none;color:var(--go)}
-.hint{color:var(--mute);font-size:15.5px;margin:6px 0 0}
-.box{background:#fff8df;border-inline-start:6px solid var(--tape);padding:10px 16px;margin:0 0 18px}
-
-nav i{font-style:normal}
-.live.put{padding:10px}.put .ch{justify-content:center;margin-bottom:6px}.put svg{cursor:crosshair;max-height:74vh}.mk,.mk *{cursor:grab;touch-action:none}.mk:focus{outline:none}.mk:focus circle{stroke:#ffcf33;stroke-width:5}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
-.ct{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ct small{color:var(--mute)}.ct button{margin-inline-start:auto;background:none;border:0;text-decoration:underline;color:#9a2b06;min-height:44px;padding:0 8px;cursor:pointer}
-.cr{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin-top:8px}.cr .in{width:84px;text-align:center}.cr label{display:flex;align-items:center;gap:8px;min-height:44px}.cr [type=checkbox]{width:22px;height:22px}
-.tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;border-top:1px solid #e3d9b4;padding:8px 0}.tr .in{grid-column:1/3}.tr span{overflow-wrap:anywhere}.tr a{color:var(--blue);font-weight:700;padding:8px 0}
-.box legend{padding:0 6px}
+details.pn{padding-bottom:20px}details.pn[open]{padding-bottom:4px}
+details[open] summary{padding-bottom:12px}summary{cursor:pointer;font:700 19px/1.6 var(--head)}summary small{font:400 15.5px Tajawal,"Segoe UI",sans-serif;color:var(--mute);display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{position:sticky;bottom:0;z-index:3;background:linear-gradient(#fcf5f800,var(--bg) 26%);padding:18px 0 12px}
+.btn{background:var(--pri);color:#fff;border:1.5px solid var(--pri);border-radius:99px;padding:9px 28px;min-height:48px;font-weight:700;cursor:pointer}
+.btn:hover{background:#8d2853}
+.btn.s{background:#fff;color:var(--pri);border-color:var(--tape)}.btn.s:hover{background:var(--tint)}
+.lnk{background:none;border:0;padding:0 4px;min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.hint{color:var(--mute);font-size:15.5px;margin:8px 0 0}
+.box legend{float:inline-start;width:100%;margin:0 0 4px}.box legend+*{clear:both}
+.box{background:var(--sage);border-radius:14px;padding:12px 18px;margin:0 0 18px}
+.ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;margin-bottom:18px}.ord label{font-weight:700}.ord .in{font-weight:400;margin-top:4px}
+input[type=file]{max-width:100%;color:var(--mute)}
+input[type=file]::file-selector-button{font:inherit;font-weight:700;background:var(--tint);color:var(--pri);border:0;border-radius:99px;padding:9px 20px;margin-inline-end:12px;cursor:pointer}
+.put .ch{justify-content:center;margin-bottom:8px}.put svg{cursor:crosshair;max-height:74vh}.mk,.mk *{cursor:grab;touch-action:none}.mk:focus{outline:none}.mk:focus circle{stroke:#2a5f9e;stroke-width:5}
+.card{background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:12px}
+.ct{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ct small{color:var(--mute)}.ct button{margin-inline-start:auto;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:#a3301a;min-height:44px;padding:0 8px;cursor:pointer}
+.cr{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin-top:8px}.cr .in{width:84px;text-align:center}.cr label{display:flex;align-items:center;gap:8px;min-height:44px}.cr [type=checkbox]{width:22px;height:22px;accent-color:var(--pri)}
+.tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.tr .in{grid-column:1/3}.tr span{overflow-wrap:anywhere}.tr a{color:var(--blue);font-weight:700;padding:8px 0}
 
 /* الورقة */
-.wrap{overflow-x:auto;margin-top:18px}
-.sheet{background:#fff;color:#161a19;width:720px;margin:0 auto;padding:26px;font:14px/1.45 "Segoe UI","Nirmala UI",Tahoma,sans-serif}
-.sheet header{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;border-bottom:2.5px solid #161a19;padding-bottom:6px}
+.wrap{overflow-x:auto;margin-top:10px;padding:4px 0 20px}
+.so{display:flex;flex-wrap:wrap;gap:2px 26px;padding:6px 0 0}.so b{font-weight:700;font-size:15px}
+.sheet{box-shadow:0 0 0 1px var(--line);background:#fff;color:#3b2334;width:720px;margin:0 auto;padding:26px;font:14px/1.45 "Segoe UI","Nirmala UI",Tahoma,sans-serif}
+.sheet header{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;border-bottom:2.5px solid #3b2334;padding-bottom:6px}
 .sheet h3{font-size:22px;line-height:1.35;margin:0}
-.ar{display:block;font-size:12.5px;font-weight:400;color:#4d5653}
+.ar{display:block;font-size:12.5px;font-weight:400;color:#6a5063}
 .sheet[dir=ltr] .ar{direction:rtl;text-align:left}.sheet[dir=ltr] .fab .ar{text-align:right}
 .sheet[dir=ltr] b[lang=ar]{text-align:left}
 .sheet td.w{width:100%}
@@ -77,57 +109,61 @@ nav i{font-style:normal}
 .key i{display:inline-block;vertical-align:middle;margin-inline-end:6px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
 .sheet table{border-collapse:collapse;width:100%}
-.sheet th{font-size:12px;font-weight:600;color:#4d5653;text-align:end;padding:1px 4px;white-space:nowrap}
-.sheet td{border-top:1px solid #c9cfcc;padding:3px 4px;line-height:1.35}
+.sheet th{font-size:12px;font-weight:600;color:#6a5063;text-align:end;padding:1px 4px;white-space:nowrap}
+.sheet td{border-top:1px solid #dccbd5;padding:3px 4px;line-height:1.35}
 .sheet td b,.sheet li b{font-size:15px;font-weight:600}
-.l{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#161a19;color:#fff;font-weight:700;font-size:12.5px}
+.l{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#3b2334;color:#fff;font-weight:700;font-size:12.5px}
 .n{font-weight:700;font-size:16px;white-space:nowrap;direction:ltr;text-align:end}
-.e{display:inline-block;width:44px;border-bottom:1.5px solid #161a19;height:16px}
-.sheet ul{margin:8px 0 0;padding:7px 0 0;border-top:2.5px solid #161a19;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 16px}
+.e{display:inline-block;width:44px;border-bottom:1.5px solid #3b2334;height:16px}
+.sheet ul{margin:8px 0 0;padding:7px 0 0;border-top:2.5px solid #3b2334;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px 16px}
 .sheet ul.no{grid-template-columns:1fr 1fr;border-top-width:1px}
 .sheet li b{display:block;line-height:1.4;overflow-wrap:anywhere}
-.sheet .xx{background:#fff3c4;padding:4px 8px}.sheet .xx i{font-style:normal;font-size:12.5px;color:#9a2b06;font-weight:600}
-.l.big{background:#b3380b;width:28px;height:28px;font-size:15px;flex:none}.ai{display:flex;gap:10px;align-items:flex-start}.ai img{width:70px;max-height:90px;object-fit:contain;border:1px solid #c9cfcc}
+.sheet .xx{background:#fdf0d2;padding:4px 8px}.sheet .xx i{font-style:normal;font-size:12.5px;color:#a3301a;font-weight:600}
+.l.big{background:#b02a5c;width:28px;height:28px;font-size:15px;flex:none}.ai{display:flex;gap:10px;align-items:flex-start}.ai img{width:70px;max-height:90px;object-fit:contain;border:1px solid #dccbd5}
 #sheet2{margin-top:16px}
 .ref{width:720px;margin:16px auto 0;background:#fff;padding:26px;text-align:center}
 .ref img{max-width:100%;max-height:900px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.live{order:-1;top:0;z-index:2;padding:4px;margin:0 -6px}.live svg{max-height:36vh}nav i{display:none}nav button{padding:6px 7px;font-size:15.5px}.live.put{position:static;order:0;margin:0}.put svg{max-height:none!important}#s5 .two{display:flex;flex-direction:column;align-items:stretch}#s5 .two>div:first-child{display:contents}#s5 .put{order:1}#adl{order:2}#s5 .row{order:3}.ms label{grid-template-columns:26px 1fr 112px;padding:10px}}
+@media(max-width:860px){html{scroll-padding-top:35vh}main{padding-top:18px}.hero{grid-template-columns:1fr;margin:0}.demo{display:none}.gh{margin-top:18px}#gs{display:block}.gs{grid-template-columns:repeat(3,1fr);gap:10px}.gs svg{height:104px}.gs button{padding:12px 4px 10px;font-size:16px}.two{grid-template-columns:minmax(0,1fr);gap:14px}.live{order:-1;top:0;z-index:4;padding:4px;margin:0 -6px;box-shadow:0 8px 16px -14px #3b2334}.live svg{max-height:31vh}.top>div{justify-content:center;padding:8px 6px 4px}.brand{font-size:22px}nav{width:100%;justify-content:space-between}nav button{flex-direction:column;gap:2px;padding:2px 4px;font-size:15px;line-height:1.4}.pn{padding:16px 14px 2px}.pk{grid-template-columns:repeat(3,1fr);gap:8px}.pk svg{height:72px}.pk span{font-size:15px}.live.put{position:static;order:0;margin:0;padding:10px}.put svg{max-height:none!important}#s5 .two{display:flex;flex-direction:column;align-items:stretch}#s5 .two>div:first-child{display:contents}#s5 .pn,#s5 .box{margin-bottom:0}#s5 .put{order:1}#adl{order:2}#s5 .row{order:3}.ms label{grid-template-columns:26px 1fr 112px;padding:10px 14px;margin:0 -14px}.bar .btn{flex:1;padding:9px 10px}.bar .btn.s{flex:0 0 auto;padding:9px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @page{size:A4;margin:9mm}
-@media print{body{background:#fff}.no-print{display:none!important}main{padding:0;max-width:none}.wrap{overflow:visible;margin:0}.sheet{padding:0;width:var(--w,720px);zoom:var(--z,1)}.pic svg{width:612px;max-width:100%}#sheet2,.ref{break-before:page;margin-top:0}.ref{padding:0;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{background:#fff}.no-print{display:none!important}main{padding:0;max-width:none}.wrap{overflow:visible;margin:0}.sheet{box-shadow:none;padding:0;width:var(--w,720px);zoom:var(--z,1)}.pic svg{width:612px;max-width:100%}#sheet2,.ref{break-before:page;margin-top:0}.ref{padding:0;margin:0 auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<div class="tape no-print" aria-hidden="true"></div>
-<div class="top no-print"><span class="brand">ورقة الخياط</span>
-<nav aria-label="الخطوات"><button type="button" data-v="1"><i>1. </i>القطعة</button><button type="button" data-v="2"><i>2. </i>الشكل</button><button type="button" data-v="5"><i>3. </i>التركيب</button><button type="button" data-v="3"><i>4. </i>المقاسات</button><button type="button" data-v="4"><i>5. </i>الورقة</button></nav></div>
+<div class="top no-print"><div><span class="brand">ورقة الخياط</span>
+<nav aria-label="الخطوات"><button type="button" data-v="1"><i>1</i>القطعة</button><button type="button" data-v="2"><i>2</i>الشكل</button><button type="button" data-v="5"><i>3</i>التركيب</button><button type="button" data-v="3"><i>4</i>المقاسات</button><button type="button" data-v="4"><i>5</i>الورقة</button></nav></div>
+<div class="tape" aria-hidden="true" style="max-width:none;padding:0;display:block"><b id="tp"></b></div></div>
 <main>
-<section id="s1"><h1 tabindex="-1">اشرحي للخياط وش تبين، بلغته</h1>
-<p class="lead">اختاري القطعة وشكلها، واكتبي مقاساتك. تطلع لك ورقة فيها رسمة ومقاسات وشرح بلغة الخياط.</p><div class="gs" id="gs"></div></section>
+<section id="s1"><div class="hero"><div><h1 tabindex="-1">اشرحي للخياط وش تبين، بلغته</h1>
+<p class="lead">اختاري القطعة وشكلها، واكتبي مقاساتك. تطلع لك ورقة فيها رسمة ومقاسات وشرح بلغة الخياط.</p></div>
+<div class="demo" id="demo"></div></div><div id="gs"></div></section>
 
 <section id="s2" hidden><h1 tabindex="-1" id="h2"></h1><div class="two"><div><form id="opts"></form>
-<div class="row"><button class="btn" type="button" data-go="5">التالي: التركيب</button></div></div><div class="live" id="lv2"></div></div></section>
+<div class="row bar"><button class="btn s" type="button" data-go="1">رجوع</button><button class="btn" type="button" data-go="5">التالي: التركيب</button></div></div><div class="live" id="lv2"></div></div></section>
 
 <section id="s5" hidden><h1 tabindex="-1">التركيب والزينة</h1><p class="lead">خرز، دانتيل، كلف، أو رسمة من عندك. إذا ما عندك شي، تخطّيها.</p>
-<div class="two"><div><fieldset><legend>1. وش تبين تركّبين؟</legend><div class="ch" id="adt"></div></fieldset>
-<fieldset id="adf" hidden><legend><label for="adi">ارفعي الرسمة</label></legend><input type="file" id="adi" accept="image/*" style="max-width:100%"><p class="hint" id="adm">تبقى في جهازك، وما ترتفع لأي مكان.</p></fieldset>
-<p class="box" id="adh">2. المسي الرسمة في المكان اللي تبينه. وتقدرين تسحبينها بعدين.</p><div id="adl"></div>
-<div class="row"><button class="btn" type="button" data-go="3">التالي: المقاسات</button></div></div>
+<div class="two"><div><div class="pn"><fieldset><legend>وش تبين تركّبين؟</legend><div class="ch" id="adt"></div></fieldset>
+<fieldset id="adf" hidden><legend><label for="adi">ارفعي الرسمة</label></legend><input type="file" id="adi" accept="image/*"><p class="hint" id="adm">تبقى في جهازك، وما ترتفع لأي مكان.</p></fieldset></div>
+<p class="box" id="adh">المسي الرسمة في المكان اللي تبينه. وتقدرين تسحبينها بعدين.</p><div id="adl"></div>
+<div class="row bar"><button class="btn s" type="button" data-go="2">رجوع</button><button class="btn" type="button" data-go="3">التالي: المقاسات</button></div></div>
 <div class="live put"><div class="ch" id="ads"></div><div id="lv5"></div></div></div></section>
 
 <section id="s3" hidden><h1 tabindex="-1">المقاسات</h1><div class="two"><div>
-<fieldset><legend>من وين بتقيسين؟</legend><div class="ch" id="basis"></div><p class="hint" id="bh"></p></fieldset>
+<div class="pn"><fieldset><legend>من وين بتقيسين؟</legend><div class="ch" id="basis"></div><p class="hint" id="bh"></p></fieldset></div>
 <p class="box">اكتبي بالسنتيمتر. اللي ما تعرفينه خليه فاضي، ويطلع في الورقة مكان فاضي ياخذه الخياط.</p>
-<form class="ms" id="ms"></form><p class="warn" id="cx" role="status" style="margin-top:12px"></p>
-<div class="row"><button class="btn" type="button" data-go="4">طلّعي الورقة</button><button class="btn s" type="button" id="clr">امسحي المقاسات</button></div>
-<p class="hint">مقاساتك تنحفظ في جهازك بس.</p></div><div class="live" id="lv3"></div></div></section>
+<form class="ms" id="ms"></form><p class="warn" id="cx" role="status"></p>
+<p class="hint">مقاساتك تنحفظ في جهازك بس. <button class="lnk" type="button" id="clr">امسحي المقاسات</button></p>
+<div class="row bar"><button class="btn s" type="button" data-go="5">رجوع</button><button class="btn" type="button" data-go="4">طلّعي الورقة</button></div></div><div class="live" id="lv3"></div></div></section>
 
-<section id="s4" hidden><div class="no-print"><h1 tabindex="-1">ورقتك جاهزة</h1>
-<fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="lang"></div></fieldset>
-<p class="warn" id="miss" role="status"></p>
+<section id="s4" hidden><div class="no-print"><h1 tabindex="-1">ورقتك جاهزة</h1><p class="lead">اختاري لغة الخياط، وراجعي الأرقام، وأرسليها له.</p>
+<div class="pn"><fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="lang"></div></fieldset></div>
+<div class="pn"><h2>بيانات الطلب (اختياري)</h2><form class="ord" id="ord"></form></div>
 <div id="tx" hidden></div>
-<div class="row" style="margin-top:10px"><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn" type="button" id="img2" hidden>احفظي ورقة التركيب صورة</button><button class="btn s" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
-<p class="hint" id="st" role="status">راجعي الأرقام قبل ما ترسلينها. وخلي الخياط يشرح لك وش فهم قبل ما يقص.</p></div>
-<div class="wrap"><div class="sheet" id="sheet"></div><div class="sheet" id="sheet2" hidden></div><div class="ref" id="ref" hidden></div></div></section>
+<p class="warn" id="miss" role="status"></p>
+<div class="row" style="margin-top:14px"><button class="btn" type="button" id="shr" hidden>أرسليها للخياط</button><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn" type="button" id="img2" hidden>احفظي ورقة التركيب صورة</button><button class="btn s" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
+<p class="hint" id="st" role="status">خلي الخياط يشرح لك وش فهم قبل ما يقص.</p></div>
+<div class="wrap"><div class="sheet" id="sheet"></div><div class="sheet" id="sheet2" hidden></div><div class="ref" id="ref" hidden></div></div>
+<div class="row no-print"><button class="btn s" type="button" data-go="3">رجوع للمقاسات</button><button class="lnk" type="button" id="nw">ابدئي قطعة جديدة (مقاساتك تبقى)</button></div></section>
 </main>
 <script>
 const $=i=>document.getElementById(i),LG=['ar','ur','hi','bn','tl'],DIR={ur:'rtl',hi:'ltr',bn:'ltr',tl:'ltr'};
@@ -227,17 +263,40 @@ pat:'رسمة من عندي|ساتھ دی گئی تصویر جیسا ڈیزائ�
 both:'على الجهتين|دائیں اور بائیں دونوں طرف|दाएँ और बाएँ दोनों तरफ़|ডান ও বাম দুই পাশে|Parehong kaliwa at kanan',adh:'التركيب والزينة|سجاوٹ: یہاں لگائیں|सजावट: यहाँ लगाएँ|সাজসজ্জা: এখানে লাগান|Dekorasyon: dito ilagay',wid:'العرض|چوڑائی|चौड़ाई|চওড়া|Lapad',
 np2:'مكان التركيب والزينة في الورقة الثانية|سجاوٹ کی جگہ دوسرے صفحے پر دیکھیں|सजावट की जगह दूसरे पेज पर देखें|সাজসজ্জার জায়গা দ্বিতীয় পৃষ্ঠায় দেখুন|Tingnan sa ikalawang pahina kung saan ilalagay ang dekorasyon',
 oth:'غير الرسمة|ڈرائنگ سے مختلف|चित्र से अलग|আঁকা ছবির চেয়ে আলাদা|Iba sa drawing',more:'تفاصيل أخرى|مزید تفصیل|और जानकारी|আরও বিবরণ|Iba pang detalye',
+// إضافات 29 ديسمبر
+bride:'فستان زفاف|شادی کا گاؤن|शादी का गाउन|বিয়ের গাউন|Damit pangkasal (bridal gown)',
+tube:'كب، بدون أكتاف|بغیر کندھوں اور بغیر پٹی کے (اسٹریپ لیس / ٹیوب)|बिना कंधों और बिना स्ट्रैप का (स्ट्रैपलेस / ट्यूब)|কাঁধ ও স্ট্র্যাপ ছাড়া (স্ট্র্যাপলেস / টিউব)|Walang balikat at strap (tube)',
+hal:'هولتر، ماسك حول الرقبة|ہالٹر نیک (گردن کے گرد)|हॉल्टर नेक (गर्दन के चारों ओर)|হল্টার নেক (ঘাড়ের চারপাশে)|Halter (nakasabit sa leeg)',
+oneR:'كتف واحد، اليمين مغطّى|صرف ایک کندھا بنے گا: پہننے والی کا دایاں، دوسرا کھلا|सिर्फ़ एक कंधा बनेगा: पहनने वाली का दायाँ, दूसरा खुला|শুধু এক কাঁধ থাকবে: যিনি পরবেন তাঁর ডান, অন্যটা খোলা|Isang balikat lang ang may tela: kanan ng magsusuot; hubad ang kabila',
+oneL:'كتف واحد، اليسار مغطّى|صرف ایک کندھا بنے گا: پہننے والی کا بایاں، دوسرا کھلا|सिर्फ़ एक कंधा बनेगा: पहनने वाली का बायाँ, दूसरा खुला|শুধু এক কাঁধ থাকবে: যিনি পরবেন তাঁর বাম, অন্যটা খোলা|Isang balikat lang ang may tela: kaliwa ng magsusuot; hubad ang kabila',
+emp:'قصّة تحت الصدر|چھاتی کے نیچے جوڑ (ایمپائر کٹ)|छाती के नीचे जोड़ (एम्पायर कट)|বুকের নিচে জোড়া সেলাই (এম্পায়ার কাট)|Dugtong na tahi sa ilalim ng dibdib (empire cut)',
+ub:'دوران تحت الصدر|چھاتی کے نیچے کی پوری گولائی (انڈر بسٹ)|छाती के नीचे की पूरी गोलाई (अंडरबस्ट)|বুকের নিচের পুরো ঘের (আন্ডারবাস্ট)|Ikot sa ilalim ng dibdib (underbust)',
+bp:'نزول الصدر، من الكتف جنب الرقبة|گلے کے پاس کندھے سے بسٹ پوائنٹ تک|गले के पास कंधे से बस्ट पॉइंट तक|গলার পাশে কাঁধ থেকে বাস্ট পয়েন্ট|Mula balikat sa tabi ng leeg hanggang bust point',
+bb:'المسافة بين نقطتين الصدر|دونوں بسٹ پوائنٹ کے درمیان فاصلہ|दोनों बस्ट पॉइंट के बीच की दूरी|দুই বাস্ট পয়েন্টের মাঝের দূরত্ব|Pagitan ng dalawang bust point',
+ah:'دوران حفرة الإبط|آرم ہول کی پوری گولائی|आर्महोल की पूरी गोलाई|আর্মহোলের পুরো ঘের|Buong ikot ng armhole',
+bk:'عرض الظهر من الإبط للإبط|پیٹھ کی چوڑائی، ایک بغل سے دوسری بغل تک|पीठ की चौड़ाई, एक बगल से दूसरी बगल तक|পিঠের চওড়া, এক বগল থেকে অন্য বগল|Lapad ng likod, kilikili hanggang kilikili',
+kn:'دوران الركبة|گھٹنے کی پوری گولائی|घुटने की पूरी गोलाई|হাঁটুর পুরো ঘের|Ikot ng tuhod',
+crt:'الحجر كامل، من الخصر قدام للخصر ورا|آسن کی پوری لمبائی: سامنے کمر سے، ٹانگوں کے بیچ سے، پیچھے کمر تک|आसन की पूरी लंबाई: आगे कमर से, टाँगों के बीच से, पीछे कमर तक|হাইয়ের পুরো মাপ: সামনের কোমর থেকে দুই পায়ের মাঝ দিয়ে পেছনের কোমর|Buong crotch: baywang sa harap, daan sa singit, hanggang baywang sa likod',
+cup:'حط كوبات صدر من داخل|اندر بریسٹ کپ (پیڈ) لگائیں|अंदर ब्रेस्ट कप (पैड) लगाएँ|ভেতরে ব্রেস্ট কাপ (প্যাড) দিন|Lagyan ng bra cups (padding) sa loob',
+full:'منفوش، حط تحته تل|پھولا ہوا گھیر، نیچے کین کین (نیٹ) لگائیں|फूला हुआ घेर, नीचे कैन-कैन (नेट) लगाएँ|ফোলানো ঘের, নিচে ক্যান-ক্যান (নেট) দিন|Pabukahin ang palda; lagyan ng petticoat (tulle) sa ilalim',
+heel:'الطول محسوب مع الكعب، لا تزيد عليه|لمبائی ہیل پہن کر ناپی گئی ہے، اور نہ بڑھائیں|लंबाई हील पहनकर नापी गई है, और न बढ़ाएँ|হিল পরে লম্বা মাপা হয়েছে, আর বাড়াবেন না|Sinukat ang haba nang naka-heels; huwag nang dagdagan',
+preg:'حامل، خل مكان للبطن|پہننے والی حاملہ ہیں، پیٹ کے لیے جگہ رکھیں|पहनने वाली गर्भवती हैं, पेट के लिए जगह रखें|যিনি পরবেন তিনি গর্ভবতী, পেটের জন্য জায়গা রাখুন|Buntis ang magsusuot; maglaan ng espasyo sa tiyan',
+scarf:'سوّي معها طرحة من نفس القماش|ساتھ اسی کپڑے کا اسکارف (دوپٹہ) بنائیں|साथ में उसी कपड़े का स्कार्फ़ (दुपट्टा) बनाएँ|সঙ্গে একই কাপড়ের স্কার্ফ (ওড়না) বানান|Gumawa rin ng scarf (belo) sa kaparehong tela',
+nsh:'الطول والنزول محسوبين من الكتف، مع إن القطعة بدون أكتاف.|لمبائی اور گلے کی گہرائی کندھے سے ناپی گئی ہے، حالانکہ لباس بغیر کندھوں کے ہے۔|लंबाई और गले की गहराई कंधे से नापी गई है, हालाँकि ड्रेस बिना कंधों की है।|লম্বা ও গলার গভীরতা কাঁধ থেকে মাপা, যদিও পোশাকে কাঁধ নেই।|Mula balikat ang sukat ng haba at lalim ng leeg, kahit walang balikat ang damit.',
+who:'الاسم|نام|नाम|নাম|Pangalan',qty:'العدد|تعداد|कितने पीस|কয় পিস|Ilang piraso',dfit:'موعد البروفة|ٹرائل کی تاریخ|ट्रायल की तारीख|ট্রায়ালের তারিখ|Petsa ng fitting',drdy:'موعد الاستلام|تیار لباس کی ڈیلیوری کی تاریخ|तैयार ड्रेस की डिलीवरी की तारीख|পোশাক নেওয়ার তারিখ|Petsa ng pagkuha ng tapos na damit',
 // عناوين
 front:'قدام|سامنے|आगे|সামনে|Harap',rear:'ورا|پیچھے|पीछे|পেছনে|Likod',line:'من طرف لطرف|ایک سرے سے دوسرے سرے تک|एक सिरे से दूसरे सिरे तक|এক মাথা থেকে আরেক মাথা|Mula dulo hanggang dulo',ring:'دوران كامل، مو نصف|پوری گولائی، آگے + پیچھے (آدھی نہیں)|पूरी गोलाई, आगे + पीछे (आधी नहीं)|পুরো ঘের, সামনে + পেছনে (অর্ধেক নয়)|Buong ikot, harap + likod (hindi kalahati)',cm:'سم|سینٹی میٹر|सेमी|সেমি|cm',inch:'إنش|انچ|इंच|ইঞ্চি|pulgada'};
 for(const k in D)D[k]=D[k].split('|');
 const tr=(k,g)=>D[k][LG.indexOf(g)];
-const HOW={sh:'من ورا، من طرف كتف لطرف الثاني',ch:'لفّي المتر حول أوسع مكان في الصدر',wa:'لفّي المتر حول أنحف مكان',hip:'لفّي المتر حول أعرض مكان في الورك',hem:'دوران القطعة كامل من تحت. قيسي قطعة عندك واضربي في 2',len:'من الكتف جنب الرقبة لين وين تبين توصل',lw:'من الخصر لين وين تبين توصل',nf:'من الكتف جنب الرقبة نزول لأوطى نقطة في الرقبة',nw:'من طرف الرقبة للطرف الثاني',nb:'كم تنزل الرقبة من ورا',ng:'لفّي المتر حول الرقبة، وخلي أصبع بينهم',tw:'من ورا، من الكتف جنب الرقبة لين الخصر',w2:'من الخصر لين أعرض مكان في الورك',sl:'من طرف الكتف لين وين تبين توصل',arm:'لفّي المتر حول الذراع من فوق، تحت الإبط بشوي',cu:'دوران نهاية الكم كامل',zip:'اتركيه فاضي إذا ما تدرين',slt:'من تحت لفوق',trl:'كم يزيد الطول من ورا عن قدام',ins:'من بين الرجلين لين تحت',th:'لفّي المتر حول أعرض مكان في الفخذ',leg:'دوران نهاية الرجل كامل'};
-const RING=new Set(['ch','wa','hip','hem','ng','arm','cu','th','leg']),BODY=new Set(['ch','wa','hip','arm','th']);
-const N6=['round','v','square','boat','heart','off','stand','collar'],S5=['s1','bell','cuff','puff','frill','s0'],SH=['aline','str','mer','ple','tie','trn'],base={sh:39,ch:96,wa:78,hip:104,tw:42,len:145,hem:240,nf:10,nw:18,nb:3,ng:38,sl:58,arm:32,cu:18,zip:55,slt:50,trl:40};
+const HOW={sh:'من ورا، من طرف كتف لطرف الثاني',ch:'لفّي المتر حول أوسع مكان في الصدر',wa:'لفّي المتر حول أنحف مكان',hip:'لفّي المتر حول أعرض مكان في الورك',hem:'دوران القطعة كامل من تحت. قيسي قطعة عندك واضربي في 2',len:'من الكتف جنب الرقبة لين وين تبين توصل',lw:'من الخصر لين وين تبين توصل',nf:'من الكتف جنب الرقبة نزول لأوطى نقطة في الرقبة',nw:'من طرف الرقبة للطرف الثاني',nb:'كم تنزل الرقبة من ورا',ng:'لفّي المتر حول الرقبة، وخلي أصبع بينهم',tw:'من ورا، من الكتف جنب الرقبة لين الخصر',w2:'من الخصر لين أعرض مكان في الورك',sl:'من طرف الكتف لين وين تبين توصل',arm:'لفّي المتر حول الذراع من فوق، تحت الإبط بشوي',cu:'دوران نهاية الكم كامل',zip:'اتركيه فاضي إذا ما تدرين',slt:'من تحت لفوق',trl:'كم يزيد الطول من ورا عن قدام',ins:'من بين الرجلين لين تحت',th:'لفّي المتر حول أعرض مكان في الفخذ',leg:'دوران نهاية الرجل كامل',ub:'لفّي المتر تحت الصدر على طول',bp:'لين أعلى نقطة في الصدر',bb:'من أعلى نقطة للثانية',ah:'من فوق الكتف، ومن تحت الإبط، وترجعين',bk:'من ورا، والذراع نازلة',kn:'لفّي المتر حول الركبة',crt:'من الخصر قدام، من بين الرجلين، لين الخصر ورا'};
+const RING=new Set(['ch','wa','hip','hem','ng','arm','cu','th','leg','ub','ah','kn']),BODY=new Set(['ch','wa','hip','arm','th','ub','bp','bb','ah','bk','kn','crt']);
+const XD={ub:78,bp:26,bb:18,ah:42,bk:36,kn:42,crt:66},BARE=new Set(['tube','hal','oneR','oneL']);
+const NB=['tube','hal','oneR','oneL'],N6=['round','v','square','boat','heart','off',...NB,'stand','collar'],S5=['s1','bell','cuff','puff','frill','s0'],SH=['aline','str','mer','ple','tie','trn'],base={sh:39,ch:96,wa:78,hip:104,tw:42,len:145,hem:240,nf:10,nw:18,nb:3,ng:38,sl:58,arm:32,cu:18,zip:55,slt:50,trl:40};
 const mk=(b,m,o)=>({b,m:{...base,...m},o});
 const G={
-dress:mk('top',{},{neck:N6,shape:SH,sleeve:S5,waist:['seam','loose','elas','belt'],close:['zb','zs','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l2','l1','l0']}),
-evening:mk('top',{hem:200,len:150,nf:14},{neck:['v','round','heart','off','square','boat'],shape:SH,sleeve:['s0','s1','bell','puff','frill'],waist:['seam','loose','belt'],close:['zb','zs'],pocket:['p0','p1'],slit:['tf','t0','tb','ts'],lining:['l2','l1','l0']}),
+dress:mk('top',{},{neck:N6,shape:SH,sleeve:S5,waist:['seam','emp','loose','elas','belt'],close:['zb','zs','bf','nc'],pocket:['p0','p1'],slit:['t0','tf','tb','ts'],lining:['l2','l1','l0']}),
+evening:mk('top',{hem:200,len:150,nf:14},{neck:['v','round','heart','off','square','boat',...NB],shape:SH,sleeve:['s0','s1','bell','puff','frill'],waist:['seam','emp','loose','belt'],close:['zb','zs'],pocket:['p0','p1'],slit:['tf','t0','tb','ts'],lining:['l2','l1','l0']}),
+bride:mk('top',{hem:260,len:152,nf:14},{neck:['heart','v','off','round','square','boat',...NB],shape:['trn','aline','mer','str','tie','ple'],sleeve:['s1','bell','puff','frill','s0'],waist:['seam','emp','belt'],close:['zb','zs','nc'],pocket:['p0','p1'],slit:['t0','tf'],lining:['l2','l1']}),
 abaya:mk('top',{sh:42,ch:120,hip:130,hem:200,sl:60,arm:44,cu:36,nf:12},{neck:['v','round','stand','collar'],sleeve:['bell','s1','cuff'],waist:['loose','belt'],close:['op','sn','bf','zf'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l0','l2','l1']}),
 jalabiya:mk('top',{sh:42,ch:116,hip:124,hem:190,arm:42,cu:34},{neck:['round','v','square','stand'],sleeve:['bell','s1','cuff'],waist:['loose','belt','elas'],close:['bh','nc','zf','zb'],pocket:['p1','p0'],slit:['t0','ts','tf'],lining:['l0','l2','l1']}),
 kaftan:mk('top',{sh:46,ch:130,wa:114,hip:136,hem:210,sl:52,arm:54,cu:60,nf:16},{neck:['v','round','stand'],sleeve:['bell','s1'],waist:['belt','loose','elas'],close:['nc','bh','op','bf'],pocket:['p0','p1'],slit:['t0','ts','tf'],lining:['l0','l2','l1']}),
@@ -247,28 +306,31 @@ shirt:mk('top',{ch:108,len:74,hem:110,slt:12},{neck:['collar','stand'],sleeve:['
 pants:mk('pants',{wa:74,hip:102,lw:104,ins:76,th:60,leg:44},{waist:['band','elas'],close:['zf','zs','zb','nc'],pocket:['p1','p0'],lining:['l0','l1']}),
 jump:mk('jump',{len:150,ins:76,th:62,leg:50},{neck:N6,sleeve:S5,waist:['seam','elas','belt'],close:['zb','zf','bf'],pocket:['p1','p0'],lining:['l0','l2','l1']}),
 jacket:mk('top',{sh:41,ch:106,wa:96,len:70,hem:112,nf:30,arm:36,cu:26,slt:15,zip:40},{neck:['lapel','round','stand','collar'],sleeve:['s1','bell','cuff'],waist:['loose','seam','belt'],close:['bf','op','zf','sn'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l1','l2','l0']}),
-kids:mk('top',{sh:28,ch:64,wa:58,hip:70,tw:26,len:75,hem:150,sl:34,arm:22,cu:14,nf:6,nw:14,nb:2,ng:28,zip:32,slt:10},{neck:['round','square','collar','boat'],shape:['aline','ple','tie','str'],sleeve:['puff','s1','frill','cuff','s0'],waist:['seam','elas','loose','belt'],close:['zb','bf','nc'],pocket:['p0','p1'],lining:['l2','l1','l0']}),
+kids:mk('top',{sh:28,ch:64,wa:58,hip:70,tw:26,len:75,hem:150,sl:34,arm:22,cu:14,nf:6,nw:14,nb:2,ng:28,zip:32,slt:10},{neck:['round','square','collar','boat'],shape:['aline','ple','tie','str'],sleeve:['puff','s1','frill','cuff','s0'],waist:['seam','emp','elas','loose','belt'],close:['zb','bf','nc'],pocket:['p0','p1'],lining:['l2','l1','l0']}),
 uniform:mk('top',{sh:36,ch:88,wa:76,hip:94,tw:39,len:122,hem:170,sl:54,arm:32,cu:20,nf:9,slt:20},{neck:['collar','round','v','stand'],shape:['aline','ple','str'],sleeve:['cuff','s1','s0'],waist:['seam','loose','elas','belt'],close:['zb','bf','zf'],pocket:['p1','p0'],slit:['t0','tb','ts'],lining:['l0','l2','l1']})};
 const ONAME={neck:'الرقبة وفتحة الصدر',shape:'شكله من تحت',sleeve:'الكم',waist:'الخصر',close:'كيف تنفتح؟',fit:'الوسع',pocket:'الجيوب',slit:'فتحة من تحت',lining:'البطانة'};
-const FAB=['given','crepe','chif','satin','silk','cotton','linen','velvet','lace','jersey','tulle','wool','denim'],COL=['c0','black','white','offw','navy','blue','beige','brown','grey','red','maroon','pink','green','olive','purple','yellow','gold'],EX=['ntry','wash','back','spare','over'];
-let S={g:'dress',o:{},m:{},basis:'body',lang:'ur',fab:'given',col:'c0',ex:['ntry'],note:'',x:{},ad:[],tt:{}},photo=null,step=1;
+const FAB=['given','crepe','chif','satin','silk','cotton','linen','velvet','lace','jersey','tulle','wool','denim'],COL=['c0','black','white','offw','navy','blue','beige','brown','grey','red','maroon','pink','green','olive','purple','yellow','gold'],EX=['ntry','back','wash','spare','over','cup','full','heel','preg','scarf'];
+const exs=()=>EX.filter(k=>{const g=S.g,b=G[g].b,ad=g!=='kids'&&g!=='uniform';return k==='cup'?ad&&['dress','evening','bride','blouse','jump'].includes(g):k==='full'?!!G[g].o.shape:k==='heel'?ad&&(b!=='top'||G[g].m.len>74):k==='preg'?ad:k==='scarf'?['abaya','jalabiya','kaftan','uniform'].includes(g):true});
+const xms=()=>S.g==='kids'?[]:G[S.g].b==='pants'?['kn','crt']:G[S.g].b==='skirt'?[]:['ub','bp','bb','ah','bk'];
+const TINT={c0:'#fae3eb',x:'#fae3eb',black:'#cdc8ce',white:'#ffffff',offw:'#fbf7ec',navy:'#c8d1e6',blue:'#cfe2f5',beige:'#f1e6d6',brown:'#e0cfc2',grey:'#e2e2e6',red:'#f7cfcd',maroon:'#e6c2cb',pink:'#fbd0df',green:'#cfe8d6',olive:'#dde0c2',purple:'#e2d3f0',yellow:'#fbf0c0',gold:'#f3e2b0'},SW={black:'#1d1a1e',white:'#fff',offw:'#f7f0df',navy:'#1f2d54',blue:'#2f6fc0',beige:'#dcc7a6',brown:'#6f4a32',grey:'#8d8d94',red:'#c8202b',maroon:'#6d1a2d',pink:'#ee8fb0',green:'#2f7d4c',olive:'#6b6d35',purple:'#7b4aa3',yellow:'#f2cf3a',gold:'#c79a35'};
+let S={ord:{},g:'dress',o:{},m:{},basis:'body',lang:'ur',fab:'given',col:'c0',ex:['ntry'],note:'',x:{},ad:[],tt:{}},photo=null,step=1;
 try{const x=JSON.parse(localStorage.getItem('tailor-sheet'));if(x&&G[x.g])S={...S,...x};if(S.col==='off')S.col='offw'}catch{}
 const esc=x=>{const e=document.createElement('i');e.textContent=x;return e.innerHTML};
 const save=()=>{try{localStorage.setItem('tailor-sheet',JSON.stringify(S))}catch{}};
 const OFF={close:'nc',pocket:'p0',slit:'t0'},isX=k=>S.o[k]==='x';
-const opt=k=>{const a=G[S.g].o[k];return a&&isX(k)?OFF[k]||a[0]:a?(a.includes(S.o[k])?S.o[k]:a[0]):null};
+const opt=k=>{if(k==='sleeve'&&G[S.g].o.sleeve&&!isX('neck')&&BARE.has(S.o.neck)&&G[S.g].o.neck.includes(S.o.neck))return 's0';const a=G[S.g].o[k];return a&&isX(k)?OFF[k]||a[0]:a?(a.includes(S.o[k])?S.o[k]:a[0]):null};
 const zipped=()=>opt('close')?.[0]==='z';
 function keys(g=S.g,O=opt){const b=G[g].b,L=[];
  if(b==='pants')return ['wa','hip','lw','ins','th','leg'];
  if(b==='skirt'){L.push('wa','hip','w2','lw','hem')}
- else{const lo=O('waist')==='loose';L.push('sh','ch');if(!lo)L.push('wa');if(b==='jump'||G[g].m.len>74)L.push('hip');if(b==='top')L.push('hem');L.push('len');
-  if(['stand','collar'].includes(O('neck')))L.push('ng');else L.push('nf','nw','nb');if(!lo)L.push('tw');
+ else{const lo=O('waist')==='loose';const nk=O('neck'),br=BARE.has(nk);if(!br)L.push('sh');L.push('ch');if(!lo)L.push('wa');if(b==='jump'||G[g].m.len>74)L.push('hip');if(b==='top')L.push('hem');L.push('len');
+  if(['stand','collar'].includes(nk))L.push('ng');else if(nk==='hal')L.push('ng','nb');else if(nk==='tube')L.push('nf','nb');else if(!br)L.push('nf','nw','nb');if(!lo)L.push('tw');
   if(O('sleeve')!=='s0')L.push('sl','arm','cu');if(b==='jump')L.push('ins','th','leg')}
  if(['zb','zs'].includes(O('close')))L.push('zip');if(O('slit')&&O('slit')!=='t0')L.push('slt');if(O('shape')==='trn')L.push('trl');return L}
-const DEF=(g,O)=>{const d={...G[g].m};if(O('sleeve')==='bell'&&d.cu<30)d.cu*=2;if(O('shape')==='str')d.hem=Math.round(d.hip*1.08);if(O('neck')==='off')d.nw=Math.round(d.sh*.95);return d};
+const DEF=(g,O)=>{const d={...G[g].m};if(O('sleeve')==='bell'&&d.cu<30)d.cu*=2;if(O('shape')==='str')d.hem=Math.round(d.hip*1.08);if(O('neck')==='off')d.nw=Math.round(d.sh*.95);if(O('neck')==='tube'){d.nf=Math.round(d.tw*.44);d.nb=Math.round(d.tw*.46)}if(O('neck')==='heart'){d.nw=Math.round(d.sh*.6);d.nf=Math.max(d.nf,14)}if(O('neck')==='boat'){d.nf=Math.min(d.nf,6);d.nw=Math.round(d.sh*.68)}if(O('neck')==='hal')d.nb=Math.round(d.tw*.48);return d};
 const num=k=>{const x=parseFloat(S.m[k]);return x>0?x:null};
 const inch=c=>{const q=Math.round(c/2.54*4),w=Math.floor(q/4);return (w||(q%4?'':'0'))+['','¼','½','¾'][q%4]};
-const ltr=i=>'ABCDEFGHIJKLMNOPQRS'[i];
+const ltr=i=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i];
 
 // ===== الرسم =====
 function draw(g,o){ // o: {O, v, K, T, act, mini}
@@ -279,31 +341,35 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
  const tw=lo?d.tw*L/d.len:Math.min(v('tw'),L*.85),wy=low?y0:y0+tw*s,hy=low?y0+(b==='skirt'?v('w2'):(v('lw')-v('ins'))*.72)*s:wy+(tw*.48)*s,ey=y0+L*s;
  const cr=b==='jump'||b==='pants'?ey-Math.min(v('ins'),L*.8)*s:0,longish=b!=='top'||K.includes('hip')||o.mini&&d.len>74;
  const shx=v('sh')*s/2,bx=v('ch')*s/4,wx=v('wa')*s/4,hx=v('hip')*s/4,ex=v('hem')*s/4,col=nk==='stand'||nk==='collar';
- const nx=low?0:Math.min((col?v('ng')/6:nk==='boat'?Math.max(v('nw'),v('sh')*.62)/2:nk==='off'?Math.max(v('nw'),v('sh')*.9)/2:v('nw')/2)*s,shx*(nk==='off'?.97:.85)),ys=y0+(shx-nx)*.22,ay=y0+(tw*.56)*s;
+ const bare=!low&&BARE.has(nk)?nk:'',nx=low?0:Math.min((col||nk==='hal'?v('ng')/6:nk==='boat'?Math.max(v('nw'),v('sh')*.62)/2:nk==='off'?Math.max(v('nw'),v('sh')*.9)/2:v('nw')/2)*s,shx*(nk==='off'?.97:.85)),ys=y0+(shx-nx)*.22,ay=y0+(tw*.56)*s;
  // حافة الجنب من تحت الإبط إلى الذيل
  const side=[];if(!low)side.push([bx,ay]);if(low)side.push([wx,wy]);else if(!lo)side.push([wx,wy]);if(longish&&hy<ey-4&&(!cr||hy<cr+1))side.push([hx,hy]);
  if(O('shape')==='mer'&&!cr){const L0=side[side.length-1];side.push([Math.min(L0[0]*.86,ex*.8),L0[1]+(ey-L0[1])*.55])}
- const TR=O('shape')==='trn'&&!o.mini?Math.min(v('trl')*s,95):0;
+ const TR=O('shape')==='trn'&&(!o.mini||o.bk)?Math.min(v('trl')*s,95):0;
  const legG=Math.max(3,hx*.5-v('leg')*s/4),lg=cr?[legG+v('leg')*s/2,ey]:null;if(!cr)side.push([ex,ey-Math.min(8,ex*.05)]);else side.push([Math.min(hx*1.03,Math.max(hx*.9,v('th')*s/2)),cr],lg);
  const sx=y=>{for(let i=1;i<side.length;i++)if(y<=side[i][1]){const[a,c]=side[i-1],[e,f]=side[i];return a+(e-a)*Math.max(0,(y-c)/(f-c||1))}return side[side.length-1][0]};
  const R=(cx,k)=>(x,y)=>`${(cx+k*x).toFixed(1)} ${y.toFixed(1)}`;
- let out='',an='';const st='fill="#e3e9f3" stroke="#161a19" stroke-width="2" stroke-linejoin="round"';
- const nd=bk=>col?v('ng')/(bk?20:6.5)*s*(bk?1:.9):(bk?v('nb'):v('nf'))*s;
+ let out='',an='';const st='fill="'+(o.fill||TINT[S.col]||TINT.c0)+'" stroke="#3b2334" stroke-width="2" stroke-linejoin="round"';
+ const nd=bk=>bare[0]==='o'?(ay-y0)*.5:nk==='hal'&&!bk?9:col?v('ng')/(bk?20:6.5)*s*(bk?1:.9):(bk?v('nb'):v('nf'))*s;
  const [ux,uy]=[.6,.8],SE=slv&&slv!=='s0'?[shx+v('sl')*s*ux,ys+v('sl')*s*uy]:null,cuw=v('cu')*s/2;
- (o.mini?[0]:[0,1]).forEach(bk=>{const cx=CX[bk],r=R(cx,1),l=R(cx,-1);
+ (o.mini?[o.bk||0]:[0,1]).forEach(bk=>{const cx=CX[bk],r=R(cx,1),l=R(cx,-1);
   if(SE)for(const p of [r,l]){const[a,c]=SE,ix=a-uy*cuw,iy=c+ux*cuw,mx=(shx+a)/2,my=(ys+c)/2;
    const outE=slv==='puff'?`Q${p(shx+v('arm')*s*.5,ys-v('arm')*s*.22)} ${p(shx+(a-shx)*.5+v('arm')*s*.16,ys+(c-ys)*.5-v('arm')*s*.05)} L${p(a,c)}`:slv==='bell'?`L${p(shx+(a-shx)*.55,ys+(c-ys)*.55)} L${p(a+cuw*.12,c-cuw*.1)}`:`L${p(a,c)}`;
    out+=`<path ${st} d="M${p(shx,ys)} ${outE} L${p(ix,iy)} L${p(bx,ay)} Q${p(shx-7,(ys+ay)/2)} ${p(shx,ys)}Z"/>`;
-   if(slv==='cuff'){const q=Math.min(5*s,18);out+=`<path d="M${p(a-ux*q,c-uy*q)} L${p(ix-ux*q,iy-uy*q)}" stroke="#161a19" stroke-width="1.6"/>`}}
+   if(slv==='cuff'){const q=Math.min(5*s,18);out+=`<path d="M${p(a-ux*q,c-uy*q)} L${p(ix-ux*q,iy-uy*q)}" stroke="#3b2334" stroke-width="1.6"/>`}}
   // الجسم
   const dn=nd(bk);let P;const down=p=>side.slice(1).map((q,i)=>{const pr=side[i];return `Q${p(pr[0]+(q[0]-pr[0])*(q[0]<pr[0]?.75:.35),pr[1]+(q[1]-pr[1])*.55)} ${p(...q)}`}).join(' ');
-  const up=()=>side.slice(0,-1).map((q,i)=>[q,side[i+1]]).reverse().map(([q,n])=>`Q${l(q[0]+(n[0]-q[0])*(n[0]<q[0]?.75:.35),q[1]+(n[1]-q[1])*.55)} ${l(...q)}`).join(' ');
-  const bot=cr?`L${r(lg[0]-v('leg')*s/2,ey)} L${r(0,cr)} L${l(lg[0]-v('leg')*s/2,ey)} L${l(...lg)}`:`Q${r(0,ey+Math.min(8,ex*.05)+(bk?TR*2:0))} ${l(...side[side.length-1])}`;
-  if(low)P=`M${r(wx,wy)} ${down(r)} ${bot} ${up()} Z`;
-  else{const ne=nk==='v'&&!bk||nk==='lapel'&&!bk?`L${r(0,y0+dn)} L${r(nx,y0)}`:nk==='heart'&&!bk?`L${l(nx*.92,y0+dn*.7)} Q${l(nx*.5,y0+dn*.3)} ${r(0,y0+dn)} Q${r(nx*.5,y0+dn*.3)} ${r(nx*.92,y0+dn*.7)} L${r(nx,y0)}`:nk==='square'?`L${l(nx*.92,y0+dn)} L${r(nx*.92,y0+dn)} L${r(nx,y0)}`:`C${l(nx*.97,y0+dn*1.33)} ${r(nx*.97,y0+dn*1.33)} ${r(nx,y0)}`;
-   P=`M${r(nx,y0)} L${r(shx,ys)} Q${r(shx-7,(ys+ay)/2)} ${r(bx,ay)} ${down(r)} ${bot} ${up()} Q${l(shx-7,(ys+ay)/2)} ${l(shx,ys)} L${l(nx,y0)} ${ne}Z`}
+  const up=l=>side.slice(0,-1).map((q,i)=>[q,side[i+1]]).reverse().map(([q,n])=>`Q${l(q[0]+(n[0]-q[0])*(n[0]<q[0]?.75:.35),q[1]+(n[1]-q[1])*.55)} ${l(...q)}`).join(' ');
+  const bot=(r,l)=>cr?`L${r(lg[0]-v('leg')*s/2,ey)} L${r(0,cr)} L${l(lg[0]-v('leg')*s/2,ey)} L${l(...lg)}`:`Q${r(0,ey+Math.min(8,ex*.05)+(bk?TR*2:0))} ${l(...side[side.length-1])}`;
+  if(low)P=`M${r(wx,wy)} ${down(r)} ${bot(r,l)} ${up(l)} Z`;
+  else if(bare==='tube'||bare==='hal'&&bk){const ty=Math.min(ay-3,y0+dn),tx=bx*.97;P=`M${r(tx,ty)} L${r(bx,ay)} ${down(r)} ${bot(r,l)} ${up(l)} L${l(tx,ty)} Q${r(0,2*(y0+dn)-ty)} ${r(tx,ty)}Z`;
+   out+=bare==='tube'?[r,l].map(p=>`<path d="M${p(nx,y0)} L${p(shx,ys)} Q${p(shx-7,(ys+ay)/2)} ${p(tx,ty)}" fill="none" stroke="#3b2334" stroke-width="1.2" stroke-dasharray="3 5" opacity=".55"/>`).join(''):`<path d="M${l(nx,y0)} Q${r(0,y0+7)} ${r(nx,y0)}" fill="none" stroke="#3b2334" stroke-width="5"/>`}
+  else if(bare==='hal')P=`M${r(nx,y0)} Q${r(nx*1.1,y0+(ay-y0)*.72)} ${r(bx,ay)} ${down(r)} ${bot(r,l)} ${up(l)} Q${l(nx*1.1,y0+(ay-y0)*.72)} ${l(nx,y0)} Q${r(0,y0+dn*2)} ${r(nx,y0)}Z`;
+  else if(bare){const [a,z]=(nk==='oneR')!==!!bk?[l,r]:[r,l];P=`M${a(nx,y0)} L${a(shx*.88,ys-3)} Q${a(shx-9,(ys+ay)/2)} ${a(bx,ay)} ${down(a)} ${bot(a,z)} ${up(z)} Q${z(nx*.15,y0+(ay-y0)*.66)} ${a(nx,y0)}Z`}
+  else{const ne=nk==='v'&&!bk||nk==='lapel'&&!bk?`L${r(0,y0+dn)} L${r(nx,y0)}`:nk==='heart'&&!bk?`L${l(nx*.94,y0+dn*.62)} C${l(nx*.72,y0+dn*.5)} ${l(nx*.2,y0+dn*.5)} ${r(0,y0+dn)} C${r(nx*.2,y0+dn*.5)} ${r(nx*.72,y0+dn*.5)} ${r(nx*.94,y0+dn*.62)} L${r(nx,y0)}`:nk==='square'?`L${l(nx*.92,y0+dn)} L${r(nx*.92,y0+dn)} L${r(nx,y0)}`:`C${l(nx*.97,y0+dn*1.33)} ${r(nx*.97,y0+dn*1.33)} ${r(nx,y0)}`;
+   P=`M${r(nx,y0)} L${r(shx,ys)} Q${r(shx-7,(ys+ay)/2)} ${r(bx,ay)} ${down(r)} ${bot(r,l)} ${up(l)} Q${l(shx-7,(ys+ay)/2)} ${l(shx,ys)} L${l(nx,y0)} ${ne}Z`}
   out+=`<path ${st} d="${P}"/>`;
-  const ink=(dd,w=1.8,x='')=>out+=`<path d="${dd}" fill="none" stroke="#161a19" stroke-width="${w}" ${x}/>`;
+  const ink=(dd,w=1.8,x='')=>out+=`<path d="${dd}" fill="none" stroke="#3b2334" stroke-width="${w}" ${x}/>`;
   if(nk==='stand')out+=`<path ${st} d="M${l(nx,y0)} L${l(nx*.9,y0-13)} Q${r(0,y0-(bk?16:4))} ${r(nx*.9,y0-13)} L${r(nx,y0)} Q${r(0,y0+dn*1.3)} ${l(nx,y0)}Z"/>`;
   if(nk==='collar')out+=bk?`<path ${st} d="M${l(nx,y0)} Q${r(0,y0-14)} ${r(nx,y0)} L${r(nx*1.25,y0+14)} Q${r(0,y0+4)} ${l(nx*1.25,y0+14)}Z"/>`:[r,l].map(p=>`<path ${st} d="M${p(nx,y0-3)} L${p(0,y0+dn)} L${p(nx*.75,y0+dn+13)} L${p(nx*1.35,y0+9)}Z"/>`).join('');
   if(nk==='lapel'&&!bk)out+=[r,l].map(p=>`<path ${st} d="M${p(nx,y0-3)} L${p(0,y0+dn)} L${p(shx*.62,y0+dn*.52)} L${p(shx*.5,y0+dn*.4)} L${p(shx*.68,y0+dn*.33)} L${p(nx*1.35,y0+3)}Z"/>`).join('');
@@ -313,12 +379,13 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
   if(slv==='frill'&&SE)for(const p of [r,l]){const[a,c]=SE,q=Math.min(8*s,24),ix=a-uy*cuw,iy=c+ux*cuw;ink(`M${p(a-ux*q,c-uy*q)} Q${p((a+ix)/2-ux*q+4,(c+iy)/2-uy*q+6)} ${p(ix-ux*q,iy-uy*q)}`,1.6);for(const e of [.3,.6])ink(`M${p(a-ux*q+(ix-a)*e,c-uy*q+(iy-c)*e)} L${p(a+(ix-a)*e,c+(iy-c)*e)}`,1.1)}
   // الخصر
   if(!lo||low){const e=low?Math.min(4*s,14):0;
+   if(wst==='emp'){const e=ay+(wy-ay)*.42,w=sx(e);ink(`M${l(w,e)} Q${r(0,e+7)} ${r(w,e)}`)}
    if(wst==='seam')ink(`M${l(wx,wy)} Q${r(0,wy+6)} ${r(wx,wy)}`);
    if(wst==='band')ink(`M${l(sx(wy+e),wy+e)} Q${r(0,wy+e+5)} ${r(sx(wy+e),wy+e)}`);
    if(wst==='elas'){let z=`M${l(wx,wy+5)}`;for(let i=1;i<=14;i++)z+=` L${r(-wx+wx*2*i/14,wy+(i%2?11:4))}`;ink(z,1.4)}
-   if(wst==='belt')out+=`<path d="M${l(wx+1,wy-6)} L${r(wx+1,wy-6)} L${r(wx+1,wy+7)} L${l(wx+1,wy+7)}Z" fill="#161a19"/>`}
+   if(wst==='belt')out+=`<path d="M${l(wx+1,wy-6)} L${r(wx+1,wy-6)} L${r(wx+1,wy+7)} L${l(wx+1,wy+7)}Z" fill="#3b2334"/>`}
   // الفتح
-  const top0=low?wy:y0+dn,dots=(a,z)=>{const n=Math.max(3,Math.round((z-a)/26));for(let i=0;i<=n;i++)out+=`<circle cx="${cx}" cy="${(a+(z-a)*i/n).toFixed(1)}" r="3" fill="#161a19"/>`};
+  const top0=low?wy:y0+dn,dots=(a,z)=>{const n=Math.max(3,Math.round((z-a)/26));for(let i=0;i<=n;i++)out+=`<circle cx="${cx}" cy="${(a+(z-a)*i/n).toFixed(1)}" r="3" fill="#3b2334"/>`};
   const botF=cr?cr:ey,zl=Math.min(v('zip')*s,(cr||ey)-top0-4);
   if(!bk&&cl==='bf')dots(top0+9,(b==='jump'?wy+(cr-wy)*.6:botF)-12);
   if(!bk&&cl==='sn')dots(top0+9,botF-12);
@@ -332,13 +399,13 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
   if(!bk&&O('pocket')==='p1'){const py=longish?(low?wy+16:wy+(hy-wy)*.45):wy+6,q=low?9:3;for(const p of [r,l]){if(b==='top'&&!longish)ink(`M${p(sx(py)*.42,py)} L${p(sx(py)*.86,py-3)}`,2);else ink(`M${p(sx(py)-q-9,py-6)} L${p(sx(py+26)-3,py+26)}`,2)}}
   // الفتحة
   const sh_=Math.min(v('slt')*s,(ey-wy)*.85),slx=-ex*.28;
-  if(sl_==='tf'&&!bk||sl_==='tb'&&bk)out+=`<path d="M${(cx+(bk?0:slx)-5).toFixed(1)} ${ey+3} L${(cx+(bk?0:slx)).toFixed(1)} ${ey-sh_} L${(cx+(bk?0:slx)+5).toFixed(1)} ${ey+3}Z" fill="#fff" stroke="#161a19" stroke-width="1.8"/>`;
+  if(sl_==='tf'&&!bk||sl_==='tb'&&bk)out+=`<path d="M${(cx+(bk?0:slx)-5).toFixed(1)} ${ey+3} L${(cx+(bk?0:slx)).toFixed(1)} ${ey-sh_} L${(cx+(bk?0:slx)+5).toFixed(1)} ${ey+3}Z" fill="#fff" stroke="#3b2334" stroke-width="1.8"/>`;
   if(sl_==='ts')for(const p of [r,l])ink(`M${p(sx(ey-sh_),ey-sh_)} L${p(ex-6,ey-1)}`,1.8);
   if(o.mini)return;
-  if(o.clean){out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#161a19">${o.T[bk]}</text>`;return}
+  if(o.clean){out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#3b2334">${o.T[bk]}</text>`;return}
   // ===== المقاسات =====
-  const X=x=>cx+x,tag=(k,x,y)=>{if(!K.includes(k))return;x=Math.max(30,Math.min(x,850));const val=o.v&&o.v(k),A=o.act===k;an+=`<g><rect x="${x-28}" y="${y-11}" width="56" height="22" rx="11" fill="${A?'#ffcf33':'#fff'}" stroke="#b3380b" stroke-width="${A?2.4:1.3}"/><text x="${val?x-15:x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#b3380b">${ltr(K.indexOf(k))}</text>${val?`<text x="${x+8}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#161a19">${val}</text>`:''}</g>`};
-  const ln=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#b3380b" stroke-width="1.8" marker-start="url(#ah${AH+1})" marker-end="url(#ah${AH+1})"/>`},ld=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#8b9490" stroke-width="1"/>`},rg=(k,x,y,rx,ry=6,rot=0)=>{if(K.includes(k))an+=`<ellipse transform="translate(${x} ${y}) rotate(${rot})" rx="${rx}" ry="${ry}" fill="none" stroke="#1d4f91" stroke-width="1.8" stroke-dasharray="6 4"/>`};
+  const X=x=>cx+x,tag=(k,x,y)=>{if(!K.includes(k))return;x=Math.max(30,Math.min(x,850));const val=o.v&&o.v(k),A=o.act===k;an+=`<g><rect x="${x-28}" y="${y-11}" width="56" height="22" rx="11" fill="${A?'#ffd3e2':'#fff'}" stroke="#b02a5c" stroke-width="${A?2.4:1.3}"/><text x="${val?x-15:x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#b02a5c">${ltr(K.indexOf(k))}</text>${val?`<text x="${x+8}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#3b2334">${val}</text>`:''}</g>`};
+  const ln=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#b02a5c" stroke-width="1.8" marker-start="url(#ah${AH+1})" marker-end="url(#ah${AH+1})"/>`},ld=(k,a,c,e,f)=>{if(K.includes(k))an+=`<path d="M${a} ${c}L${e} ${f}" stroke="#a08c99" stroke-width="1"/>`},rg=(k,x,y,rx,ry=6,rot=0)=>{if(K.includes(k))an+=`<ellipse transform="translate(${x} ${y}) rotate(${rot})" rx="${rx}" ry="${ry}" fill="none" stroke="#2a5f9e" stroke-width="1.8" stroke-dasharray="6 4"/>`};
   const off=['bf','bh','op','zf','sn'].includes(cl)||nk==='lapel';
   if(!bk){const q=w=>X(off?-Math.max(32,Math.min(w*.5,60)):0);
    if(!low){ld('sh',X(-shx),ys,X(-shx),8);ld('sh',X(shx),ys,X(shx),8);ln('sh',X(-shx),13,X(shx),13);tag('sh',X(0),13);
@@ -348,7 +415,7 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
    if(!cr){rg('hem',X(0),ey-4,ex-2,7);tag('hem',sl_==='tf'?X(ex*.3):q(ex),ey-4)}
    const lk=low?'lw':'len',mx=22;ld(lk,X(low?-wx:-nx),y0,mx-6,y0);ld(lk,X(cr?-lg[0]:-ex),ey,mx-6,ey);ln(lk,mx,y0,mx,ey);tag(lk,mx+8,y0+(ey-y0)*.66);
    if(K.includes('nf')){ln('nf',X(0),y0,X(0),y0+nd(0));ld('nf',X(0),y0+nd(0)*.5,X(shx+34),y0-14);tag('nf',X(shx+46),y0-18)}
-   if(col){ld('ng',X(nx*.7),y0+3,X(shx+34),y0-14);tag('ng',X(shx+46),y0-18)}
+   if(K.includes('ng')){ld('ng',X(nx*.7),y0+3,X(shx+34),y0-14);tag('ng',X(shx+46),y0-18)}
    if(b==='skirt'){ln('w2',X(sx(hy)+16),wy,X(sx(hy)+16),hy);ld('w2',X(wx),wy,X(sx(hy)+20),wy);ld('w2',X(sx(hy)),hy,X(sx(hy)+20),hy);tag('w2',X(sx(hy)+48),(wy+hy)/2)}
    if(cr){const tx=hx*.52,ty=cr+(ey-cr)*.1;rg('th',X(sx(ty)/2+1),ty,sx(ty)/2,5);ld('th',X(sx(ty)),ty,X(hx+38),ty+10);tag('th',X(hx+54),ty+12);
     ln('ins',X(-1),cr+4,X(-legG+1),ey);tag('ins',X(0),cr+(ey-cr)*.6);
@@ -357,6 +424,7 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
   }else{
    if(K.includes('nw')){ld('nw',X(-nx),y0,X(-nx),8);ld('nw',X(nx),y0,X(nx),14);ln('nw',X(-nx),14,X(nx),14);ld('nw',X(nx),14,X(Math.max(nx,shx)+20),14);tag('nw',X(Math.max(nx,shx)+36),14);
     ld('nb',X(-2),y0+dn*.7,X(-shx-18),18);tag('nb',X(-shx-40),16)}
+   else if(K.includes('nb')){ln('nb',X(0),y0+2,X(0),y0+dn);ld('nb',X(0),y0+dn*.45,X(-shx-18),18);tag('nb',X(-shx-40),16)}
    if(K.includes('tw')){const jx=-Math.min(wx*.55,36);ln('tw',X(jx),y0+4,X(jx),wy);tag('tw',X(jx),y0+(wy-y0)*.72)}
    if(SE){const q=13,a=X(shx)+q*uy,c=ys-q*ux,e=X(SE[0])+q*uy+(slv==='bell'?6:0),f=SE[1]-q*ux;ln('sl',a,c,e,f);tag('sl',Math.min((a+e)/2+26,850),(c+f)/2-8);
     const dd=Math.min(Math.max(v('arm')*.55,ay/s*0+ (ay-ys)/s*.95),v('sl')*.7),aw=v('arm')*s/4,px=-(shx+dd*s*ux)+uy*aw,py=ys+dd*s*uy+ux*aw;
@@ -368,31 +436,39 @@ function draw(g,o){ // o: {O, v, K, T, act, mini}
    if(sl_==='tb'){ln('slt',X(11),ey,X(11),ey-sh_);tag('slt',X(44),ey-sh_*.5)}
    if(sl_==='ts'){ln('slt',X(sx(ey-sh_)+12),ey-sh_,X(ex+10),ey-3);tag('slt',X(Math.max((sx(ey-sh_)+ex)/2,0)+44),ey-sh_*.5-4)}
   }
-  out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#161a19">${o.T[bk]}</text>`});
+  out+=`<text x="${cx}" y="${ey+36+TR}" text-anchor="middle" font-size="19" font-weight="700" fill="#3b2334">${o.T[bk]}</text>`});
  if(o.clean){GEO={s,y0,ey,CX};an+=ads(!!o.view)}
+ if(o.crop){const c=CX[o.bk||0],B=o.crop==='neck'?[c-shx*1.2-4,y0-24,shx*2.4+8,shx*1.75+20]:o.crop==='sleeve'?[c-shx*.3,y0-20,shx*1.3+v('sl')*s*.6+34,ys-y0+v('sl')*s*.8+60]:o.crop==='waist'?[c-hx-16,Math.max(y0-14,wy-hx*.9),hx*2+32,hx*1.9]:[c-Math.max(ex,hx)-10,wy-34,Math.max(ex,hx)*2+20,ey-wy+48+TR];return `<svg viewBox="${B.map(x=>x.toFixed(0)).join(' ')}" direction="ltr" aria-hidden="true">${out}</svg>`}
  if(o.mini){const w=half*s+8;return `<svg viewBox="${238-Math.max(w,120)} 18 ${Math.max(w,120)*2} ${ey-6}" direction="ltr" aria-hidden="true">${out}</svg>`}
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.view==='f'?'26 0 424':o.view==='b'?'456 0 424':'0 0 880'} ${Math.round(ey+48+TR)}" direction="ltr" role="img" aria-label="رسم القطعة من قدام وورا مع المقاسات"><defs><marker id="ah${++AH}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b3380b"/></marker></defs>${out}${an}</svg>`}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.view==='f'?'26 0 424':o.view==='b'?'456 0 424':'0 0 880'} ${Math.round(ey+48+TR)}" direction="ltr" role="img" aria-label="رسم القطعة من قدام وورا مع المقاسات"><defs><marker id="ah${++AH}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#b02a5c"/></marker></defs>${out}${an}</svg>`}
 
 let GEO=null,AH=0;
 // الزينة: المكان محفوظ بالسنتيمتر من نص القطعة، وبالنسبة للطول
 const pos=(a,m)=>[GEO.CX[a.b]+(m?-1:1)*a.u*GEO.s,GEO.y0+a.v*(GEO.ey-GEO.y0)];
 const ads=big=>S.ad.map((a,i)=>[0,1].map(m=>{if(m&&!a.m)return '';const[x,y]=pos(a,m),w=(a.w||(a.img?14:0))*GEO.s,h=w*(a.r||1),k=big?17:13;
- return `<g class="mk" data-i="${i}" data-m="${m}" ${big?`tabindex="0" role="button" aria-label="${D[a.t][0]} رقم ${i+1}. حرّكيها بالأسهم"`:''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${a.img?`<image href="${a.img}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" ${m?'transform="scale(-1 1)"':''}/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="#b3380b" stroke-dasharray="4 3"/>`:''}<circle cx="${a.img?w/2+k*.6:0}" cy="${a.img?-h/2-k*.6:0}" r="${k}" fill="#b3380b" stroke="#fff" stroke-width="2.5"/><text x="${a.img?w/2+k*.6:0}" y="${(a.img?-h/2-k*.6:0)+k*.38}" text-anchor="middle" font-size="${k*1.15}" font-weight="700" fill="#fff">${i+1}</text></g>`}).join('')).join('');
+ return `<g class="mk" data-i="${i}" data-m="${m}" ${big?`tabindex="0" role="button" aria-label="${D[a.t][0]} رقم ${i+1}. حرّكيها بالأسهم"`:''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${a.img?`<image href="${a.img}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" ${m?'transform="scale(-1 1)"':''}/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="#b02a5c" stroke-dasharray="4 3"/>`:''}<circle cx="${a.img?w/2+k*.6:0}" cy="${a.img?-h/2-k*.6:0}" r="${k}" fill="#b02a5c" stroke="#fff" stroke-width="2.5"/><text x="${a.img?w/2+k*.6:0}" y="${(a.img?-h/2-k*.6:0)+k*.38}" text-anchor="middle" font-size="${k*1.15}" font-weight="700" fill="#fff">${i+1}</text></g>`}).join('')).join('');
 const pic2=(g,view)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],clean:1,view});
 const pic=(g='ar',act)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],act});
 // ===== الواجهة =====
 const chips=(name,ks,cur,f=k=>D[k][0],type='radio')=>ks.map(k=>`<label><input type="${type}" name="${name}" value="${k}" ${[].concat(cur).includes(k)?'checked':''}><span>${f(k)}</span></label>`).join('');
 function view(n){step=n;[1,2,3,4,5].forEach(i=>$('s'+i).hidden=i!==n);document.querySelectorAll('nav button').forEach(b=>+b.dataset.v===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
- if(n===1)home();if(n===2)shape();if(n===3)meas();if(n===5)place();if(n===4){sheet();txbox()}scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}
-function home(){$('gs').innerHTML=Object.keys(G).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1})}${D[g][0]}</button>`).join('')}
+ if(n===1)home();if(n===2)shape();if(n===3)meas();if(n===5)place();if(n===4){order();sheet();txbox()}const ix=[1,2,5,3,4].indexOf(n);$('tp').style.width=(ix+1)*20+'%';document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('ok',i<ix));scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}
+const GRP=[['فساتين',['dress','evening','bride']],['بنات ومدرسة',['kids','uniform']],['عبايات وجلابيات',['abaya','jalabiya','kaftan']],['تنانير وبناطيل',['skirt','pants']],['بلايز وجاكيتات وجمبسوت',['blouse','shirt','jacket','jump']]];
+const home=()=>{$('gs').innerHTML=GRP.map(([h,a])=>`<div style="--n:${a.length}"><h2 class="gh">${h}</h2><div class="gs">${a.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1,fill:TINT.c0})}${D[g][0]}</button>`).join('')}</div></div>`).join('');
+ $('demo').innerHTML=draw('evening',{O:k=>({neck:'heart',sleeve:'s1',shape:'aline',waist:'seam'})[k],mini:1,fill:TINT.pink})+'<div>'+[['sl',56],['wa',72],['len',148]].map(([k,n])=>`<p><span><b lang="ur">${D[k][1]}</b><small>${D[k][0]}</small></span><span class="n">${n}</span></p>`).join('')+'</div>'};
 $('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g!==S.g){S.g=b.dataset.g;S.o={}}save();view(2)};
-const nm=k=>k==='x'?'غيره':D[k][0],xin=(k,on)=>`<input class="in" style="margin-top:8px" data-x="${k}" maxlength="90" placeholder="اكتبي وش تبين" aria-label="اكتبي وش تبين" value="${esc(S.x[k]||'').replace(/"/g,'&quot;')}" ${on?'':'hidden'}>`;
-function shape(){$('h2').textContent=D[S.g][0];const o=G[S.g].o;let h='';for(const k in ONAME){if(k==='fit')h+=`<fieldset><legend>${ONAME.fit}</legend><div class="ch">${chips('fit',['f1','f2','f3'],fit())}</div></fieldset>`;else if(o[k])h+=`<fieldset><legend>${ONAME[k]}</legend><div class="ch">${chips(k,[...o[k],'x'],isX(k)?'x':opt(k),nm)}</div>${xin(k,isX(k))}</fieldset>`}
- h+=`<fieldset><legend>القماش</legend><div class="ch">${chips('fab',[...FAB,'x'],S.fab,nm)}</div>${xin('fab',S.fab==='x')}</fieldset><fieldset><legend>اللون</legend><div class="ch">${chips('col',[...COL,'x'],S.col,nm)}</div>${xin('col',S.col==='x')}</fieldset>
- <fieldset><legend>قولي للخياط</legend><div class="ch">${chips('ex',EX,S.ex,k=>D[k][0].replace(/\.$/,''),'checkbox')}</div></fieldset>
- <fieldset><legend><label for="ph">صورة الموديل (اختياري)</label></legend><input type="file" id="ph" accept="image/*" style="max-width:100%"><p class="hint" id="phs">${photo?'الصورة مضافة، وتطلع في صفحة ثانية.':'تطلع في صفحة ثانية، وما ترتفع لأي مكان.'}</p></fieldset>
- <fieldset><legend><label for="nt">تفاصيل أخرى (اختياري)</label></legend><textarea class="in" id="nt" maxlength="400" rows="4" placeholder="أي شي تبين الخياط يعرفه"></textarea><p class="hint">في آخر خطوة نساعدك تترجمين اللي كتبتيه.</p></fieldset>`;
- $('opts').innerHTML=h;$('nt').value=S.note;$('lv2').innerHTML=pic()}
+const bareN=()=>!isX('neck')&&BARE.has(opt('neck')),nm=k=>k==='x'?'غيره':D[k][0],xin=(k,on)=>`<input class="in" style="margin-top:8px" data-x="${k}" maxlength="90" placeholder="اكتبي وش تبين" aria-label="اكتبي وش تبين" value="${esc(S.x[k]||'').replace(/"/g,'&quot;')}" ${on?'':'hidden'}>`;
+const PEN='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#a63465" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M18 30l1-4 9-9 3 3-9 9zM26 19l3 3" fill="none" stroke="#a63465" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const pk=(k,v)=>v==='x'?PEN+'غيره':draw(S.g,{O:q=>q===k?v:q==='sleeve'&&k==='neck'&&BARE.has(v)?'s0':opt(q),mini:1,crop:k,bk:v==='trn'?1:0,fill:TINT.c0})+D[v][0];
+function shape(){$('h2').textContent=D[S.g][0];const o=G[S.g].o;
+ const fs=k=>!o[k]?'':`<fieldset data-f="${k}" ${k==='sleeve'&&bareN()?'hidden':''}><legend>${ONAME[k]}</legend><div class="ch${['neck','shape','sleeve','waist'].includes(k)?' pk':''}">${chips(k,[...o[k],'x'],isX(k)?'x':opt(k),['neck','shape','sleeve','waist'].includes(k)?v=>pk(k,v):nm)}</div>${xin(k,isX(k))}</fieldset>`,pn=(h,b)=>`<div class="pn"><h2>${h}</h2>${b}</div>`;
+ const h=pn('الشكل',['neck','shape','sleeve','waist'].map(fs).join('')+`<fieldset><legend>${ONAME.fit}</legend><div class="ch">${chips('fit',['f1','f2','f3'],fit())}</div></fieldset>`)
+ +pn('التفصيل',['close','pocket','slit','lining'].map(fs).join(''))
+ +pn('القماش واللون',`<fieldset><legend>القماش</legend><div class="ch">${chips('fab',[...FAB,'x'],S.fab,nm)}</div>${xin('fab',S.fab==='x')}</fieldset><fieldset><legend>اللون</legend><div class="ch">${chips('col',[...COL,'x'],S.col,k=>(SW[k]?`<s style="background:${SW[k]}"></s>`:'')+nm(k))}</div>${xin('col',S.col==='x')}</fieldset>`)
+ +pn('كلامك للخياط',`<fieldset><legend>اختاري اللي ينطبق عليك</legend><div class="ch">${chips('ex',exs(),S.ex,k=>D[k][0].replace(/\.$/,''),'checkbox')}</div></fieldset>
+ <fieldset><legend><label for="ph">صورة الموديل (اختياري)</label></legend><input type="file" id="ph" accept="image/*"><p class="hint" id="phs">${photo?'الصورة مضافة، وتطلع في صفحة ثانية.':'تطلع في صفحة ثانية، وما ترتفع لأي مكان.'}</p></fieldset>
+ <fieldset><legend><label for="nt">تفاصيل أخرى (اختياري)</label></legend><textarea class="in" id="nt" maxlength="400" rows="4" placeholder="أي شي تبين الخياط يعرفه"></textarea><p class="hint">في آخر خطوة نساعدك تترجمين اللي كتبتيه.</p></fieldset>`);
+ $('opts').innerHTML=h;$('nt').value=S.note;$('lv2').innerHTML=pic2('ar')}
 // ===== التركيب =====
 const ADT=['bead','seq','lac','trim','emb','cry','ruf','bow','flo','btn','pat','oad'];let adT='bead',side='f',pend=null,skip=0;
 const lv5=()=>{$('lv5').innerHTML=pic2('ar',side)};
@@ -417,15 +493,16 @@ $('adl').onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;S.ad.s
 const fit=()=>S.o.fit||(opt('waist')==='loose'?'f3':'f2');
 $('opts').onsubmit=e=>e.preventDefault();
 $('opts').oninput=e=>{const t=e.target;if(t.id==='nt')S.note=t.value;else if(t.id==='ph'){const f=t.files[0];if(photo)URL.revokeObjectURL(photo);photo=f&&f.type.startsWith('image/')?URL.createObjectURL(f):null;$('phs').textContent=photo?'الصورة مضافة، وتطلع في صفحة ثانية.':'ما انضافت صورة.'}
- else if(t.name==='ex')S.ex=[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value);else if(t.dataset.x)S.x[t.dataset.x]=t.value;else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;if(t.type==='radio'){const q=$('opts').querySelector(`[data-x="${t.name}"]`);if(q){q.hidden=t.value!=='x';if(!q.hidden)q.focus()}}save();$('lv2').innerHTML=pic()};
+ else if(t.name==='ex')S.ex=[...S.ex.filter(k=>!exs().includes(k)),...[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value)];else if(t.dataset.x)S.x[t.dataset.x]=t.value;else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;if(t.name==='neck'){const f=$('opts').querySelector('[data-f=sleeve]');if(f)f.hidden=bareN()}if(t.type==='radio'){const q=$('opts').querySelector(`[data-x="${t.name}"]`);if(q){q.hidden=t.value!=='x';if(!q.hidden)q.focus()}}save();$('lv2').innerHTML=pic2('ar')};
 const BD={ch:92,wa:74,hip:100,arm:30,th:58},ref=k=>S.basis==='body'&&BD[k]&&S.g!=='kids'?BD[k]:DEF(S.g,opt)[k],WIDE=new Set(['trl','cu','hem','leg','zip','slt','nf','nb']);
-const odd=k=>{const x=num(k),d=ref(k);return x&&(WIDE.has(k)?x<d*.3||x>d*3.5:x<d*.55||x>d*1.8)};
+const odd=k=>{const x=num(k),d=XD[k]||ref(k);return x&&(WIDE.has(k)?x<d*.3||x>d*3.5:x<d*.55||x>d*1.8)};
 function cross(){const m=k=>keys().includes(k)?num(k):null,L=m('len')||m('lw'),W=[];
  if(L&&m('tw')&&m('tw')>=L)W.push('الطول لازم يكون أطول من المسافة للخصر.');if(L&&m('ins')&&m('ins')>=L-10)W.push('طول الرجل من داخل لازم يكون أقصر من الطول كامل.');
  if(m('nw')&&m('sh')&&m('nw')>=m('sh'))W.push('عرض الرقبة لازم يكون أقل من عرض الكتف.');if(m('hip')&&G[S.g].b!=='pants'&&m('hem')&&m('hem')<m('hip')*.75)W.push('دوران الذيل أصغر بكثير من الورك. تأكدي إنه الدوران كامل.');
  if(L&&m('slt')&&m('slt')>=L*.8)W.push('الفتحة طويلة مرة مقارنة بالطول.');if(L&&m('zip')&&m('zip')>=L)W.push('السحّاب أطول من القطعة.');if(m('w2')&&L&&m('w2')>=L)W.push('المسافة من الخصر للورك أطول من القطعة.');return W}
 function meas(){$('basis').innerHTML=chips('basis',['body','fin'],S.basis,k=>k==='body'?'من جسمي':'من قطعة تناسبني');bhint();
- $('ms').innerHTML=keys().map((k,i)=>`<label><span class="l" style="width:28px;height:28px">${ltr(i)}</span><span>${D[k][0]}<small>${S.basis==='fin'&&RING.has(k)?'افرديها على الأرض، وقيسي العرض، واضربيه في 2':HOW[k]}</small></span><span class="q"><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-k="${k}" placeholder="مثل ${ref(k)}" value="${num(k)||''}"><span>سم</span></span><span class="warn" id="w-${k}" ${odd(k)?'':'hidden'}>الرقم غريب، تأكدي منه.</span></label>`).join('');
+ const ln=(k,i)=>`<label>${i<0?'<span></span>':`<span class="l" style="width:28px;height:28px">${ltr(i)}</span>`}<span>${D[k][0]}<small>${S.basis==='fin'&&RING.has(k)?'افرديها على الأرض، وقيسي العرض، واضربيه في 2':HOW[k]}</small></span><span class="q"><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-k="${k}" placeholder="مثل ${XD[k]||ref(k)}" value="${num(k)||''}"><span>سم</span></span><span class="warn" id="w-${k}" ${odd(k)?'':'hidden'}>الرقم غريب، تأكدي منه.</span></label>`,X=xms();
+ $('ms').innerHTML=`<div class="pn">${keys().map(ln).join('')}</div>`+(X.length?`<details class="pn" ${X.some(num)?'open':''}><summary>مقاسات زيادة (اختياري)<small>تفيد إذا القطعة مضبوطة على الجسم. لو ما تعرفينها، تجاهليها.</small></summary>${X.map(k=>ln(k,-1)).join('')}</details>`:'');
  $('cx').textContent=cross().join(' ');$('lv3').innerHTML=pic()}
 const bhint=()=>$('bh').textContent=S.basis==='body'?'قيسي على جسمك، والخياط يزيد الوسع.':'خذي قطعة لبسها مريح عليك وقيسيها. هذي أضمن طريقة.';
 $('basis').onchange=e=>{S.basis=e.target.value;save();meas()};
@@ -433,8 +510,11 @@ $('ms').onsubmit=e=>e.preventDefault();
 $('ms').oninput=e=>{const k=e.target.dataset.k,x=parseFloat(e.target.value);S.m[k]=x>0&&x<=400?x:'';$('w-'+k).hidden=!odd(k);$('cx').textContent=cross().join(' ');save();$('lv3').innerHTML=pic('ar',k)};
 $('ms').addEventListener('focusin',e=>{if(e.target.dataset.k)$('lv3').innerHTML=pic('ar',e.target.dataset.k)});
 $('clr').onclick=()=>{S.m={};save();meas()};
-const LN={ur:'أردو (باكستان)',hi:'هندي',bn:'بنغالي',tl:'فلبيني'};
-const XK=()=>[...Object.keys(ONAME).filter(k=>G[S.g].o[k]&&isX(k)),...['fab','col'].filter(k=>S[k]==='x')];
+const LN={ur:'أردو (باكستان)',hi:'هندي',bn:'بنغالي',tl:'فلبيني'},NAT={ur:'اردو',hi:'हिन्दी',bn:'বাংলা',tl:'Filipino'};
+const LOC={ar:'ar-SA-u-ca-gregory-nu-latn',ur:'ur-PK-u-ca-gregory-nu-latn',hi:'hi-IN-u-ca-gregory-nu-latn',bn:'bn-BD-u-ca-gregory-nu-latn',tl:'fil-PH'},day=(v,g)=>{const d=new Date(v+'T12:00');return isNaN(d)?'':d.toLocaleDateString(LOC[g],{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const order=()=>{const o=S.ord,a=x=>esc(x||'').replace(/"/g,'&quot;');$('ord').innerHTML=`<label>اسمك<input class="in" name="who" maxlength="40" autocomplete="off" value="${a(o.who)}"></label><label>كم قطعة؟<input class="in" name="qty" type="number" inputmode="numeric" min="1" max="99" placeholder="1" value="${a(o.qty)}"></label><label>موعد البروفة<input class="in" name="dfit" type="date" value="${a(o.dfit)}"></label><label>موعد الاستلام<input class="in" name="drdy" type="date" value="${a(o.drdy)}"></label>`};
+$('ord').onsubmit=e=>e.preventDefault();$('ord').oninput=e=>{S.ord[e.target.name]=e.target.value;save();sheet()};
+const XK=()=>[...Object.keys(ONAME).filter(k=>G[S.g].o[k]&&isX(k)&&!(k==='sleeve'&&bareN())),...['fab','col'].filter(k=>S[k]==='x')];
 const texts=()=>[...new Set([...XK().map(k=>S.x[k]),...S.ad.map(a=>a.d),S.note].map(t=>(t||'').trim()).filter(Boolean))];
 // كلام الزبونة: ترجمتها لو موجودة، وتحتها العربي
 const free=(t,g)=>{const T=(S.tt[g+'|'+t]||'').trim();return (T?`<b lang="${g}" dir="${DIR[g]}">${esc(T)}</b>`:'')+(T?`<span class="ar">${esc(t)}</span>`:`<b dir="rtl" lang="ar">${esc(t)}</b>`)};
@@ -443,18 +523,18 @@ function txbox(){const T=texts(),g=S.lang;$('tx').hidden=!T.length;$('tx').inner
 $('tx').oninput=e=>{const t=texts()[e.target.dataset.t];if(t){S.tt[S.lang+'|'+t]=e.target.value;save();sheet()}};
 const fitPage=s=>{const v=s.querySelector('.pic svg');s.style.padding=0;v.style.width='612px';let best=[0,720];for(let w=720;w<=1120;w+=40){s.style.width=w+'px';const q=Math.min(1,718/w,1020/s.offsetHeight);if(q>best[0])best=[q,w]}
  s.style.width=s.style.padding=v.style.width='';s.style.setProperty('--z',best[0].toFixed(3));s.style.setProperty('--w',best[1]+'px')};
-function sheet(){$('lang').innerHTML=chips('lang',Object.keys(LN),S.lang,k=>LN[k]);const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,K=keys(),em=K.filter(k=>!num(k));
+function sheet(){$('lang').innerHTML=chips('lang',Object.keys(LN),S.lang,k=>`${LN[k]} <small lang="${k}">${NAT[k]}</small>`);const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,K0=keys(),K=[...K0,...xms().filter(num)],em=K0.filter(k=>!num(k)),od=S.ord;
  const bi=k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`;
- $('miss').textContent=[em.length?`فيه ${em.length} مقاس فاضي من ${K.length}، والخياط ياخذها.`:'',...cross(),K.some(odd)?'فيه رقم غريب، راجعي المقاسات.':'',XK().some(k=>!(S.x[k]||'').trim())?'اخترتي «غيره» وما كتبتي وش هو.':''].filter(Boolean).join(' ');
- const row=k=>{const i=K.indexOf(k),x=num(k);return `<tr><td style="width:28px"><span class="l">${ltr(i)}</span></td><td class="w"><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></td><td style="width:28px">${RING.has(k)?'<i style="display:block;width:20px;height:9px;border:2px dashed #1d4f91;border-radius:50%"></i>':''}</td><td class="n">${x||'<i class="e"></i>'}</td><td class="n">${x?inch(x):'<i class="e"></i>'}</td></tr>`};
+ $('miss').textContent=[em.length?`فيه ${em.length} مقاس فاضي من ${K.length}، والخياط ياخذها.`:'',...cross(),K.some(odd)?'فيه رقم غريب، راجعي المقاسات.':'',XK().some(k=>!(S.x[k]||'').trim())?'اخترتي «غيره» وما كتبتي وش هو.':'',od.dfit&&od.drdy&&od.drdy<od.dfit?'موعد الاستلام قبل البروفة، راجعيه.':''].filter(Boolean).join(' ');
+ const row=k=>{const i=K.indexOf(k),x=num(k);return `<tr><td style="width:28px"><span class="l">${ltr(i)}</span></td><td class="w"><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></td><td style="width:28px">${RING.has(k)?'<i style="display:block;width:20px;height:9px;border:2px dashed #2a5f9e;border-radius:50%"></i>':''}</td><td class="n">${x||'<i class="e"></i>'}</td><td class="n">${x?inch(x):'<i class="e"></i>'}</td></tr>`};
  const tb=r=>`<table><thead><tr><th></th><th></th><th></th><th ${at}>${tr('cm',g)}</th><th ${at}>${tr('inch',g)}</th></tr></thead><tbody>${r.map(row).join('')}</tbody></table>`,h=Math.ceil(K.length/2);
  const sp=['neck','shape','sleeve','waist','close','pocket','slit','lining'].filter(k=>!isX(k)).map(opt).filter(Boolean).filter(k=>!(k==='l2'&&opt('sleeve')==='s0'));if(opt('lining')==='l2'&&!isX('lining')&&opt('sleeve')==='s0')sp.push('l1');sp.push(fit());
  const bl=K.filter(k=>BODY.has(k)).map(k=>ltr(K.indexOf(k))).join(' · '),n1=S.basis==='body'?'nbod':'nfin',note=k=>`<li><b ${at}>${tr(k,g).replace('{x}',`<bdi>${bl}</bdi>`)}</b><span class="ar">${D[k][0].replace('{x}',`<bdi>${bl}</bdi>`)}</span></li>`;
  const fx=k=>S[k]==='x'?(S.x[k]||'').trim():'',fc=[S.fab==='x'?free(fx('fab')||D.given[0],g):'',S.fab!=='x'||(S.col!=='x'&&S.col!=='c0')?`<span ${at}>${[S.fab!=='x'?tr(S.fab,g):'',S.col!=='x'&&S.col!=='c0'?tr(S.col,g):''].filter(Boolean).join(' – ')}</span><span class="ar">${[S.fab!=='x'?D[S.fab][0]:'',S.col!=='x'&&S.col!=='c0'?D[S.col][0]:''].filter(Boolean).join('، ')}</span>`:'',fx('col')?free(fx('col'),g):''].join('');
- $('sheet').dir=DIR[g];$('sheet').innerHTML=`<header><h3><span ${at}>${tr(S.g,g)}</span><span class="ar">${D[S.g][0]}</span></h3><div class="fab">${fc}</div></header>
- <div class="pic">${pic(g)}</div><div class="key"><span><i style="width:32px;border-top:2px solid #b3380b"></i><span ${at}>${tr('line',g)}</span> (${D.line[0]})</span><span><i style="width:32px;height:11px;border:2px dashed #1d4f91;border-radius:50%"></i><span ${at}>${tr('ring',g)}</span> (${D.ring[0]})</span></div>
+ $('sheet').dir=DIR[g];$('sheet').innerHTML=`<header><h3><span ${at}>${tr(S.g,g)}</span><span class="ar">${D[S.g][0]}</span></h3><div class="fab">${fc}</div></header>${(q=>q?`<div class="so">${q}</div>`:'')(['who','qty','dfit','drdy'].filter(k=>(od[k]||'').trim()&&(k!=='qty'||od.qty>0)).map(k=>{const D2=k[0]==='d';return `<div><span ${at}>${tr(k,g)}</span>: <b ${D2?at:''}><bdi>${D2?day(od[k],g):esc(od[k])}</bdi></b><span class="ar">${D[k][0]}${D2?': '+day(od[k],'ar'):''}</span></div>`}).join(''))}
+ <div class="pic">${pic(g)}</div><div class="key"><span><i style="width:32px;border-top:2px solid #b02a5c"></i><span ${at}>${tr('line',g)}</span> (${D.line[0]})</span><span><i style="width:32px;height:11px;border:2px dashed #2a5f9e;border-radius:50%"></i><span ${at}>${tr('ring',g)}</span> (${D.ring[0]})</span></div>
  <div class="tabs">${tb(K.slice(0,h))}${tb(K.slice(h))}</div><ul>${sp.map(bi).join('')}${XK().filter(k=>ONAME[k]&&(S.x[k]||'').trim()).map(k=>`<li class="xx"><i ${at}>${tr('oth',g)}</i>${free(S.x[k].trim(),g)}<span class="ar">${ONAME[k]}، ${D.oth[0]}</span></li>`).join('')}</ul>
- <ul class="no">${note(n1)}${em.length?bi('nemp'):''}${EX.filter(k=>S.ex.includes(k)).map(bi).join('')}${photo?bi('npic'):''}${S.ad.length?bi('np2'):''}${bi('nask')}${S.note.trim()?`<li class="xx"><i ${at}>${tr('more',g)}</i>${free(S.note.trim(),g)}</li>`:''}</ul>`;
+ <ul class="no">${note(n1)}${em.length?bi('nemp'):''}${['tube','hal'].includes(opt('neck'))&&!isX('neck')?bi('nsh'):''}${exs().filter(k=>S.ex.includes(k)).map(bi).join('')}${photo?bi('npic'):''}${S.ad.length?bi('np2'):''}${bi('nask')}${S.note.trim()?`<li class="xx"><i ${at}>${tr('more',g)}</i>${free(S.note.trim(),g)}</li>`:''}</ul>`;
  $('ref').hidden=!photo;$('ref').innerHTML=photo?`<b ${at} style="font-size:17px">${tr('npic',g)}</b><br><img src="${photo}" alt="صورة الموديل">`:'';
  fitPage($('sheet'));
  const n=S.ad.length,p=$('sheet2');p.hidden=$('img2').hidden=!n;p.dir=DIR[g];
@@ -462,13 +542,19 @@ function sheet(){$('lang').innerHTML=chips('lang',Object.keys(LN),S.lang,k=>LN[k
  <ul class="no">${S.ad.map((a,i)=>`<li class="ai"><span class="l big">${i+1}</span>${a.img?`<img src="${a.img}" alt="">`:''}<div><b ${at}>${tr(a.t,g)} (${tr(a.b?'rear':'front',g)})${a.m?' – '+tr('both',g):''}</b><span class="ar">${D[a.t][0]}، ${a.b?'ورا':'قدام'}${a.m?'، على الجهتين':''}</span>${a.w?`<b ${at}>${tr('wid',g)}: <bdi>${a.w} ${tr('cm',g)} (${inch(a.w)} ${tr('inch',g)})</bdi></b>`:''}${(a.d||'').trim()?free(a.d.trim(),g):''}</div></li>`).join('')}</ul>`;fitPage(p)}}
 $('lang').onchange=e=>{S.lang=e.target.value;save();sheet();txbox();document.querySelector(`[name=lang][value=${S.lang}]`).focus()};
 $('pr').onclick=()=>print();
-const png=async(s,nm)=>{const w=s.offsetWidth,h=s.offsetHeight,say=x=>$('st').textContent=x;say('لحظة...');
- try{const c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/1999/xhtml');c.removeAttribute('id');const wr=document.createElement('div');wr.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wr.setAttribute('dir','rtl');wr.setAttribute('lang','ar');const css=document.createElement('style');css.textContent=document.querySelector('style').textContent;wr.append(css,c);
+const say=x=>$('st').textContent=x;
+const shot=async s=>{const w=s.offsetWidth,h=s.offsetHeight,c=s.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/1999/xhtml');c.removeAttribute('id');const wr=document.createElement('div');wr.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wr.setAttribute('dir','rtl');wr.setAttribute('lang','ar');const css=document.createElement('style');css.textContent=document.querySelector('style').textContent;wr.append(css,c);
   const x=new XMLSerializer().serializeToString(wr),im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%">${x}</foreignObject></svg>`);await im.decode();
   const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const t=cv.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,w*2,h*2);t.scale(2,2);t.drawImage(im,0,0);
-  const bl=await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`tailor-${nm}${S.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('انحفظت الصورة. أرسليها للخياط في الواتساب.'+(S.ad.length&&!nm?' وباقي ورقة التركيب.':'')+(photo?' وأرسلي معها صورة الموديل.':''))}
- catch{say('جهازك ما يحفظها صورة. اضغطي «اطبعي أو احفظي PDF»، أو صوّري الشاشة.')}};
+  return new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(),'image/png'))};
+const FAIL='جهازك ما يحفظها صورة. اضغطي «اطبعي أو احفظي PDF»، أو صوّري الشاشة.';
+const png=async(s,nm)=>{say('لحظة...');try{const bl=await shot(s),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`tailor-${nm}${S.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('انحفظت الصورة. أرسليها للخياط في الواتساب.'+(S.ad.length&&!nm?' وباقي ورقة التركيب.':'')+(photo?' وأرسلي معها صورة الموديل.':''))}catch{say(FAIL)}};
 $('img').onclick=()=>png($('sheet'),'');$('img2').onclick=()=>png($('sheet2'),'add-');
+// إرسال مباشر من الجوال: الورقة والتركيب وصورة الموديل مع بعض
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})){$('shr').hidden=false;$('img').className=$('img2').className='btn s'}}catch{}
+$('shr').onclick=async()=>{say('لحظة...');let f;try{f=[new File([await shot($('sheet'))],'tailor-1.png',{type:'image/png'})];if(S.ad.length)f.push(new File([await shot($('sheet2'))],'tailor-2.png',{type:'image/png'}));if(photo){const b=await(await fetch(photo)).blob();f.push(new File([b],'model.'+(b.type.split('/')[1]||'jpg'),{type:b.type}))}}catch{say(FAIL);return}
+ try{await navigator.share({files:f});say('تأكدي إنها وصلت الخياط.')}catch(e){say(e.name==='AbortError'?'ما انرسلت. جرّبي مرة ثانية متى ما تبين.':'ما قدرنا نفتح الإرسال. احفظيها صورة وأرسليها من الواتساب.')}};
+$('nw').onclick=()=>{S={...S,o:{},x:{},ad:[],tt:{},note:'',fab:'given',col:'c0',ex:['ntry'],ord:{who:S.ord.who||''}};if(photo)URL.revokeObjectURL(photo);photo=null;save();view(1)};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(+b.dataset.v));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>view(+b.dataset.go));
 view(1);
