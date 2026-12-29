@@ -43,7 +43,7 @@ h2{font:700 21px/1.5 var(--head);margin:0 0 14px}
 .demo p{margin:0;padding:7px 0;border-top:1px solid var(--line);line-height:1.5;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
 .demo p:first-child{border:0}.demo small{display:block;color:var(--mute);font-size:14.5px}.demo b{font-weight:600}.demo .n{font-size:19px}
 .gh{margin:26px 0 12px}
-#gs{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px}#gs>div{grid-column:span var(--n)}
+
 .gs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px}
 .gs button{background:#fff;border:1.5px solid transparent;border-radius:18px;padding:16px 8px 12px;cursor:pointer;font-weight:700;transition:border-color .15s,background .15s}
 .gs button:hover{border-color:var(--tape)}
@@ -78,7 +78,7 @@ legend{font-weight:700;padding:0;margin:0 0 9px}
 .warn{color:#a3301a;font-weight:600;font-size:15.5px;margin:0}
 .ms .warn{grid-column:2/4}
 details.pn{padding-bottom:20px}details.pn[open]{padding-bottom:4px}
-details[open] summary{padding-bottom:12px}summary{cursor:pointer;font:700 19px/1.6 var(--head)}summary small{font:400 15.5px Tajawal,"Segoe UI",sans-serif;color:var(--mute);display:block}
+details.pn[open] summary{padding-bottom:12px}summary{cursor:pointer;font:700 19px/1.6 var(--head)}summary small{font:400 15.5px Tajawal,"Segoe UI",sans-serif;color:var(--mute);display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .bar{position:sticky;bottom:0;z-index:3;background:linear-gradient(#fcf5f800,var(--bg) 26%);padding:18px 0 12px}
 .btn{background:var(--pri);color:#fff;border:1.5px solid var(--pri);border-radius:99px;padding:9px 28px;min-height:48px;font-weight:700;cursor:pointer}
@@ -106,6 +106,29 @@ input[type=file]::file-selector-button{font:inherit;font-weight:700;background:v
 @media(max-width:860px){.alt{padding:10px 14px;flex-wrap:nowrap}.alt h2{font-size:18px}.alt p{display:none}.alt .btn{flex:none;padding:9px 18px}}
 
 .sheet .ag{margin-top:10px;border:1.5px solid #3b2334;border-radius:8px;padding:7px 12px}.sheet .ag .so{padding:0}.sheet .ag h4{margin:0 0 3px;font-size:14px;font-weight:700}.sheet .ag h4 span{font-size:12.5px;font-weight:400;color:#6a5063}.sheet .ag ul{border:0;margin:4px 0 0;padding:0;grid-template-columns:1fr 1fr}
+
+/* تخفيف الزحمة: سطر لكل قسم، ينفتح باللمس */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tape{height:8px}.tape:after{background-image:linear-gradient(90deg,#3b233433 1px,transparent 1px);background-size:20px 5px}
+.ch span{border-color:transparent;background:#faf3f7}.ch label:hover span{border-color:var(--tape)}
+.pk span{background:none}.pk svg{height:78px}
+.grp{background:#fff;border-radius:18px;padding:4px 20px;margin-bottom:16px}
+.acc{border-top:1px solid #f4e8ee}.acc:first-child{border:0}
+.acc>summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 0!important;list-style:none;font:700 17px/1.5 Tajawal,"Segoe UI",sans-serif}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary b{margin-inline-start:auto;font-weight:400;color:var(--mute);text-align:end;overflow-wrap:anywhere}
+.acc>summary:not(:has(b)):after{margin-inline-start:auto}.acc>summary:after{content:"";flex:none;width:8px;height:8px;border:solid var(--tape);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.acc[open]>summary:after{transform:rotate(-135deg) translate(-2px,-2px)}
+.acc>div,.acc>form,.acc>fieldset{padding:4px 0 18px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;max-width:440px;background:#fff;border-radius:99px;padding:5px;margin:4px 0 22px}
+.seg>*{border:0;background:none;border-radius:99px;min-height:44px;display:grid;place-items:center;padding:4px 10px;color:var(--mute);cursor:pointer;text-align:center;line-height:1.3}.seg>span{background:var(--tint);color:var(--pri);font-weight:700;cursor:default}
+.how{margin:6px 8px 4px;min-height:3em;line-height:1.5;font-size:16px;color:var(--mute)}.how b{color:var(--ink)}
+.ms label{border-color:#f4e8ee}.ms .q input{appearance:textfield;-moz-appearance:textfield;padding:8px 4px}.ms .q input::-webkit-inner-spin-button{appearance:none}
+.faq{display:block;max-width:720px}.faq p{padding:0 0 16px}
+#s4 .grp,#s6 .grp{margin-bottom:18px}
+@media(min-width:861px){#s1 .gs{grid-template-columns:repeat(7,1fr)}.gs svg{height:112px}}
+@media(max-width:860px){.top>div:first-child{flex-wrap:nowrap;justify-content:space-between;padding:4px 14px}body nav{width:auto;gap:0}body nav button{flex-direction:row;gap:6px;padding:2px 4px;font-size:16px}body .brand{white-space:nowrap}nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav i{width:25px;height:25px}.grp{padding:2px 16px}body .live:not(.put) svg{max-height:27vh}body #lv3 svg{max-height:min(24vh,190px)}html:root{scroll-padding-top:calc(24vh + 108px)}}
+@media(max-width:345px){.top>div:first-child{flex-wrap:wrap;justify-content:center}}
 
 /* الورقة */
 .sheet .ft{margin:10px 0 0;font-size:12px;color:#6a5063;text-align:center}
@@ -150,52 +173,51 @@ button.pin{cursor:grab;touch-action:none}button.pin:after{content:"";position:ab
 </head>
 <body>
 <div class="top no-print"><div><span class="brand">ورقة الخياط</span>
-<nav aria-label="الخطوات"><button type="button" data-v="1"><i>1</i>القطعة</button><button type="button" data-v="2"><i>2</i>الشكل</button><button type="button" data-v="5"><i>3</i>التركيب</button><button type="button" data-v="3"><i>4</i>المقاسات</button><button type="button" data-v="4"><i>5</i>الورقة</button></nav></div>
+<nav aria-label="الخطوات"><button type="button" data-v="1"><i>1</i><span>القطعة</span></button><button type="button" data-v="2"><i>2</i><span>الشكل</span></button><button type="button" data-v="5"><i>3</i><span>التركيب</span></button><button type="button" data-v="3"><i>4</i><span>المقاسات</span></button><button type="button" data-v="4"><i>5</i><span>الورقة</span></button></nav></div>
 <div class="tape" aria-hidden="true" style="max-width:none;padding:0;display:block"><b id="tp"></b></div></div>
 <main>
 <section id="s1"><div class="hero"><div><h1 tabindex="-1">اشرحي للخياط وش تبين، بلغته</h1>
-<p class="lead">اختاري القطعة وشكلها، واكتبي مقاساتك. تطلع لك ورقة فيها رسمة ومقاسات وشرح بلغة الخياط.</p></div>
-<div class="demo" id="demo"></div></div><div class="alt"><div><h2>عندك قطعة جاهزة تبين تعدّلينها؟</h2><p>تقصير أو تضييق أو توسيع، بورقة وحدة للخياط.</p></div><button class="btn s" type="button" data-go="6">ورقة تعديل</button></div><div id="gs"></div>
-<h2 class="gh">أسئلة قبل ما تبدين</h2><div class="faq"><div><h3>كيف توصل الورقة للخياط؟</h3><p>تحفظينها صورة وترسلينها في الواتساب، أو تطبعينها وتعطينها له في المحل.</p></div><div><h3>وش اللغات الموجودة؟</h3><p>الأردو والهندي والبنغالي والفلبيني. وتحت كل سطر العربي، عشان تعرفين وش مكتوب.</p></div><div><h3>ما أعرف آخذ مقاساتي، وش أسوي؟</h3><p>كل مقاس تحته شرح بسيط. واللي ما تعرفينه خليه فاضي، والخياط ياخذه. أو قيسي قطعة لبسها مريح عليك.</p></div><div><h3>وين تروح مقاساتي وصوري؟</h3><p>تبقى في جهازك. الموقع ما يطلب تسجيل، وما يرفع شي.</p></div><div><h3>الترجمة مضمونة؟</h3><p>راجعناها آليًا، وما راجعها خياط إلى الحين. عشان كذا خلي الخياط يشرح لك وش فهم قبل ما يقص.</p></div></div></section>
+<p class="lead">اختاري قطعتك واكتبي مقاساتك، وتطلع لك ورقة يفهمها.</p></div>
+<div class="demo" id="demo"></div></div><div class="seg"><span>تفصيل جديد</span><button type="button" data-go="6">تعديل قطعة جاهزة</button></div><div id="gs"></div>
+<h2 class="gh">أسئلة قبل ما تبدين</h2><div class="faq grp"><details class="acc"><summary>كيف توصل الورقة للخياط؟</summary><p>تحفظينها صورة وترسلينها في الواتساب، أو تطبعينها وتعطينها له في المحل.</p></details><details class="acc"><summary>وش اللغات الموجودة؟</summary><p>الأردو والهندي والبنغالي والفلبيني. وتحت كل سطر العربي، عشان تعرفين وش مكتوب.</p></details><details class="acc"><summary>ما أعرف آخذ مقاساتي، وش أسوي؟</summary><p>كل مقاس تحته شرح بسيط. واللي ما تعرفينه خليه فاضي، والخياط ياخذه. أو قيسي قطعة لبسها مريح عليك.</p></details><details class="acc"><summary>وين تروح مقاساتي وصوري؟</summary><p>تبقى في جهازك. الموقع ما يطلب تسجيل، وما يرفع شي.</p></details><details class="acc"><summary>الترجمة مضمونة؟</summary><p>راجعناها آليًا، وما راجعها خياط إلى الحين. عشان كذا خلي الخياط يشرح لك وش فهم قبل ما يقص.</p></details></div></section>
 
-<section id="s2" hidden><h1 tabindex="-1" id="h2"></h1><p class="lead" style="margin-bottom:0">غيّري اللي يهمك بس، والباقي خليه مثل ما هو.</p>
-<div class="pn" style="margin-top:14px"><h2 style="margin-bottom:4px">عندك صورة للموديل؟</h2><p class="hint" id="phs" role="status" style="margin:0 0 10px"></p>
+<section id="s2" hidden><h1 tabindex="-1" id="h2"></h1><p class="lead" style="margin-bottom:0">المسي السطر اللي تبين تغيّرينه، والباقي خليه.</p>
+<div class="grp" style="margin:14px 0 0"><details class="acc"><summary>عندك صورة للموديل؟<b id="phc">اختياري</b></summary><div><p class="hint" id="phs" role="status" style="margin:0 0 10px"></p>
 <div class="row" style="margin-bottom:16px"><span class="up"><input type="file" id="ph" accept="image/*" aria-describedby="phs"><label class="btn s" for="ph" id="phb">ارفعي الصورة</label></span><button class="lnk" type="button" id="phd" hidden>احذفي الصورة</button></div>
-<div class="phx" id="phx" hidden><div><div class="rp" id="phi"></div></div><div class="phc"><div id="phl"></div><button class="btn s" type="button" id="pha" style="margin-bottom:8px">أضيفي علامة</button><p class="hint" id="phm" role="status" style="margin:0"></p></div></div></div>
+<div class="phx" id="phx" hidden><div><div class="rp" id="phi"></div></div><div class="phc"><div id="phl"></div><button class="btn s" type="button" id="pha" style="margin-bottom:8px">أضيفي علامة</button><p class="hint" id="phm" role="status" style="margin:0"></p></div></div></div></details></div>
 <div class="two"><div><form id="opts"></form>
 <div class="row bar"><button class="btn s" type="button" data-go="1">رجوع</button><button class="btn" type="button" data-go="5">التالي: التركيب</button></div></div><div class="live" id="lv2"></div></div></section>
 
 <section id="s5" hidden><h1 tabindex="-1">التركيب والزينة</h1><p class="lead">خرز، دانتيل، كلف، أو رسمة من عندك. إذا ما عندك شي، تخطّيها.</p>
 <div class="two"><div><div class="pn"><fieldset><legend>وش تبين تركّبين؟</legend><div class="ch" id="adt"></div></fieldset>
 <fieldset id="adf" hidden><legend><label for="adi">ارفعي الرسمة</label></legend><input type="file" id="adi" accept="image/*"><p class="hint" id="adm">تبقى في جهازك، وما ترتفع لأي مكان.</p></fieldset></div>
-<p class="box" id="adh">المسي الرسمة في المكان اللي تبينه. وتقدرين تسحبينها بعدين.</p><div id="adl"></div>
+<p class="hint" id="adh" style="margin:0 4px 14px">المسي الرسمة في المكان اللي تبينه. وتقدرين تسحبينها بعدين.</p><div id="adl"></div>
 <div class="row bar"><button class="btn s" type="button" data-go="2">رجوع</button><button class="btn" type="button" data-go="3">التالي: المقاسات</button></div></div>
 <div class="live put"><div class="ch" id="ads"></div><div id="lv5"></div></div></div></section>
 
-<section id="s3" hidden><h1 tabindex="-1">المقاسات</h1><div class="two"><div>
+<section id="s3" hidden><h1 tabindex="-1">المقاسات</h1><p class="lead" style="margin-bottom:0">بالسنتيمتر. اللي ما تعرفينه خليه فاضي، والخياط ياخذه.</p><div class="two"><div>
 <div class="pn"><fieldset><legend>من وين بتقيسين؟</legend><div class="ch" id="basis"></div><p class="hint" id="bh"></p></fieldset></div>
-<p class="box">اكتبي بالسنتيمتر. اللي ما تعرفينه خليه فاضي، ويطلع في الورقة مكان فاضي ياخذه الخياط.</p>
 <form class="ms" id="ms"></form><p class="warn" id="cx" role="status"></p><button class="btn s" type="button" id="cv" hidden style="margin:8px 0 14px">حوّليها من إنش لسنتيمتر</button>
 <p class="hint">مقاساتك تنحفظ في جهازك بس. <button class="lnk" type="button" id="clr">امسحي المقاسات</button></p>
 <div class="row bar"><button class="btn s" type="button" data-go="5">رجوع</button><button class="btn" type="button" data-go="4">طلّعي الورقة</button></div></div><div class="live" id="lv3"></div></div></section>
 
 <section id="s4" hidden><div class="no-print"><h1 tabindex="-1">ورقتك جاهزة</h1><p class="lead">اختاري لغة الخياط، وراجعي الأرقام، وأرسليها له.</p>
 <div class="pn"><fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="lang"></div></fieldset></div>
-<div class="pn"><h2>بيانات الطلب (اختياري)</h2><form class="ord" id="ord"></form><div id="ag"></div></div>
+<div class="grp"><details class="acc"><summary>بيانات الطلب<b id="ordc"></b></summary><form class="ord" id="ord"></form></details><div id="ag"></div></div>
 <div id="tx" hidden></div>
 <p class="warn" id="miss" role="status"></p>
-<div class="row" style="margin-top:14px"><button class="btn" type="button" id="shr" hidden>أرسليها للخياط</button><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn" type="button" id="img2" hidden>احفظي ورقة التركيب صورة</button><button class="btn" type="button" id="img3" hidden>احفظي صورة الموديل</button><button class="btn s" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
+<div class="row" style="margin-top:14px"><button class="btn" type="button" id="shr" hidden>أرسليها للخياط</button><button class="btn" type="button" id="img">احفظيها صورة</button><button class="btn" type="button" id="img2" hidden>احفظي ورقة التركيب صورة</button><button class="btn" type="button" id="img3" hidden>احفظي صورة الموديل</button><button class="lnk" type="button" id="pr">اطبعي أو احفظي PDF</button></div>
 <p class="hint" id="st" role="status">خلي الخياط يشرح لك وش فهم قبل ما يقص.</p></div>
-<div class="no-print" id="zmw" hidden style="margin-top:14px"><button class="btn s" type="button" id="zm">كبّري الورقة</button></div><div class="wrap" id="wrap"><div class="sheet" id="sheet"></div><div class="sheet" id="sheet2" hidden></div><div class="sheet ref" id="ref" hidden></div></div>
+<div class="no-print" id="zmw" hidden style="margin-top:14px"><button class="lnk" type="button" id="zm">كبّري الورقة</button></div><div class="wrap" id="wrap"><div class="sheet" id="sheet"></div><div class="sheet" id="sheet2" hidden></div><div class="sheet ref" id="ref" hidden></div></div>
 <div class="row no-print"><button class="btn s" type="button" data-go="3">رجوع للمقاسات</button><button class="lnk" type="button" id="nw">ابدئي قطعة جديدة (مقاساتك تبقى)</button><a class="lnk" style="line-height:44px" target="_blank" rel="noopener" href="https://wa.me/?text=%D9%84%D9%82%D9%8A%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D9%8A%D8%B4%D8%B1%D8%AD%20%D9%84%D9%84%D8%AE%D9%8A%D8%A7%D8%B7%20%D9%88%D8%B4%20%D8%AA%D8%A8%D9%8A%D9%86%20%D8%A8%D9%84%D8%BA%D8%AA%D9%87%D8%8C%20%D8%A8%D8%B1%D8%B3%D9%85%D8%A9%20%D9%88%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA.%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%3A%20https%3A//fustanik.com/">أرسلي الموقع لصديقتك</a></div></section>
 
 <section id="s6" hidden><div class="no-print"><h1 tabindex="-1">تعديل قطعة جاهزة</h1><p class="lead">اختاري القطعة ووش تبين يتعدّل، وتطلع لك ورقة بلغة الخياط.</p>
-<div class="two"><div><div class="pn"><fieldset><legend>وش القطعة؟</legend><div class="ch" id="g6"></div></fieldset></div>
+<div class="two"><div><div class="grp"><details class="acc" id="gd6"><summary>القطعة<b id="g6c"></b></summary><div class="ch" role="group" aria-label="القطعة" id="g6"></div></details></div>
 <div class="pn" id="j6"></div><div class="pn" id="q6" hidden></div>
-<div class="pn"><fieldset id="e6"></fieldset><fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="l6"></div></fieldset><h2>بيانات الطلب (اختياري)</h2><form class="ord" id="o6"></form><div id="ag6"></div></div></div><div class="live" id="lv6"></div></div>
+<div class="pn"><fieldset><legend>وش لغة الخياط؟</legend><div class="ch" id="l6"></div></fieldset></div><div class="grp"><details class="acc"><summary>ملاحظات جاهزة للخياط<b id="e6c"></b></summary><fieldset id="e6"></fieldset></details><details class="acc"><summary>بيانات الطلب<b id="o6c"></b></summary><form class="ord" id="o6"></form></details><div id="ag6"></div></div></div><div class="live" id="lv6"></div></div>
 <div id="tx6" hidden></div><p class="warn" id="m6" role="status"></p>
-<div class="row" id="b6" style="margin-top:14px"><button class="btn" type="button" id="shr6" hidden>أرسليها للخياط</button><button class="btn" type="button" id="img6">احفظيها صورة</button><button class="btn s" type="button" id="pr6">اطبعي أو احفظي PDF</button></div>
-<p class="hint" id="st6" role="status"></p><div id="zmw6" hidden style="margin-top:14px"><button class="btn s" type="button" id="zm6">كبّري الورقة</button></div></div>
+<div class="row" id="b6" style="margin-top:14px"><button class="btn" type="button" id="shr6" hidden>أرسليها للخياط</button><button class="btn" type="button" id="img6">احفظيها صورة</button><button class="lnk" type="button" id="pr6">اطبعي أو احفظي PDF</button></div>
+<p class="hint" id="st6" role="status"></p><div id="zmw6" hidden style="margin-top:14px"><button class="lnk" type="button" id="zm6">كبّري الورقة</button></div></div>
 <div class="wrap" id="wrap6"><div class="sheet" id="sheet6"></div></div>
 <div class="row no-print"><button class="btn s" type="button" data-go="1">رجوع للبداية</button><button class="lnk" type="button" id="nw6">امسحي وابدئي تعديل جديد</button></div></section>
 </main>
@@ -529,23 +551,28 @@ const ads=big=>S.ad.map((a,i)=>[0,1].map(m=>{if(m&&!a.m)return '';const[x,y]=pos
 const pic2=(g,view)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],clean:1,view});
 const pic=(g='ar',act)=>draw(S.g,{O:opt,v:num,K:keys(),T:[tr('front',g),tr('rear',g)],act});
 // ===== الواجهة =====
+document.addEventListener('click',e=>{const m=e.target.closest('.acc>summary');if(!m)return;const y=m.getBoundingClientRect().top;requestAnimationFrame(()=>{const d=m.parentElement;scrollBy({top:m.getBoundingClientRect().top-y,behavior:'instant'});if(d.open&&d.getBoundingClientRect().bottom>innerHeight-90)(innerWidth<861?m:d).scrollIntoView({block:innerWidth<861?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})});
 const chips=(name,ks,cur,f=k=>D[k][0],type='radio')=>ks.map(k=>`<label><input type="${type}" name="${name}" value="${k}" ${[].concat(cur).includes(k)?'checked':''}><span>${f(k)}</span></label>`).join('');
 function view(n){step=n;[1,2,3,4,5,6].forEach(i=>$('s'+i).hidden=i!==n);document.querySelector('nav').hidden=n===6;document.querySelectorAll('nav button').forEach(b=>+b.dataset.v===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
  if(n===1)home();if(n===2)shape();if(n===3)meas();if(n===5)place();if(n===4){order();sheet();txbox()}if(n===6)alter();const ix=[1,2,5,3,4].indexOf(n);$('tp').style.width=(ix+1)*20+'%';document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('ok',i<ix));scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}
-const GRP=[['فساتين',['dress','evening','bride']],['بنات ومدرسة',['kids','uniform']],['عبايات وجلابيات',['abaya','jalabiya','kaftan']],['تنانير وبناطيل',['skirt','pants']],['بلايز وجاكيتات وجمبسوت',['blouse','shirt','jacket','jump']]];
-const home=()=>{$('gs').innerHTML=GRP.map(([h,a])=>`<div style="--n:${a.length}"><h2 class="gh">${h}</h2><div class="gs">${a.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1,fill:TINT.c0})}${D[g][0]}</button>`).join('')}</div></div>`).join('');
+const GRP=[['فساتين',['dress','evening','bride']],['عبايات',['abaya','jalabiya','kaftan']],['من تحت',['skirt','pants','jump']],['من فوق',['blouse','shirt','jacket']],['بنات',['kids','uniform']]];
+const home=()=>{$('gs').innerHTML=`<div class="gs">${GRP.flatMap(x=>x[1]).map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===S.g}">${draw(g,{O:k=>G[g].o[k]?.[0],mini:1,fill:TINT.c0})}${D[g][0]}</button>`).join('')}</div>`;
  $('demo').innerHTML=draw('evening',{O:k=>({neck:'heart',sleeve:'s1',shape:'aline',waist:'seam'})[k],mini:1,fill:TINT.pink})+'<div>'+[['sl',56],['wa',72],['len',148]].map(([k,n])=>`<p><span><b lang="ur">${D[k][1]}</b><small>${D[k][0]}</small></span><span class="n">${n}</span></p>`).join('')+'</div>'};
 let OO={};$('nw').addEventListener('click',()=>OO={});$('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g!==S.g){OO[S.g]=S.o;S.g=b.dataset.g;S.o=OO[S.g]||{}}save();view(2)};
 const bareN=()=>!isX('neck')&&BARE.has(opt('neck')),nm=k=>k==='x'?'غيره':D[k][0],xin=(k,on)=>`<input class="in" style="margin-top:8px" data-x="${k}" maxlength="90" placeholder="اكتبي وش تبين" aria-label="اكتبي وش تبين" value="${esc(S.x[k]||'').replace(/"/g,'&quot;')}" ${on?'':'hidden'}>`;
 const PEN='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#a63465" stroke-width="1.3" stroke-dasharray="3 3"/><path d="M18 30l1-4 9-9 3 3-9 9zM26 19l3 3" fill="none" stroke="#a63465" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const pk=(k,v)=>v==='x'?PEN+'غيره':draw(S.g,{O:q=>q===k?v:q==='sleeve'&&k==='neck'&&BARE.has(v)?'s0':opt(q),mini:1,crop:k,bk:v==='trn'?1:0,fill:TINT.c0})+D[v][0];
+// سطر ينفتح: الاسم والاختيار الحالي
+const acc=(k,h,c,b,x='')=>`<details class="acc" ${x}><summary>${h}<b data-c="${k}">${esc(c)}</b></summary><div>${b}</div></details>`,
+ CUR=k=>k==='ex'?(n=>n?`اخترتي ${n}`:'اختياري')(exs().filter(q=>S.ex.includes(q)).length):k==='nt'?(S.note.trim()?'مكتوبة':'اختياري'):k==='fit'?D[fit()][0]:(v=>v==='x'?(S.x[k]||'').trim()||'غيره':D[v][0])(k==='fab'||k==='col'?S[k]:isX(k)?'x':opt(k)),
+ curs=()=>$('opts').querySelectorAll('[data-c]').forEach(e=>{if(!e.closest('[hidden]'))e.textContent=CUR(e.dataset.c)}),okc=(o,ks)=>ks.some(k=>(''+(o[k]||'')).trim())||(o.c||[]).length&&ks.includes('price')?'مكتوب':'اختياري';
 function shape(){$('h2').textContent=D[S.g][0];const o=G[S.g].o;
- const fs=k=>!o[k]?'':`<fieldset data-f="${k}" ${k==='sleeve'&&bareN()?'hidden':''}><legend>${ONAME[k]}</legend><div class="ch${['neck','shape','sleeve','waist'].includes(k)?' pk':''}">${chips(k,[...o[k],'x'],isX(k)?'x':opt(k),['neck','shape','sleeve','waist'].includes(k)?v=>pk(k,v):nm)}</div>${xin(k,isX(k))}</fieldset>`,pn=(h,b)=>`<div class="pn"><h2>${h}</h2>${b}</div>`;
- const h=pn('الشكل',['neck','shape','sleeve','waist'].map(fs).join('')+`<fieldset><legend>${ONAME.fit}</legend><div class="ch">${chips('fit',['f1','f2','f3'],fit())}</div></fieldset>`)
- +pn('التفصيل',['close','pocket','slit','lining'].map(fs).join(''))
- +pn('القماش واللون',`<fieldset><legend>القماش</legend><div class="ch">${chips('fab',[...FAB,'x'],S.fab,nm)}</div>${xin('fab',S.fab==='x')}</fieldset><fieldset><legend>اللون</legend><div class="ch">${chips('col',[...COL,'x'],S.col,k=>(SW[k]?`<s style="background:${SW[k]}"></s>`:'')+nm(k))}</div>${xin('col',S.col==='x')}</fieldset>`)
- +pn('كلامك للخياط',`<fieldset><legend>اختاري اللي ينطبق عليك</legend><div class="ch">${chips('ex',exs(),S.ex,k=>D[k][0].replace(/\.$/,''),'checkbox')}</div></fieldset>
- <fieldset><legend><label for="nt">تفاصيل أخرى (اختياري)</label></legend><textarea class="in" id="nt" maxlength="400" rows="4" placeholder="أي شي تبين الخياط يعرفه"></textarea><p class="hint">في آخر خطوة نساعدك تترجمين اللي كتبتيه.</p></fieldset>`);
+ const P4=['neck','shape','sleeve','waist'],rg=(h,b,c='')=>`<div class="ch${c}" role="group" aria-label="${h}">${b}</div>`,X='name="o2"',
+  fs=k=>!o[k]?'':acc(k,ONAME[k],CUR(k),rg(ONAME[k],chips(k,[...o[k],'x'],isX(k)?'x':opt(k),P4.includes(k)?v=>pk(k,v):nm),P4.includes(k)?' pk':'')+xin(k,isX(k)),`${X} data-f="${k}" ${k==='sleeve'&&bareN()?'hidden':''}`),gp=b=>`<div class="grp">${b}</div>`;
+ const h=gp(P4.map(fs).join('')+acc('fit',ONAME.fit,CUR('fit'),rg(ONAME.fit,chips('fit',['f1','f2','f3'],fit())),X))
+ +gp(['close','pocket','slit','lining'].map(fs).join('')+acc('fab','القماش',CUR('fab'),rg('القماش',chips('fab',[...FAB,'x'],S.fab,nm))+xin('fab',S.fab==='x'),X)+acc('col','اللون',CUR('col'),rg('اللون',chips('col',[...COL,'x'],S.col,k=>(SW[k]?`<s style="background:${SW[k]}"></s>`:'')+nm(k)))+xin('col',S.col==='x'),X))
+ +gp(acc('ex','ملاحظات جاهزة للخياط',CUR('ex'),rg('ملاحظات للخياط',chips('ex',exs(),S.ex,k=>D[k][0].replace(/\.$/,''),'checkbox')),X)
+ +acc('nt','تفاصيل أخرى',CUR('nt'),`<textarea class="in" id="nt" aria-label="تفاصيل أخرى" maxlength="400" rows="4" placeholder="أي شي تبين الخياط يعرفه"></textarea><p class="hint">في آخر خطوة نساعدك تترجمين اللي كتبتيه.</p>`,X));
  $('opts').innerHTML=h;$('nt').value=S.note;phv();$('lv2').innerHTML=pic2('ar')}
 // ===== صورة الموديل والعلامات =====
 const PK=['pasis','pno','plng','psht','pwdr','ptgt','pcov','pchg'],PCM=new Set(['plng','psht']),pins=()=>photo?S.pn:[],
@@ -554,7 +581,7 @@ const phpin=()=>{$('phi').querySelectorAll('.pin').forEach(n=>n.remove());$('phi
 const phcards=()=>{$('phl').innerHTML=S.pn.map((p,i)=>`<div class="card"><div class="ct"><span class="l big">${i+1}</span><select class="in" data-k="${i}" aria-label="وش تبين في علامة ${i+1}؟">${PK.map(k=>`<option value="${k}" ${k===p.k?'selected':''}>${D[k][0]}</option>`).join('')}</select><button type="button" data-del="${i}" aria-label="احذفي علامة ${i+1}">حذف</button></div>
  <input class="in" data-d="${i}" maxlength="120" placeholder="${p.k==='pchg'?'اكتبي وش تبين بداله':'تفاصيل (اختياري)'}" aria-label="تفاصيل علامة ${i+1}" value="${esc(p.d||'').replace(/"/g,'&quot;')}">
  <div class="cr" ${PCM.has(p.k)?'':'hidden'}><label>بكم؟ <input class="in" type="number" inputmode="decimal" min="1" max="100" data-c="${i}" value="${p.c||''}"> سم (اختياري)</label></div></div>`).join('');$('phm').textContent=S.pn.length?'':'المسي الصورة في المكان اللي تبين تعلّقين عليه.'};
-function phv(){$('phx').hidden=$('phd').hidden=!photo;$('phb').textContent=photo?'بدّلي الصورة':'ارفعي الصورة';$('phs').textContent=photo?'علّمي على اللي تبينه مثل الصورة، واللي تبين تغيّرينه.':'ارفعيها، وعلّمي عليها وش تبين مثلها ووش تبين تغيّرين. تبقى في جهازك.';if(photo){$('phi').innerHTML=`<img alt="صورة الموديل" draggable="false" src="${photo}">`;phpin();phcards()}}
+function phv(){$('phc').textContent=photo?'مرفوعة':'اختياري';if(photo)$('phc').closest('details').open=true;$('phx').hidden=$('phd').hidden=!photo;$('phb').textContent=photo?'بدّلي الصورة':'ارفعي الصورة';$('phs').textContent=photo?'علّمي على اللي تبينه مثل الصورة، واللي تبين تغيّرينه.':'ارفعيها، وعلّمي عليها وش تبين مثلها ووش تبين تغيّرين. تبقى في جهازك.';if(photo){$('phi').innerHTML=`<img alt="صورة الموديل" draggable="false" src="${photo}">`;phpin();phcards()}}
 const phset=(u,r)=>{photo=u;pr=r;S.pn=[];save();try{u?localStorage.setItem('tailor-photo',JSON.stringify({u,r})):localStorage.removeItem('tailor-photo')}catch{}$('ph').value='';phv();if(step===4)sheet()};
 $('ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;let o;try{o=URL.createObjectURL(f);const im=new Image();im.src=o;await im.decode();const q=Math.min(1,1300/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth*q);c.height=Math.max(1,im.naturalHeight*q);const t=c.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,c.width,c.height);t.drawImage(im,0,0,c.width,c.height);phset(c.toDataURL('image/jpeg',.85),c.width/c.height)}catch{$('phs').textContent='ما قدرنا نفتح الصورة. جرّبي صورة ثانية.'}if(o)URL.revokeObjectURL(o)};
 $('phd').onclick=()=>phset(null,1);
@@ -590,7 +617,7 @@ $('adl').oninput=e=>{const t=e.target.dataset,v=e.target.value;if(t.d)S.ad[t.d].
 $('adl').onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;S.ad.splice(i,1);save();lv5();cards()};
 const fit=()=>S.o.fit||(opt('waist')==='loose'?'f3':'f2');
 $('opts').onsubmit=e=>e.preventDefault();
-$('opts').oninput=e=>{const t=e.target;if(t.id==='nt')S.note=t.value;else if(t.name==='ex')S.ex=[...S.ex.filter(k=>!exs().includes(k)),...[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value)];else if(t.dataset.x)S.x[t.dataset.x]=t.value;else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;if(t.name==='neck'){const f=$('opts').querySelector('[data-f=sleeve]');if(f)f.hidden=bareN()}if(t.type==='radio'){const q=$('opts').querySelector(`[data-x="${t.name}"]`);if(q){q.hidden=t.value!=='x';if(!q.hidden)q.focus()}}save();$('lv2').innerHTML=pic2('ar')};
+$('opts').oninput=e=>{const t=e.target;if(t.id==='nt')S.note=t.value;else if(t.name==='ex')S.ex=[...S.ex.filter(k=>!exs().includes(k)),...[...document.querySelectorAll('[name=ex]:checked')].map(x=>x.value)];else if(t.dataset.x)S.x[t.dataset.x]=t.value;else if(t.name==='fab'||t.name==='col')S[t.name]=t.value;else S.o[t.name]=t.value;if(t.name==='neck'){const f=$('opts').querySelector('[data-f=sleeve]');if(f)f.hidden=bareN()}if(t.type==='radio'){const q=$('opts').querySelector(`[data-x="${t.name}"]`);if(q){q.hidden=t.value!=='x';if(!q.hidden)q.focus()}}save();curs();$('lv2').innerHTML=pic2('ar')};
 const BD={ch:92,wa:74,hip:100,arm:30,th:58},ref=k=>S.basis==='body'&&BD[k]&&S.g!=='kids'?BD[k]:DEF(S.g,opt)[k],WIDE=new Set(['sl','trl','cu','hem','leg','zip','slt','nf','nb']);
 const odd=k=>{const x=num(k),d=XD[k]||ref(k);return x&&(k==='nb'?x>num('tw')*.95&&num('tw')||x>45||bareN()&&S.o.neck[0]!=='o'&&x<8:WIDE.has(k)?x<d*.3||x>d*3.5:x<d*.55||x>d*(k==='wa'?2:1.8))};
 // أرقام كبيرة: إنش أو نص الدوران
@@ -606,28 +633,31 @@ function cross(){const m=k=>keys().includes(k)?num(k):null,L=m('len')||m('lw'),W
  if(L&&m('slt')&&m('slt')>=L*.8)W.push('الفتحة طويلة مرة مقارنة بالطول.');if(L&&m('zip')&&m('zip')>=L)W.push('السحّاب أطول من القطعة.');if(m('w2')&&L&&m('w2')>=L)W.push('المسافة من الخصر للورك أطول من القطعة.');return W}
 const showCx=()=>{$('cx').textContent=cross().join(' ');$('cv').hidden=unit()!=='in'};
 $('cv').onclick=()=>{[...keys(),...xms()].forEach(k=>{const x=num(k);if(x)S.m[k]=Math.round(x*2.54*2)/2});save();meas()};
+const howk=k=>S.basis==='fin'&&RING.has(k)?'افرديها على الأرض، وقيسي العرض، واضربيه في 2':k==='nb'&&bareN()&&S.o.neck[0]!=='o'?'من مستوى الكتف نزول لين بداية القماش من ورا، غالبًا 15 وفوق':HOW[k],lv3=k=>{$('lv3').innerHTML=pic('ar',k)+`<p class="how">${k?`<b>${D[k][0]}:</b> ${howk(k)}`:'المسي أي خانة، ويطلع لك هنا كيف تقيسينها.'}</p>`};
 function meas(){$('basis').innerHTML=chips('basis',['body','fin'],S.basis,k=>k==='body'?'من جسمي':'من قطعة تناسبني');bhint();
- const ln=(k,i)=>`<label>${i<0?'<span></span>':`<span class="l" style="width:28px;height:28px">${ltr(i)}</span>`}<span>${D[k][0]}<small>${S.basis==='fin'&&RING.has(k)?'افرديها على الأرض، وقيسي العرض، واضربيه في 2':k==='nb'&&bareN()&&S.o.neck[0]!=='o'?'من مستوى الكتف نزول لين بداية القماش من ورا، غالبًا 15 وفوق':HOW[k]}</small></span><span class="q"><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-k="${k}" placeholder="مثل ${XD[k]||ref(k)}" value="${num(k)||''}"><span>سم</span></span><span class="warn" id="w-${k}" ${odd(k)?'':'hidden'}>الرقم غريب، تأكدي منه.</span></label>`,X=xms();
- $('ms').innerHTML=`<div class="pn">${keys().map(ln).join('')}</div>`+(X.length?`<details class="pn" ${X.some(num)?'open':''}><summary>مقاسات زيادة (اختياري)<small>تفيد إذا القطعة مضبوطة على الجسم. لو ما تعرفينها، تجاهليها.</small></summary>${X.map(k=>ln(k,-1)).join('')}</details>`:'');
- showCx();$('lv3').innerHTML=pic()}
+ const ln=(k,i)=>`<label>${i<0?'<span></span>':`<span class="l" style="width:28px;height:28px">${ltr(i)}</span>`}<span>${D[k][0]}</span><span class="q"><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-k="${k}" aria-description="${howk(k)}" placeholder="مثل ${XD[k]||ref(k)}" value="${num(k)||''}"><span>سم</span></span><span class="warn" id="w-${k}" ${odd(k)?'':'hidden'}>الرقم غريب، تأكدي منه.</span></label>`,X=xms();
+ $('ms').innerHTML=`<div class="pn">${keys().map(ln).join('')}</div>`+(X.length?`<details class="grp acc" style="border:0" ${X.some(num)?'open':''}><summary>مقاسات زيادة<b>اختياري</b></summary><p class="hint" style="margin:0 0 10px">تفيد إذا القطعة مضبوطة على الجسم.</p>${X.map(k=>ln(k,-1)).join('')}</details>`:'');
+ showCx();lv3()}
 const bhint=()=>$('bh').textContent=S.basis==='body'?'قيسي على جسمك، والخياط يزيد الوسع.':'خذي قطعة لبسها مريح عليك وقيسيها. هذي أضمن طريقة.';
 $('basis').onchange=e=>{S.basis=e.target.value;save();meas()};
 $('ms').onsubmit=e=>e.preventDefault();
-$('ms').oninput=e=>{const k=e.target.dataset.k,x=parseFloat(e.target.value);S.m[k]=x>0&&x<=400?x:'';$('w-'+k).hidden=!odd(k);showCx();save();$('lv3').innerHTML=pic('ar',k)};
-$('ms').addEventListener('focusin',e=>{if(e.target.dataset.k)$('lv3').innerHTML=pic('ar',e.target.dataset.k)});
+$('ms').oninput=e=>{const k=e.target.dataset.k,x=parseFloat(e.target.value);S.m[k]=x>0&&x<=400?x:'';$('w-'+k).hidden=!odd(k);showCx();save();lv3(k)};
+$('ms').addEventListener('focusin',e=>{if(e.target.dataset.k)lv3(e.target.dataset.k)});
+['resize','focusin'].forEach(n=>addEventListener(n,()=>{const e=document.activeElement;if(innerWidth<861&&e&&e.matches('#ms input,#q6 input'))requestAnimationFrame(()=>e.scrollIntoView({block:'nearest'}))}));
 $('clr').onclick=()=>{S.m={};save();meas()};
 const LN={ur:'أردو (باكستان)',hi:'هندي',bn:'بنغالي',tl:'فلبيني'},NAT={ur:'اردو',hi:'हिन्दी',bn:'বাংলা',tl:'Filipino'};
 const LOC={ar:'ar-SA-u-ca-gregory-nu-latn',ur:'ur-PK-u-ca-gregory-nu-latn',hi:'hi-IN-u-ca-gregory-nu-latn',bn:'bn-BD-u-ca-gregory-nu-latn',tl:'fil-PH'},day=(v,g)=>{const d=new Date(v+'T12:00');return isNaN(d)?'':d.toLocaleDateString(LOC[g],{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-const order=()=>{const o=S.ord,a=x=>esc(x||'').replace(/"/g,'&quot;');$('ord').innerHTML=`<label>اسمك<input class="in" name="who" maxlength="40" autocomplete="off" value="${a(o.who)}"></label><label>كم قطعة؟<input class="in" name="qty" type="number" inputmode="numeric" min="1" max="99" placeholder="1" value="${a(o.qty)}"></label><label>موعد البروفة<input class="in" name="dfit" type="date" value="${a(o.dfit)}"></label><label>موعد الاستلام<input class="in" name="drdy" type="date" value="${a(o.drdy)}"></label>`;agr('ag',o,1,()=>{save();sheet()})};
-$('ord').onsubmit=e=>e.preventDefault();$('ord').oninput=e=>{S.ord[e.target.name]=e.target.value;save();sheet()};
+const order=()=>{const o=S.ord,a=x=>esc(x||'').replace(/"/g,'&quot;');$('ord').innerHTML=`<label>اسمك<input class="in" name="who" maxlength="40" autocomplete="off" value="${a(o.who)}"></label><label>كم قطعة؟<input class="in" name="qty" type="number" inputmode="numeric" min="1" max="99" placeholder="1" value="${a(o.qty)}"></label><label>موعد البروفة<input class="in" name="dfit" type="date" value="${a(o.dfit)}"></label><label>موعد الاستلام<input class="in" name="drdy" type="date" value="${a(o.drdy)}"></label>`;agr('ag',o,1,()=>{save();sheet()});ordc()};
+const ordc=()=>$('ordc').textContent=okc(S.ord,['who','qty','dfit','drdy']);
+$('ord').onsubmit=e=>e.preventDefault();$('ord').oninput=e=>{S.ord[e.target.name]=e.target.value;save();ordc();sheet()};
 const XK=()=>[...Object.keys(ONAME).filter(k=>G[S.g].o[k]&&isX(k)&&!(k==='sleeve'&&bareN())),...['fab','col'].filter(k=>S[k]==='x')];
 const texts=()=>[...new Set([...XK().map(k=>S.x[k]),...S.ad.map(a=>a.d),...pins().map(p=>p.d),S.note].map(t=>(t||'').trim()).filter(Boolean))];
 // الاتفاق: o بيانات الطلب، fab هل فيه قماش من الزبونة
 const AGC=['ctr','cpx','cfb'],an=(o,k)=>{const x=parseFloat(o[k]);return x>0?+x.toFixed(2):null},agc=(o,fab)=>AGC.filter(k=>(k!=='cfb'||fab)&&(k!=='ctr'||agl(o)!==0)&&(k!=='cpx'||an(o,'price'))&&(o.c||[]).includes(k));
 const agl=o=>{const p=an(o,'price'),d=an(o,'dep');return p&&d&&d<=p?+(p-d).toFixed(2):null},agw=o=>{const p=an(o,'price'),d=an(o,'dep');const c=o.c||[];return p&&d&&d>p?'العربون أكثر من السعر، راجعيه.':c.includes('cpx')&&!p?'اكتبي السعر عشان يطلع شرط «السعر نهائي» في الورقة.':p&&p===d&&c.includes('ctr')?'كتبتي إنك دفعتي السعر كامل، فما يطلع شرط «قبل ما أدفع الباقي».':''},agh=o=>agw(o)||(agl(o)===0?'مدفوع كامل، ما بقى عليك شي.':agl(o)?`الباقي عليك ${agl(o)}.`:'');
 function agr(id,o,fab,done){const el=$(id),f=(k,l,m)=>`<label>${l}<input class="in" name="${k}" type="number" inputmode="decimal" min="0" max="${m}" step="any" value="${an(o,k)||''}"></label>`;
- el.innerHTML=`<h2>الاتفاق مع الخياط (اختياري)</h2><p class="hint" style="margin:-8px 0 12px">يطلع في الورقة بلغته، عشان ما تختلفون بعدين.</p><div class="ord" style="margin-bottom:6px">${f('price','السعر كامل',99999)}${f('dep','العربون اللي دفعتيه',99999)}${fab?f('fabm','كم متر قماش أعطيتيه؟',99):''}</div><p id="${id}w" role="status" style="margin:0 0 10px"></p><div class="ch" style="margin-bottom:18px">${chips(id+'c',AGC.filter(k=>k!=='cfb'||fab),o.c||[],undefined,'checkbox')}</div>`;
- const w=()=>{const e=$(id+'w');e.textContent=agh(o);e.className=agw(o)?'warn':'hint';e.hidden=!e.textContent};w();
+ const ks=['price','dep','fabm'];el.innerHTML=`<details class="acc" style="border-top:1px solid #f4e8ee"><summary>الاتفاق على السعر<b id="${id}k">${okc(o,ks)}</b></summary><div><p class="hint" style="margin:0 0 12px">يطلع في الورقة بلغته، عشان ما تختلفون بعدين.</p><div class="ord" style="margin-bottom:6px">${f('price','السعر كامل',99999)}${f('dep','العربون اللي دفعتيه',99999)}${fab?f('fabm','كم متر قماش أعطيتيه؟',99):''}</div><p id="${id}w" role="status" style="margin:0 0 10px"></p><div class="ch">${chips(id+'c',AGC.filter(k=>k!=='cfb'||fab),o.c||[],undefined,'checkbox')}</div></div></details>`;
+ const w=()=>{$(id+'k').textContent=okc(o,ks);const e=$(id+'w');e.textContent=agh(o);e.className=agw(o)?'warn':'hint';e.hidden=!e.textContent};w();
  el.oninput=e=>{const t=e.target;if(t.type==='checkbox')o.c=[...el.querySelectorAll(':checked')].map(x=>x.value);else o[t.name]=t.value;w();done()}}
 const agp=(o,g,fab)=>{const at=`lang="${g}" dir="${DIR[g]}"`,V=[['apr',an(o,'price')],['apd',an(o,'dep')],['alf',agl(o)],['afm',fab?an(o,'fabm'):null]].filter(x=>x[1]!=null),C=agc(o,fab);if(!V.length&&!C.length)return '';
  return `<div class="ag"><h4><b ${at}>${tr('agt',g)}</b> <span>${D.agt[0]}</span></h4>${V.length?`<div class="so">${V.map(([k,v])=>`<div><span ${at}>${tr(k,g)}</span>: <b><bdi>${v}${k==='afm'?' '+tr('mtr',g):''}</bdi></b><span class="ar">${D[k][0]}${k==='afm'?`: ${v} متر`:''}</span></div>`).join('')}</div>`:''}${C.length?`<ul>${C.map(k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`).join('')}</ul>`:''}</div>`};
@@ -671,7 +701,7 @@ const FAIL='جهازك ما يحفظها صورة. اضغطي «اطبعي أو 
 const png=async(s,nm)=>{say('لحظة...');try{const bl=await shot(s),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`tailor-${nm}${S.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say('انحفظت الصورة. أرسليها للخياط في الواتساب.'+(S.ad.length&&!nm?' وباقي ورقة التركيب.':'')+(photo&&nm!=='photo-'?' وأرسلي معها صورة الموديل.':''))}catch{say(FAIL)}};
 $('img').onclick=()=>png($('sheet'),'');$('img2').onclick=()=>png($('sheet2'),'add-');$('img3').onclick=()=>png($('ref'),'photo-');
 // إرسال مباشر من الجوال: الورقة والتركيب وصورة الموديل مع بعض
-try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})){$('shr').hidden=false;$('img').className=$('img2').className=$('img3').className='btn s'}}catch{}
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})){$('shr').hidden=false;$('img').className=$('img2').className=$('img3').className='lnk'}}catch{}
 $('shr').onclick=async()=>{say('لحظة...');let f;try{f=[new File([await shot($('sheet'))],'tailor-1.png',{type:'image/png'})];if(S.ad.length)f.push(new File([await shot($('sheet2'))],'tailor-2.png',{type:'image/png'}));if(photo&&S.pn.length)f.push(new File([await shot($('ref'))],'model.png',{type:'image/png'}));else if(photo){const b=await(await fetch(photo)).blob();f.push(new File([b],'model.'+(b.type.split('/')[1]||'jpg'),{type:b.type}))}}catch{say(FAIL);return}
  try{await navigator.share({files:f});say('تأكدي إنها وصلت الخياط.')}catch(e){say(e.name==='AbortError'?'ما انرسلت. جرّبي مرة ثانية متى ما تبين.':'ما قدرنا نفتح الإرسال. احفظيها صورة وأرسليها من الواتساب.')}};
 $('nw').onclick=()=>{S={...S,o:{},x:{},ad:[],tt:{},note:'',fab:'given',col:'c0',ex:['ntry'],ord:{who:S.ord.who||''}};phset(null,1);save();view(1)};
@@ -704,13 +734,14 @@ function alter(){$('g6').innerHTML=chips('g6',GRP.flatMap(x=>x[1]),A.g);jobs6();
  $('l6').innerHTML=chips('lang6',Object.keys(LN),S.lang,k=>`${LN[k]} <small lang="${k}">${NAT[k]}</small>`);agr('ag6',o,0,()=>{save6();paper6()});rows6();out6()}
 const jobs6=()=>{$('j6').innerHTML='<h2>وش تبين يتعدّل؟</h2>'+JG.map(([h,a])=>`<fieldset><legend>${h}</legend><div class="ch">${chips('j6',a.filter(can),A.j,undefined,'checkbox')}</div></fieldset>`).join('')};
 function rows6(){const M=jm(),X=js().filter(j=>!J[j]);$('q6').hidden=!M.length&&!X.length;
- $('q6').innerHTML=(M.length?'<h2>المقاسات بعد التعديل</h2><p class="box">بالسنتيمتر. اللي ما تعرفينه خليه فاضي، والخياط يقيسه عليك.</p>':'<h2>التفاصيل</h2>')+M.map((j,i)=>`<div class="jb"><div class="ct"><span class="l" style="width:28px;height:28px">${ltr(i)}</span><b>${D[j][0]}</b></div><small>${how6(j,mk6(j))}</small><div class="jq"><label>كم تبينه يصير؟<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-m="${j}" value="${W6(j)||''}">سم</span></label><label>كم هو الحين؟ (اختياري)<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-n="${j}" value="${W6(j,'n')||''}">سم</span></label></div><p id="c-${j}" role="status"></p></div>`).join('')
+ $('q6').innerHTML=(M.length?'<h2>المقاسات بعد التعديل</h2><p class="hint" style="margin:-8px 0 14px">بالسنتيمتر. اللي ما تعرفينه خليه فاضي، والخياط يقيسه عليك.</p>':'<h2>التفاصيل</h2>')+M.map((j,i)=>`<div class="jb"><div class="ct"><span class="l" style="width:28px;height:28px">${ltr(i)}</span><b>${D[j][0]}</b></div><small>${how6(j,mk6(j))}</small><div class="jq"><label>كم تبينه يصير؟<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-m="${j}" value="${W6(j)||''}">سم</span></label><label>كم هو الحين؟ (اختياري)<span><input class="in" type="number" inputmode="decimal" min="1" max="400" step="0.5" data-n="${j}" value="${W6(j,'n')||''}">سم</span></label></div><p id="c-${j}" role="status"></p></div>`).join('')
  +X.map(j=>`<div class="jb"><label><b>${D[j][0]}</b><input class="in" style="margin-top:6px" data-d="${j}" maxlength="140" placeholder="${JPH[j]}" value="${qa(A.d[j])}"></label></div>`).join('');
- const L=js().some(j=>J[j]?.[0]==='L'),ex=AEX.filter(k=>k!=='heel'||L);$('e6').innerHTML=`<legend>قولي للخياط (اختياري)</legend><div class="ch">${chips('ex6',ex,A.ex,undefined,'checkbox')}</div>`;warn6()}
+ const L=js().some(j=>J[j]?.[0]==='L'),ex=AEX.filter(k=>k!=='heel'||L);$('e6').innerHTML=`<legend class="vh">ملاحظات للخياط</legend><div class="ch">${chips('ex6',ex,A.ex,undefined,'checkbox')}</div>`;warn6()}
 const warn6=()=>jm().forEach(j=>{const[w,t,f,l]=chk(j),e=$('c-'+j);e.className=w?'warn':'hint';e.textContent=t;e.hidden=!t;if(f){const b=document.createElement('button');b.type='button';b.className='lnk';b.dataset.fix=f;b.dataset.j=j;b.textContent=l;e.append(' ',b)}});
 const tx6=()=>[...new Set(js().filter(j=>!J[j]).map(j=>(A.d[j]||'').trim()).filter(Boolean))];
 function out6(act){$('lv6').hidden=!jm().length;$('lv6').innerHTML=pic6('ar',act);txbox($('tx6'),tx6());paper6()}
-function paper6(){const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,M=jm(),X=js().filter(j=>!J[j]),p=$('sheet6'),em=M.filter(j=>!W6(j)),od=A.ord,none=!M.length&&!X.length,bi=k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`,gap='<i class="e"></i>';
+const cur6=()=>{$('g6c').textContent=D[A.g][0];const n=$('e6').querySelectorAll(':checked').length;$('e6c').textContent=n?`اخترتي ${n}`:'اختياري';$('o6c').textContent=okc(A.ord,['who','dfit','drdy'])};
+function paper6(){cur6();const g=S.lang,at=`lang="${g}" dir="${DIR[g]}"`,M=jm(),X=js().filter(j=>!J[j]),p=$('sheet6'),em=M.filter(j=>!W6(j)),od=A.ord,none=!M.length&&!X.length,bi=k=>`<li><b ${at}>${tr(k,g)}</b><span class="ar">${D[k][0]}</span></li>`,gap='<i class="e"></i>';
  $('wrap6').hidden=$('b6').hidden=none;$('m6').textContent=none?'':[em.length?`ما كتبتي مقاس ${em.map(j=>'«'+D[j][0]+'»').join('، ')}، فكتبنا للخياط يقيسه عليك.`:'',M.some(j=>chk(j)[0]&&W6(j))?'فيه رقم يحتاج مراجعة فوق.':'',X.some(j=>['aas','afx','abt','aot'].includes(j)&&!(A.d[j]||'').trim())?'فيه تعديل ما كتبتي تفاصيله، فكتبنا للخياط يسألك.':'',tx6().some(t=>!(S.tt[g+'|'+t]||'').trim())?'كلامك اللي كتبتيه باقي بالعربي. ترجميه من الخانة اللي فوق.':'',od.dfit&&od.drdy&&od.drdy<od.dfit?'موعد الاستلام قبل البروفة، راجعيه.':'',agw(od)].filter(Boolean).join(' ');
  $('st6').textContent=none?'اختاري تعديل واحد على الأقل، وتطلع الورقة هنا.':'خلي الخياط يشرح لك وش فهم قبل ما يقص.';if(none){$('zmw6').hidden=true;return}
  p.dir=DIR[g];p.innerHTML=`<header><h3><span ${at}>${tr('ahd',g)}</span><span class="ar">${D.ahd[0]}</span></h3><div class="fab"><span ${at}>${tr(A.g,g)}</span><span class="ar">${D[A.g][0]}</span></div></header>${(q=>q?`<div class="so">${q}</div>`:'')(['who','dfit','drdy'].filter(k=>(od[k]||'').trim()).map(k=>{const t=k[0]==='d';return `<div><span ${at}>${tr(k,g)}</span>: <b ${t?at:''}><bdi>${t?day(od[k],g):esc(od[k])}</bdi></b><span class="ar">${D[k][0]}${t?': '+day(od[k],'ar'):''}</span></div>`}).join(''))}
@@ -728,7 +759,7 @@ $('l6').onchange=e=>{S.lang=e.target.value;save();out6()};
 $('o6').onsubmit=e=>e.preventDefault();$('o6').oninput=e=>{A.ord[e.target.name]=e.target.value;save6();paper6()};
 $('tx6').oninput=e=>{const t=tx6()[e.target.dataset.t];if(t){S.tt[S.lang+'|'+t]=e.target.value;save();paper6()}};
 $('nw6').onclick=()=>{A=A0();save6();view(6)};
-const say6=x=>$('st6').textContent=x;$('pr6').onclick=()=>print();$('shr6').hidden=$('shr').hidden;if(!$('shr').hidden)$('img6').className='btn s';
+const say6=x=>$('st6').textContent=x;$('pr6').onclick=()=>print();$('shr6').hidden=$('shr').hidden;if(!$('shr').hidden)$('img6').className='lnk';
 $('img6').onclick=async()=>{say6('لحظة...');try{const b=await shot($('sheet6')),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`tailor-alter-${A.g}-${S.lang}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);say6('انحفظت الصورة. أرسليها للخياط في الواتساب.')}catch{say6(FAIL)}};
 $('shr6').onclick=async()=>{say6('لحظة...');let f;try{f=[new File([await shot($('sheet6'))],'tailor-alter.png',{type:'image/png'})]}catch{say6(FAIL);return}try{await navigator.share({files:f});say6('تأكدي إنها وصلت الخياط.')}catch(e){say6(e.name==='AbortError'?'ما انرسلت. جرّبي مرة ثانية متى ما تبين.':'ما قدرنا نفتح الإرسال. احفظيها صورة وأرسليها من الواتساب.')}};
 view(location.hash==='#alter'?6:1);
